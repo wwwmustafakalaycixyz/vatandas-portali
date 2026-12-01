@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mustafa Kalaycı | Kurumsal Portfolyo & Hizmetler</title>
+  <title>Mustafa Kalaycı | Kurumsal Portfolyo & Vatandaş Portalı</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -20,6 +20,7 @@
       --border: #e2e8f0;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
     }
 
     * {
@@ -113,23 +114,9 @@
       font-weight: 600;
     }
 
-    .rate-up {
-      color: #4ade80;
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-
-    .rate-down {
-      color: #f87171;
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-
-    .rate-neutral {
-      color: #94a3b8;
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
+    .rate-up { color: #4ade80; font-weight: 600; font-size: 0.78rem; }
+    .rate-down { color: #f87171; font-weight: 600; font-size: 0.78rem; }
+    .rate-neutral { color: #94a3b8; font-weight: 600; font-size: 0.78rem; }
 
     @keyframes ticker-scroll {
       0% { transform: translateX(0); }
@@ -173,20 +160,36 @@
 
     .nav-links {
       display: flex;
-      gap: 26px;
+      gap: 22px;
+      align-items: center;
       flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-links a, .nav-portal-btn {
       color: var(--text-secondary);
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 600;
-      transition: color 0.2s;
+      transition: all 0.2s;
+      cursor: pointer;
     }
 
     .nav-links a:hover {
       color: var(--primary-light);
+    }
+
+    .nav-portal-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-portal-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     /* Kurumsal Hero / Giriş */
@@ -247,6 +250,8 @@
       font-weight: 600;
       font-size: 0.94rem;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
     }
@@ -256,36 +261,14 @@
       box-shadow: var(--shadow-md);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-whatsapp { background: var(--green); color: #ffffff; }
+    .btn-whatsapp:hover { background: var(--green-hover); }
+    .btn-outline { border: 1px solid #cbd5e1; color: var(--text); background: #ffffff; }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #94a3b8; }
 
-    .btn-primary:hover {
-      background: var(--primary-light);
-    }
-
-    .btn-whatsapp {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-whatsapp:hover {
-      background: var(--green-hover);
-    }
-
-    .btn-outline {
-      border: 1px solid #cbd5e1;
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-alt);
-      border-color: #94a3b8;
-    }
-
-    /* 3 SÜTUNLU GENİŞ SAYFA YERLEŞİMİ (SOL PANEL - ORTA İÇERİK - SAĞ PANEL) */
+    /* 3 SÜTUNLU GENİŞ SAYFA YERLEŞİMİ */
     .page-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -296,7 +279,7 @@
       align-items: start;
     }
 
-    /* Yan Paneller (Sol ve Sağ) */
+    /* Yan Paneller */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -393,6 +376,7 @@
       background: #ffffff;
       color: var(--primary);
       font-size: 0.88rem;
+      font-weight: 700;
       padding: 10px 14px;
     }
 
@@ -407,28 +391,11 @@
       font-size: 0.88rem;
     }
 
-    .market-table tr {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .market-table tr:last-child {
-      border-bottom: none;
-    }
-
-    .market-table td {
-      padding: 9px 2px;
-    }
-
-    .market-table td:first-child {
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .market-table td:last-child {
-      text-align: right;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .market-table tr { border-bottom: 1px solid var(--border); }
+    .market-table tr:last-child { border-bottom: none; }
+    .market-table td { padding: 9px 2px; }
+    .market-table td:first-child { font-weight: 700; color: var(--text-secondary); }
+    .market-table td:last-child { text-align: right; font-weight: 700; color: var(--primary); }
 
     .quick-contact-btns {
       display: flex;
@@ -444,25 +411,10 @@
     }
 
     /* Orta Ana İçerik Bölümü */
-    .main-content {
-      min-width: 0;
-    }
-
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
+    .main-content { min-width: 0; }
+    .section-header { margin-bottom: 24px; }
+    .section-title { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .section-subtitle { color: var(--muted); font-size: 0.96rem; }
 
     .grid {
       display: grid;
@@ -498,40 +450,27 @@
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
+    .card h3 { font-size: 1.18rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .card p { color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 14px; }
+    .card ul { padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; }
+    .card ul li { margin-bottom: 8px; }
+    .card ul li strong { color: var(--text); }
 
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
-
-    .card ul li {
-      margin-bottom: 8px;
-    }
-
-    .card ul li strong {
-      color: var(--text);
-    }
-
-    .card code {
+    .inline-link-btn {
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 2px 6px;
-      border-radius: 4px;
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 5px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .inline-link-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .note {
@@ -570,16 +509,8 @@
       letter-spacing: 0.6px;
     }
 
-    .promo-box h2 {
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .promo-box p {
-      color: #dbeafe;
-      font-size: 0.94rem;
-    }
+    .promo-box h2 { font-size: 1.32rem; font-weight: 700; line-height: 1.35; }
+    .promo-box p { color: #dbeafe; font-size: 0.94rem; }
 
     /* Hakkımda ve İletişim Kutuları */
     .box {
@@ -590,10 +521,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .box p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
+    .box p { color: var(--text-secondary); font-size: 0.95rem; }
 
     .contact-grid {
       display: grid;
@@ -610,10 +538,7 @@
       transition: border-color 0.2s;
     }
 
-    .contact-item:hover {
-      border-color: var(--primary-light);
-    }
-
+    .contact-item:hover { border-color: var(--primary-light); }
     .contact-item span {
       display: block;
       font-size: 0.8rem;
@@ -632,9 +557,239 @@
       font-weight: 700;
     }
 
-    .contact-item a:hover {
-      color: var(--primary-light);
-      text-decoration: underline;
+    .contact-item a:hover { color: var(--primary-light); text-decoration: underline; }
+
+    /* ============================================================
+       VATANDAŞ PORTALI MODÜL MERKEZİ (SAYFA İÇİ MODAL PENCERE)
+       ============================================================ */
+    .portal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .portal-overlay.active {
+      display: flex;
+    }
+
+    .portal-modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 1040px;
+      margin: 24px auto;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: modalFadeIn 0.22s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .portal-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .portal-header p {
+      font-size: 0.82rem;
+      color: #93c5fd;
+    }
+
+    .portal-close {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .portal-close:hover {
+      background: #ef4444;
+    }
+
+    /* Sekme Menüleri */
+    .portal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 24px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .portal-body {
+      padding: 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Modül 1: Hızlı Kamu & Günlük Bağlantılar */
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .q-link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .q-link-card:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .q-link-card strong {
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .q-link-card span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Modül Formları (Döviz Çevirici, Metraj, KDV, Alan Kodu) */
+    .tool-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-group input, .form-group select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .result-banner {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .code-table th, .code-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .portal-disclaimer {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
     /* Kurumsal Alt Bilgi (Footer) */
@@ -662,12 +817,9 @@
     }
 
     @media (max-width: 640px) {
-      .hero {
-        padding: 44px 18px 40px;
-      }
-      .box, .promo-box, .card {
-        padding: 20px;
-      }
+      .hero { padding: 44px 18px 40px; }
+      .box, .promo-box, .card { padding: 20px; }
+      .portal-body { padding: 16px; }
     }
   </style>
 </head>
@@ -686,7 +838,6 @@
         <li class="ticker-item"><strong>ÇEYREK ALTIN:</strong> <span data-rate="CA">Yükleniyor...</span> <span data-change="CA" class="rate-neutral"></span></li>
         <li class="ticker-item"><strong>GÜMÜŞ (GR):</strong> <span data-rate="GUMUS">Yükleniyor...</span> <span data-change="GUMUS" class="rate-neutral"></span></li>
       </ul>
-      <!-- Kesintisiz döngü için otomatik senkronize edilen ikinci kopya -->
       <ul class="ticker-list" id="currency-list-2" aria-hidden="true"></ul>
     </div>
   </div>
@@ -699,6 +850,7 @@
         <a href="#projeler">Faaliyet Alanları</a>
         <a href="#hakkimda">Kurumsal & Kampanya</a>
         <a href="#iletisim">İletişim</a>
+        <button type="button" class="nav-portal-btn" onclick="portaliAc('baglantilar')">Vatandaş Portalı</button>
       </div>
     </div>
   </nav>
@@ -714,7 +866,7 @@
         ve anahtar teslim inşaat-tadilat projeleri yürütüyoruz.
       </p>
       <div class="hero-actions">
-        <a href="#projeler" class="btn btn-primary">Faaliyet Alanlarını İncele</a>
+        <button type="button" class="btn btn-primary" onclick="portaliAc('baglantilar')">Vatandaş Portalını Aç</button>
         <a href="https://wa.me/905416429094" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp ile İletişime Geç</a>
         <a href="tel:+905416429094" class="btn btn-outline">0 541 642 90 94</a>
       </div>
@@ -746,8 +898,8 @@
 
       <div class="side-card portal-widget">
         <h3 class="side-title">Vatandaş Portalı</h3>
-        <p>Günlük pratik araçlar ve tek ekran hızlı erişim bağlantıları için web portalımızı ziyaret edin.</p>
-        <a href="https://www.mustafakalayci.xyz" target="_blank" rel="noopener" class="btn">Portalı Aç →</a>
+        <p>Günlük pratik hesaplayıcılar, alan kodları, döviz çevirici ve tek ekran hızlı erişim modülleri.</p>
+        <button type="button" class="btn" onclick="portaliAc('baglantilar')">Modülleri Aç →</button>
       </div>
     </aside>
 
@@ -770,7 +922,10 @@
                 güvenli ve mobil uyumlu arayüzlerde sunuyoruz.
               </p>
               <ul>
-                <li><strong>Vatandaş Portalı:</strong> Üyelik gerektirmeyen, ücretsiz tek ekran web portalı <code>mustafakalayci.xyz</code>.</li>
+                <li>
+                  <strong>Vatandaş Portalı:</strong> Üyelik gerektirmeyen, ücretsiz günlük araçlar ve hızlı erişim modülleri
+                  <button type="button" class="inline-link-btn" onclick="portaliAc('baglantilar')">Buradan Aç</button>.
+                </li>
                 <li><strong>Uygulama Simülatörleri:</strong> HTML5, CSS, JavaScript ve Flutter (Dart) ile geliştirilen interaktif arayüzler.</li>
               </ul>
             </div>
@@ -843,8 +998,8 @@
             <a href="https://wa.me/905416429094" target="_blank" rel="noopener">Mesaj Gönder</a>
           </div>
           <div class="contact-item">
-            <span>Web Portalı</span>
-            <a href="https://www.mustafakalayci.xyz" target="_blank" rel="noopener">www.mustafakalayci.xyz</a>
+            <span>Günlük Araçlar Merkezi</span>
+            <a href="javascript:void(0)" onclick="portaliAc('baglantilar')">Vatandaş Portalını Aç</a>
           </div>
           <div class="contact-item">
             <span>Hizmet Bölgesi</span>
@@ -896,111 +1051,94 @@
       </div>
 
       <div class="side-card">
-        <h3 class="side-title">Hizmet Bilgisi</h3>
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
-          <strong>Merkez:</strong> Düziçi / Osmaniye
-        </p>
-        <p style="font-size: 0.86rem; color: var(--text-secondary);">
-          <strong>Gönderim:</strong> Doğal ürünlerde Türkiye geneli anlaşmalı kargo imkânı.
-        </p>
+        <h3 class="side-title">Pratik Araç Kısayolları</h3>
+        <ul class="side-menu">
+          <li><a href="javascript:void(0)" onclick="portaliAc('doviz')"><span>Döviz & Altın Çevirici</span> <span>→</span></a></li>
+          <li><a href="javascript:void(0)" onclick="portaliAc('metraj')"><span>İnşaat Metraj Hesabı</span> <span>→</span></a></li>
+          <li><a href="javascript:void(0)" onclick="portaliAc('kdv')"><span>KDV Hesaplama</span> <span>→</span></a></li>
+          <li><a href="javascript:void(0)" onclick="portaliAc('rehber')"><span>İl Alan Kodları & Acil</span> <span>→</span></a></li>
+        </ul>
       </div>
     </aside>
 
   </div>
 
-  <!-- EN ALT TELİF HAKKI ALANI -->
-  <footer>
-    © Copyright 2026 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
-  </footer>
+  <!-- ============================================================
+       SAYFA İÇİ VATANDAŞ PORTALI MODÜL MERKEZİ
+       ============================================================ -->
+  <div class="portal-overlay" id="vatandasPortalModal" role="dialog" aria-modal="true" aria-labelledby="portalModalTitle">
+    <div class="portal-modal">
+      <div class="portal-header">
+        <div>
+          <h2 id="portalModalTitle">VATANDAŞ PORTALI — GÜNLÜK İHTİYAÇ MODÜLLERİ</h2>
+          <p>Üyelik gerektirmeyen ücretsiz pratik araçlar ve hızlı erişim merkezi</p>
+        </div>
+        <button type="button" class="portal-close" onclick="portaliKapat()" aria-label="Kapat">✕</button>
+      </div>
 
-  <!-- ANLIK CANLI DÖVİZ VE ALTIN KURLARINI ÇEKEN GELİŞMİŞ BETİK -->
-  <script>
-    function kopyaListeyiGuncelle() {
-      const liste1 = document.getElementById('currency-list-1');
-      const liste2 = document.getElementById('currency-list-2');
-      if (liste1 && liste2) {
-        liste2.innerHTML = liste1.innerHTML;
-      }
-    }
+      <div class="portal-tabs">
+        <button type="button" class="tab-btn active" data-tab="baglantilar" onclick="sekmeDegistir('baglantilar')">Hızlı Erişim Bağlantıları</button>
+        <button type="button" class="tab-btn" data-tab="doviz" onclick="sekmeDegistir('doviz')">Döviz & Altın Çevirici</button>
+        <button type="button" class="tab-btn" data-tab="metraj" onclick="sekmeDegistir('metraj')">İnşaat & Tadilat Metrajı</button>
+        <button type="button" class="tab-btn" data-tab="kdv" onclick="sekmeDegistir('kdv')">KDV Hesaplayıcı</button>
+        <button type="button" class="tab-btn" data-tab="rehber" onclick="sekmeDegistir('rehber')">İl Alan Kodları & Acil</button>
+      </div>
 
-    function kurYazdir(kod, satisFiyati, degisimMetni) {
-      const fiyatEl = document.querySelector(`#currency-list-1 [data-rate="${kod}"]`);
-      const degisimEl = document.querySelector(`#currency-list-1 [data-change="${kod}"]`);
-      const yanFiyatEl = document.querySelector(`[data-side-rate="${kod}"]`);
+      <div class="portal-body">
+        <!-- SEKME 1: HIZLI ERİŞİM BAĞLANTILARI -->
+        <div class="tab-panel active" id="tab-baglantilar">
+          <div class="quick-links-grid">
+            <a href="https://www.turkiye.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>e-Devlet Kapısı</strong>
+              <span>turkiye.gov.tr — Resmi kamu hizmetleri girişi</span>
+            </a>
+            <a href="https://enabiz.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>e-Nabız Kişisel Sağlık</strong>
+              <span>enabiz.gov.tr — Tahlil, reçete ve randevu</span>
+            </a>
+            <a href="https://mhrs.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>MHRS Hastane Randevu</strong>
+              <span>mhrs.gov.tr — Merkezi Hekim Randevu Sistemi</span>
+            </a>
+            <a href="https://vatandas.uyap.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>UYAP Vatandaş Portal</strong>
+              <span>vatandas.uyap.gov.tr — Dava ve dosya sorgulama</span>
+            </a>
+            <a href="https://www.iskur.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>İŞKUR İş Arayan</strong>
+              <span>iskur.gov.tr — İş ilanları ve işsizlik ödeneği</span>
+            </a>
+            <a href="https://www.kosgeb.gov.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>KOSGEB Destekleri</strong>
+              <span>kosgeb.gov.tr — KOBİ ve girişimcilik destekleri</span>
+            </a>
+            <a href="https://www.duzici.bel.tr" target="_blank" rel="noopener" class="q-link-card">
+              <strong>Düziçi Belediyesi</strong>
+              <span>duzici.bel.tr — Yerel belediye duyuru ve işlemleri</span>
+            </a>
+            <a href="https://www.afad.gov.tr/depremler" target="_blank" rel="noopener" class="q-link-card">
+              <strong>AFAD Son Depremler</strong>
+              <span>afad.gov.tr — Güncel sismik hareket kayıtları</span>
+            </a>
+          </div>
+          <div class="portal-disclaimer">
+            <strong>Yasal Uyarı:</strong> Bu bölüm yalnızca ilgili resmi kurumların halka açık internet adreslerine tek noktadan kolay erişim sağlamak amacıyla hazırlanmış bağımsız bir yönlendirme rehberidir.
+          </div>
+        </div>
 
-      const formatliFiyat = satisFiyati ? (satisFiyati.includes('₺') ? satisFiyati : satisFiyati + ' ₺') : '';
-
-      if (fiyatEl && formatliFiyat) {
-        fiyatEl.textContent = formatliFiyat;
-      }
-
-      if (yanFiyatEl && formatliFiyat) {
-        yanFiyatEl.textContent = formatliFiyat;
-      }
-
-      if (degisimEl && degisimMetni) {
-        const temiz = degisimMetni.trim();
-        if (temiz.startsWith('-')) {
-          degisimEl.className = 'rate-down';
-          degisimEl.textContent = '▼ ' + temiz;
-        } else {
-          degisimEl.className = 'rate-up';
-          degisimEl.textContent = '▲ ' + temiz;
-        }
-      }
-    }
-
-    async function anlikPiyasalariGetir() {
-      try {
-        const res = await fetch('https://finans.truncgil.com/today.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Birincil kaynak yanıt vermedi');
-        const data = await res.json();
-
-        if (data.USD) kurYazdir('USD', data.USD.Satış, data.USD.Değişim);
-        if (data.EUR) kurYazdir('EUR', data.EUR.Satış, data.EUR.Değişim);
-        if (data.GBP) kurYazdir('GBP', data.GBP.Satış, data.GBP.Değişim);
-        if (data.CHF) kurYazdir('CHF', data.CHF.Satış, data.CHF.Değişim);
-        if (data['gram-altin']) kurYazdir('GA', data['gram-altin'].Satış, data['gram-altin'].Değişim);
-        if (data['ceyrek-altin']) kurYazdir('CA', data['ceyrek-altin'].Satış, data['ceyrek-altin'].Değişim);
-        if (data.gumus) kurYazdir('GUMUS', data.gumus.Satış, data.gumus.Değişim);
-
-        kopyaListeyiGuncelle();
-      } catch (err) {
-        try {
-          const backupRes = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
-          const backupData = await backupRes.json();
-          if (backupData && backupData.rates && backupData.rates.TRY) {
-            const tryRate = backupData.rates.TRY;
-            const formatla = (val) => val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
-
-            kurYazdir('USD', formatla(tryRate), 'Canlı');
-            kurYazdir('EUR', formatla(tryRate / backupData.rates.EUR), 'Canlı');
-            kurYazdir('GBP', formatla(tryRate / backupData.rates.GBP), 'Canlı');
-            kurYazdir('CHF', formatla(tryRate / backupData.rates.CHF), 'Canlı');
-
-            if (backupData.rates.XAU) {
-              const onsTry = tryRate / backupData.rates.XAU;
-              const gramAltin = onsTry / 31.1034768;
-              kurYazdir('GA', formatla(gramAltin), 'Canlı');
-              kurYazdir('CA', formatla(gramAltin * 1.635), 'Canlı');
-            }
-            if (backupData.rates.XAG) {
-              const gramGumus = (tryRate / backupData.rates.XAG) / 31.1034768;
-              kurYazdir('GUMUS', formatla(gramGumus), 'Canlı');
-            }
-
-            kopyaListeyiGuncelle();
-          }
-        } catch (backupErr) {
-          console.warn('Piyasa verileri alınamadı:', backupErr);
-        }
-      }
-    }
-
-    kopyaListeyiGuncelle();
-    anlikPiyasalariGetir();
-    setInterval(anlikPiyasalariGetir, 60000);
-  </script>
-
-</body>
-</html>
+        <!-- SEKME 2: CANLI DÖVİZ & ALTIN ÇEVİRİCİ -->
+        <div class="tab-panel" id="tab-doviz">
+          <div class="tool-box">
+            <div class="tool-grid">
+              <div class="form-group">
+                <label for="dovizMiktar">Tutar Giriniz</label>
+                <input type="number" id="dovizMiktar" value="100" min="0" step="any" oninput="dovizHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="dovizBirim">Birim Seçiniz</label>
+                <select id="dovizBirim" onchange="dovizHesapla()">
+                  <option value="USD">ABD Doları (USD)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="GBP">İngiliz Sterlini (GBP)</option>
+                  <option value="GA">Gram Altın</option>
+                  <option value
