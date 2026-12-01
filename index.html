@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mustafa Kalaycı | Kurumsal Portfolyo & Vatandaş Portalı</title>
+  <title>Mustafa Kalaycı | Kurumsal Portfolyo & Vatandaş Asistanı</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -12,8 +12,8 @@
       --text: #0f172a;
       --text-secondary: #334155;
       --muted: #64748b;
-      --primary: #1e3a8a;       /* Kurumsal Lacivert */
-      --primary-light: #2563eb; /* Vurgu Mavisi */
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
       --primary-soft: #eff6ff;
       --green: #16a34a;
       --green-hover: #15803d;
@@ -40,7 +40,6 @@
       line-height: 1.65;
     }
 
-    /* En Üst Kayan Döviz Bandı */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -123,7 +122,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Üst Menü */
     nav {
       position: sticky;
       top: 0;
@@ -192,7 +190,6 @@
       color: #ffffff;
     }
 
-    /* Kurumsal Hero / Giriş */
     .hero-wrapper {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
       border-bottom: 1px solid #cbd5e1;
@@ -268,7 +265,6 @@
     .btn-outline { border: 1px solid #cbd5e1; color: var(--text); background: #ffffff; }
     .btn-outline:hover { background: var(--surface-alt); border-color: #94a3b8; }
 
-    /* 3 SÜTUNLU GENİŞ SAYFA YERLEŞİMİ */
     .page-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -279,7 +275,6 @@
       align-items: start;
     }
 
-    /* Yan Paneller */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -314,7 +309,8 @@
       gap: 8px;
     }
 
-    .side-menu a {
+    .side-menu a, .side-menu button {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -323,12 +319,15 @@
       background: var(--surface-alt);
       color: var(--text-secondary);
       text-decoration: none;
+      border: none;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .side-menu a:hover {
+    .side-menu a:hover, .side-menu button:hover {
       background: var(--primary-soft);
       color: var(--primary);
       padding-left: 16px;
@@ -384,7 +383,6 @@
       background: #eff6ff;
     }
 
-    /* Sağ Panel Canlı Piyasa Özeti Tablosu */
     .market-table {
       width: 100%;
       border-collapse: collapse;
@@ -410,7 +408,6 @@
       font-size: 0.88rem;
     }
 
-    /* Orta Ana İçerik Bölümü */
     .main-content { min-width: 0; }
     .section-header { margin-bottom: 24px; }
     .section-title { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
@@ -483,7 +480,6 @@
       border-left: 3px solid var(--primary-light);
     }
 
-    /* Duyuru / Kampanya Bandı */
     .promo-box {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
@@ -512,7 +508,6 @@
     .promo-box h2 { font-size: 1.32rem; font-weight: 700; line-height: 1.35; }
     .promo-box p { color: #dbeafe; font-size: 0.94rem; }
 
-    /* Hakkımda ve İletişim Kutuları */
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -559,9 +554,6 @@
 
     .contact-item a:hover { color: var(--primary-light); text-decoration: underline; }
 
-    /* ============================================================
-       VATANDAŞ PORTALI MODÜL MERKEZİ (SAYFA İÇİ MODAL PENCERE)
-       ============================================================ */
     .portal-overlay {
       display: none;
       position: fixed;
@@ -582,7 +574,7 @@
     .portal-modal {
       background: var(--surface);
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 24px auto;
       border-radius: 16px;
       box-shadow: var(--shadow-lg);
@@ -607,7 +599,7 @@
     }
 
     .portal-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -634,7 +626,6 @@
       background: #ef4444;
     }
 
-    /* Sekme Menüleri */
     .portal-tabs {
       display: flex;
       gap: 8px;
@@ -645,12 +636,12 @@
     }
 
     .tab-btn {
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text-secondary);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -679,7 +670,6 @@
       display: block;
     }
 
-    /* Modül 1: Hızlı Kamu & Günlük Bağlantılar */
     .quick-links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -714,7 +704,6 @@
       font-size: 0.82rem;
     }
 
-    /* Modül Formları (Döviz Çevirici, Metraj, KDV, Alan Kodu) */
     .tool-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -792,7 +781,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Kurumsal Alt Bilgi (Footer) */
     footer {
       background-color: #0f172a;
       color: #e2e8f0;
@@ -804,7 +792,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Tablet ve Mobil Uyumluluk */
     @media (max-width: 1180px) {
       .page-layout {
         grid-template-columns: 1fr;
@@ -825,24 +812,22 @@
 </head>
 <body>
 
-  <!-- EN ÜST SAĞDAN SOLA KAYAN CANLI GÜNCEL DÖVİZ KURLARI BANDI -->
   <div class="ticker-wrap" aria-label="Anlık Güncel Döviz ve Altın Kurları">
-    <div class="ticker-label"><span class="live-dot"></span> CANLI PİYASALAR</div>
+    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR</div>
     <div class="ticker-track" id="currency-track">
       <ul class="ticker-list" id="currency-list-1">
-        <li class="ticker-item"><strong>USD/TRY:</strong> <span data-rate="USD">Yükleniyor...</span> <span data-change="USD" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>EUR/TRY:</strong> <span data-rate="EUR">Yükleniyor...</span> <span data-change="EUR" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>GBP/TRY:</strong> <span data-rate="GBP">Yükleniyor...</span> <span data-change="GBP" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>CHF/TRY:</strong> <span data-rate="CHF">Yükleniyor...</span> <span data-change="CHF" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>GRAM ALTIN:</strong> <span data-rate="GA">Yükleniyor...</span> <span data-change="GA" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>ÇEYREK ALTIN:</strong> <span data-rate="CA">Yükleniyor...</span> <span data-change="CA" class="rate-neutral"></span></li>
-        <li class="ticker-item"><strong>GÜMÜŞ (GR):</strong> <span data-rate="GUMUS">Yükleniyor...</span> <span data-change="GUMUS" class="rate-neutral"></span></li>
+        <li class="ticker-item"><strong>USD/TRY:</strong> <span data-rate="USD">34,85 ₺</span> <span data-change="USD" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>EUR/TRY:</strong> <span data-rate="EUR">36,92 ₺</span> <span data-change="EUR" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>GBP/TRY:</strong> <span data-rate="GBP">44,30 ₺</span> <span data-change="GBP" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>CHF/TRY:</strong> <span data-rate="CHF">39,45 ₺</span> <span data-change="CHF" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>GRAM ALTIN:</strong> <span data-rate="GA">3.045,00 ₺</span> <span data-change="GA" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>ÇEYREK ALTIN:</strong> <span data-rate="CA">5.020,00 ₺</span> <span data-change="CA" class="rate-neutral">Güncel</span></li>
+        <li class="ticker-item"><strong>GÜMÜŞ (GR):</strong> <span data-rate="GUMUS">35,50 ₺</span> <span data-change="GUMUS" class="rate-neutral">Güncel</span></li>
       </ul>
       <ul class="ticker-list" id="currency-list-2" aria-hidden="true"></ul>
     </div>
   </div>
 
-  <!-- ÜST MENÜ -->
   <nav>
     <div class="nav-inner">
       <a href="#" class="brand">Mustafa <span>Kalaycı</span></a>
@@ -850,33 +835,30 @@
         <a href="#projeler">Faaliyet Alanları</a>
         <a href="#hakkimda">Kurumsal & Kampanya</a>
         <a href="#iletisim">İletişim</a>
-        <button type="button" class="nav-portal-btn" onclick="portaliAc('baglantilar')">Vatandaş Portalı</button>
+        <button type="button" class="nav-portal-btn" onclick="portaliAc('baglantilar')">Vatandaş Asistanı</button>
       </div>
     </div>
   </nav>
 
-  <!-- GİRİŞ / HERO BÖLÜMÜ -->
   <div class="hero-wrapper">
     <header class="hero">
-      <div class="badge">Dijital Portallar • Doğal Üretim • İnşaat & Saha Çözümleri</div>
+      <div class="badge">Dijital Araçlar • Doğal Üretim • İnşaat & Saha Çözümleri</div>
       <h1>Mustafa Kalaycı</h1>
       <p>
         Teknoloji, geleneksel doğal üretim ve anahtar teslim saha uygulamalarını kurumsal bir anlayışla bir araya getiriyoruz.
-        Tek sayfalık pratik web portalları tasarlamanın yanı sıra katkısız gıda üretimi, bölgesel tarih araştırmaları
+        Tek sayfalık pratik dijital araçlar tasarlamanın yanı sıra katkısız gıda üretimi, bölgesel tarih araştırmaları
         ve anahtar teslim inşaat-tadilat projeleri yürütüyoruz.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-primary" onclick="portaliAc('baglantilar')">Vatandaş Portalını Aç</button>
+        <button type="button" class="btn btn-primary" onclick="portaliAc('baglantilar')">Vatandaş Asistanını Aç</button>
         <a href="https://wa.me/905416429094" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp ile İletişime Geç</a>
         <a href="tel:+905416429094" class="btn btn-outline">0 541 642 90 94</a>
       </div>
     </header>
   </div>
 
-  <!-- 3 SÜTUNLU GENİŞ ANA YERLEŞİM -->
   <div class="page-layout">
 
-    <!-- SOL KENAR PANELİ -->
     <aside class="sidebar" aria-label="Hızlı Erişim ve Kurumsal Bilgiler">
       <div class="side-card">
         <h3 class="side-title">Hızlı Erişim</h3>
@@ -897,13 +879,12 @@
       </div>
 
       <div class="side-card portal-widget">
-        <h3 class="side-title">Vatandaş Portalı</h3>
-        <p>Günlük pratik hesaplayıcılar, alan kodları, döviz çevirici ve tek ekran hızlı erişim modülleri.</p>
-        <button type="button" class="btn" onclick="portaliAc('baglantilar')">Modülleri Aç →</button>
+        <h3 class="side-title">Vatandaş Asistanı</h3>
+        <p>Günlük pratik hesaplayıcılar, alan kodları, yakıt/taksit hesabı ve tek ekran hızlı erişim modülleri.</p>
+        <button type="button" class="btn" onclick="portaliAc('baglantilar')">Asistanı Aç →</button>
       </div>
     </aside>
 
-    <!-- ORTA ANA İÇERİK -->
     <main class="main-content">
       <section id="projeler">
         <div class="section-header">
@@ -912,7 +893,6 @@
         </div>
 
         <div class="grid">
-          <!-- Kart 1 -->
           <article class="card">
             <div>
               <div class="card-tag">Dijital & Yazılım Çözümleri</div>
@@ -923,18 +903,17 @@
               </p>
               <ul>
                 <li>
-                  <strong>Vatandaş Portalı:</strong> Üyelik gerektirmeyen, ücretsiz günlük araçlar ve hızlı erişim modülleri
+                  <strong>Vatandaş Asistanı:</strong> Üyelik gerektirmeyen, ücretsiz günlük hesaplama ve yönlendirme araçları
                   <button type="button" class="inline-link-btn" onclick="portaliAc('baglantilar')">Buradan Aç</button>.
                 </li>
                 <li><strong>Uygulama Simülatörleri:</strong> HTML5, CSS, JavaScript ve Flutter (Dart) ile geliştirilen interaktif arayüzler.</li>
               </ul>
             </div>
             <div class="note">
-              <strong>Bilgilendirme:</strong> Web portallarımızın resmi devlet kurumlarıyla bağlantısı yoktur; yalnızca yönlendirme ve bilgilendirme amaçlı bağımsız platformlardır.
+              <strong>Bilgilendirme:</strong> Vatandaş Asistanı kişisel ve bağımsız bir yardımcı araç platformudur; hiçbir resmi devlet kurumuyla bağlantısı bulunmamaktadır.
             </div>
           </article>
 
-          <!-- Kart 2 -->
           <article class="card">
             <div>
               <div class="card-tag">Geleneksel & Doğal Gıda</div>
@@ -952,7 +931,6 @@
             </div>
           </article>
 
-          <!-- Kart 3 -->
           <article class="card">
             <div>
               <div class="card-tag">Yapı, Tadilat & Araştırma</div>
@@ -972,7 +950,6 @@
         </div>
       </section>
 
-      <!-- KAMPANYA / DUYURU BÖLÜMÜ -->
       <section class="promo-box" id="hakkimda">
         <span class="promo-badge">Özel Toptan Alım Avantajı</span>
         <h2>Geleneksel Gıda Alanındaki Ürünlerimizde 100 kg ve Üzeri Peşin Alımlarda Sürpriz İndirim Fırsatı Sizleri Bekliyor</h2>
@@ -981,7 +958,6 @@
         </p>
       </section>
 
-      <!-- İLETİŞİM BÖLÜMÜ -->
       <section class="box" id="iletisim">
         <h2 class="section-title">İletişim ve Teklif Talebi</h2>
         <p>
@@ -998,8 +974,8 @@
             <a href="https://wa.me/905416429094" target="_blank" rel="noopener">Mesaj Gönder</a>
           </div>
           <div class="contact-item">
-            <span>Günlük Araçlar Merkezi</span>
-            <a href="javascript:void(0)" onclick="portaliAc('baglantilar')">Vatandaş Portalını Aç</a>
+            <span>Günlük Yardımcı Modüller</span>
+            <a href="#iletisim" onclick="portaliAc('baglantilar'); return false;">Vatandaş Asistanını Aç</a>
           </div>
           <div class="contact-item">
             <span>Hizmet Bölgesi</span>
@@ -1009,31 +985,30 @@
       </section>
     </main>
 
-    <!-- SAĞ KENAR PANELİ -->
     <aside class="sidebar" aria-label="Piyasa Özeti ve Hızlı İletişim">
       <div class="side-card">
-        <h3 class="side-title">Anlık Piyasa Özeti</h3>
+        <h3 class="side-title">Piyasa Özeti</h3>
         <table class="market-table">
           <tbody>
             <tr>
               <td>Dolar (USD)</td>
-              <td data-side-rate="USD">...</td>
+              <td data-side-rate="USD">34,85 ₺</td>
             </tr>
             <tr>
               <td>Euro (EUR)</td>
-              <td data-side-rate="EUR">...</td>
+              <td data-side-rate="EUR">36,92 ₺</td>
             </tr>
             <tr>
               <td>Sterlin (GBP)</td>
-              <td data-side-rate="GBP">...</td>
+              <td data-side-rate="GBP">44,30 ₺</td>
             </tr>
             <tr>
               <td>Gram Altın</td>
-              <td data-side-rate="GA">...</td>
+              <td data-side-rate="GA">3.045,00 ₺</td>
             </tr>
             <tr>
               <td>Çeyrek Altın</td>
-              <td data-side-rate="CA">...</td>
+              <td data-side-rate="CA">5.020,00 ₺</td>
             </tr>
           </tbody>
         </table>
@@ -1051,27 +1026,26 @@
       </div>
 
       <div class="side-card">
-        <h3 class="side-title">Pratik Araç Kısayolları</h3>
+        <h3 class="side-title">Vatandaş Asistanı Araçları</h3>
         <ul class="side-menu">
-          <li><a href="javascript:void(0)" onclick="portaliAc('doviz')"><span>Döviz & Altın Çevirici</span> <span>→</span></a></li>
-          <li><a href="javascript:void(0)" onclick="portaliAc('metraj')"><span>İnşaat Metraj Hesabı</span> <span>→</span></a></li>
-          <li><a href="javascript:void(0)" onclick="portaliAc('kdv')"><span>KDV Hesaplama</span> <span>→</span></a></li>
-          <li><a href="javascript:void(0)" onclick="portaliAc('rehber')"><span>İl Alan Kodları & Acil</span> <span>→</span></a></li>
+          <li><button type="button" onclick="portaliAc('doviz')"><span>Döviz & Altın Çevirici</span> <span>→</span></button></li>
+          <li><button type="button" onclick="portaliAc('metraj')"><span>İnşaat Metraj Hesabı</span> <span>→</span></button></li>
+          <li><button type="button" onclick="portaliAc('yakit')"><span>Yakıt & Yol Maliyeti</span> <span>→</span></button></li>
+          <li><button type="button" onclick="portaliAc('kdv')"><span>KDV & Taksit Hesabı</span> <span>→</span></button></li>
+          <li><button type="button" onclick="portaliAc('rehber')"><span>İl Alan Kodları & Acil</span> <span>→</span></button></li>
         </ul>
       </div>
     </aside>
 
   </div>
 
-  <!-- ============================================================
-       SAYFA İÇİ VATANDAŞ PORTALI MODÜL MERKEZİ
-       ============================================================ -->
+  <!-- SAYFA İÇİ VATANDAŞ ASİSTANI MODÜL MERKEZİ -->
   <div class="portal-overlay" id="vatandasPortalModal" role="dialog" aria-modal="true" aria-labelledby="portalModalTitle">
     <div class="portal-modal">
       <div class="portal-header">
         <div>
-          <h2 id="portalModalTitle">VATANDAŞ PORTALI — GÜNLÜK İHTİYAÇ MODÜLLERİ</h2>
-          <p>Üyelik gerektirmeyen ücretsiz pratik araçlar ve hızlı erişim merkezi</p>
+          <h2 id="portalModalTitle">VATANDAŞ ASİSTANI — GÜNLÜK İHTİYAÇ MODÜLLERİ</h2>
+          <p>Bağımsız, ücretsiz ve üyelik gerektirmeyen kişisel yardımcı araçlar merkezi</p>
         </div>
         <button type="button" class="portal-close" onclick="portaliKapat()" aria-label="Kapat">✕</button>
       </div>
@@ -1080,7 +1054,8 @@
         <button type="button" class="tab-btn active" data-tab="baglantilar" onclick="sekmeDegistir('baglantilar')">Hızlı Erişim Bağlantıları</button>
         <button type="button" class="tab-btn" data-tab="doviz" onclick="sekmeDegistir('doviz')">Döviz & Altın Çevirici</button>
         <button type="button" class="tab-btn" data-tab="metraj" onclick="sekmeDegistir('metraj')">İnşaat & Tadilat Metrajı</button>
-        <button type="button" class="tab-btn" data-tab="kdv" onclick="sekmeDegistir('kdv')">KDV Hesaplayıcı</button>
+        <button type="button" class="tab-btn" data-tab="yakit" onclick="sekmeDegistir('yakit')">Yakıt & Yol Maliyeti</button>
+        <button type="button" class="tab-btn" data-tab="kdv" onclick="sekmeDegistir('kdv')">KDV & Taksit Hesabı</button>
         <button type="button" class="tab-btn" data-tab="rehber" onclick="sekmeDegistir('rehber')">İl Alan Kodları & Acil</button>
       </div>
 
@@ -1101,7 +1076,7 @@
               <span>mhrs.gov.tr — Merkezi Hekim Randevu Sistemi</span>
             </a>
             <a href="https://vatandas.uyap.gov.tr" target="_blank" rel="noopener" class="q-link-card">
-              <strong>UYAP Vatandaş Portal</strong>
+              <strong>UYAP Sorgulama</strong>
               <span>vatandas.uyap.gov.tr — Dava ve dosya sorgulama</span>
             </a>
             <a href="https://www.iskur.gov.tr" target="_blank" rel="noopener" class="q-link-card">
@@ -1122,11 +1097,11 @@
             </a>
           </div>
           <div class="portal-disclaimer">
-            <strong>Yasal Uyarı:</strong> Bu bölüm yalnızca ilgili resmi kurumların halka açık internet adreslerine tek noktadan kolay erişim sağlamak amacıyla hazırlanmış bağımsız bir yönlendirme rehberidir.
+            <strong>Yasal Bilgilendirme:</strong> Vatandaş Asistanı, Mustafa Kalaycı tarafından hazırlanan bağımsız ve ücretsiz bir kişisel yardımcı araçtır. Hiçbir resmi devlet kurumuyla kurumsal bağı veya temsil yetkisi yoktur; yalnızca ilgili kurumların halka açık resmi web sitelerine hızlı yönlendirme sağlar.
           </div>
         </div>
 
-        <!-- SEKME 2: CANLI DÖVİZ & ALTIN ÇEVİRİCİ -->
+        <!-- SEKME 2: DÖVİZ & ALTIN ÇEVİRİCİ -->
         <div class="tab-panel" id="tab-doviz">
           <div class="tool-box">
             <div class="tool-grid">
@@ -1141,4 +1116,399 @@
                   <option value="EUR">Euro (EUR)</option>
                   <option value="GBP">İngiliz Sterlini (GBP)</option>
                   <option value="GA">Gram Altın</option>
-                  <option value
+                  <option value="TRY">Türk Lirası (TRY)</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-banner" id="dovizSonuc"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: İNŞAAT & TADİLAT METRAJ HESAPLAYICI -->
+        <div class="tab-panel" id="tab-metraj">
+          <div class="tool-box">
+            <div class="tool-grid">
+              <div class="form-group">
+                <label for="alanEn">En / Uzunluk (Metre)</label>
+                <input type="number" id="alanEn" value="5" min="0.1" step="0.1" oninput="metrajHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="alanBoy">Boy / Yükseklik (Metre)</label>
+                <input type="number" id="alanBoy" value="3" min="0.1" step="0.1" oninput="metrajHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="isTuru">Uygulama Türü</label>
+                <select id="isTuru" onchange="metrajHesapla()">
+                  <option value="duvar">Briket / Tuğla Duvar Örümü</option>
+                  <option value="parke">Laminat Parke Döşeme (%5 Fireli)</option>
+                  <option value="boya">İç Cephe Boya (2 Kat Uygulama)</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-banner" id="metrajSonuc"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: YAKIT TÜKETİMİ & YOL MALİYETİ -->
+        <div class="tab-panel" id="tab-yakit">
+          <div class="tool-box">
+            <div class="tool-grid">
+              <div class="form-group">
+                <label for="yolMesafe">Gidilecek Mesafe (km)</label>
+                <input type="number" id="yolMesafe" value="100" min="1" step="1" oninput="yakitHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="yakitTuketim">100 km Ort. Tüketim (Litre)</label>
+                <input type="number" id="yakitTuketim" value="7.5" min="0.5" step="0.1" oninput="yakitHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="yakitFiyat">Yakıt Litre Fiyatı (₺)</label>
+                <input type="number" id="yakitFiyat" value="26.50" min="1" step="0.1" oninput="yakitHesapla()">
+              </div>
+            </div>
+            <div class="result-banner" id="yakitSonuc"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 5: KDV & TAKSİT HESAPLAYICI -->
+        <div class="tab-panel" id="tab-kdv">
+          <div class="tool-box">
+            <div class="tool-grid">
+              <div class="form-group">
+                <label for="kdvTutar">Tutar (₺)</label>
+                <input type="number" id="kdvTutar" value="1000" min="0" step="any" oninput="kdvHesapla()">
+              </div>
+              <div class="form-group">
+                <label for="kdvOran">KDV Oranı</label>
+                <select id="kdvOran" onchange="kdvHesapla()">
+                  <option value="0.01">%1 (Temel Gıda)</option>
+                  <option value="0.10">%10 (Hizmet / Tekstil)</option>
+                  <option value="0.20" selected>%20 (Genel Oran)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="kdvTip">Hesaplama Türü</label>
+                <select id="kdvTip" onchange="kdvHesapla()">
+                  <option value="haric">KDV Hariç Tutardan Ekle</option>
+                  <option value="dahil">KDV Dahil Tutardan Ayır</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-banner" id="kdvSonuc"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 6: İL ALAN KODLARI & ACİL NUMARALAR -->
+        <div class="tab-panel" id="tab-rehber">
+          <div class="tool-box">
+            <div class="form-group">
+              <label for="kodAra">İl Adı veya Alan Kodu Ara (Örn: Osmaniye, 328, Ankara, 312)</label>
+              <input type="text" id="kodAra" placeholder="İl adı veya alan kodu yazınız..." oninput="alanKoduFiltrele()">
+            </div>
+            <table class="code-table">
+              <thead>
+                <tr>
+                  <th>Plaka</th>
+                  <th>İl / Kurum Adı</th>
+                  <th>Telefon Kodu / Numara</th>
+                </tr>
+              </thead>
+              <tbody id="alanKoduTablosu"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © Copyright 2026 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
+  </footer>
+
+  <script>
+    const kurlar = {
+      USD: 34.85,
+      EUR: 36.92,
+      GBP: 44.30,
+      CHF: 39.45,
+      GA: 3045.00,
+      CA: 5020.00,
+      GUMUS: 35.50
+    };
+
+    function sayiCevir(metin) {
+      if (!metin) return 0;
+      const temiz = String(metin).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+      return parseFloat(temiz) || 0;
+    }
+
+    function kopyaListeyiGuncelle() {
+      const liste1 = document.getElementById('currency-list-1');
+      const liste2 = document.getElementById('currency-list-2');
+      if (liste1 && liste2) {
+        liste2.innerHTML = liste1.innerHTML;
+      }
+    }
+
+    function kurYazdir(kod, satisFiyati, degisimMetni) {
+      const fiyatEl = document.querySelector(`#currency-list-1 [data-rate="${kod}"]`);
+      const degisimEl = document.querySelector(`#currency-list-1 [data-change="${kod}"]`);
+      const yanFiyatEl = document.querySelector(`[data-side-rate="${kod}"]`);
+
+      const formatliFiyat = satisFiyati ? (String(satisFiyati).includes('₺') ? satisFiyati : satisFiyati + ' ₺') : '';
+
+      if (fiyatEl && formatliFiyat) fiyatEl.textContent = formatliFiyat;
+      if (yanFiyatEl && formatliFiyat) yanFiyatEl.textContent = formatliFiyat;
+
+      if (degisimEl && degisimMetni) {
+        const temiz = String(degisimMetni).trim();
+        if (temiz.startsWith('-')) {
+          degisimEl.className = 'rate-down';
+          degisimEl.textContent = '▼ ' + temiz;
+        } else if (temiz === 'Güncel' || temiz === 'Canlı') {
+          degisimEl.className = 'rate-neutral';
+          degisimEl.textContent = temiz;
+        } else {
+          degisimEl.className = 'rate-up';
+          degisimEl.textContent = '▲ ' + temiz;
+        }
+      }
+
+      const sayisal = sayiCevir(satisFiyati);
+      if (sayisal > 0 && kod in kurlar) {
+        kurlar[kod] = sayisal;
+      }
+    }
+
+    function portaliAc(sekmeAdi) {
+      const modal = document.getElementById('vatandasPortalModal');
+      if (!modal) return;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (sekmeAdi) sekmeDegistir(sekmeAdi);
+      dovizHesapla();
+      metrajHesapla();
+      yakitHesapla();
+      kdvHesapla();
+      alanKoduFiltrele();
+    }
+
+    function portaliKapat() {
+      const modal = document.getElementById('vatandasPortalModal');
+      if (!modal) return;
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('vatandasPortalModal').addEventListener('click', function(e) {
+      if (e.target === this) portaliKapat();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') portaliKapat();
+    });
+
+    function sekmeDegistir(sekmeAdi) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === sekmeAdi);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + sekmeAdi);
+      });
+    }
+
+    function dovizHesapla() {
+      const miktarEl = document.getElementById('dovizMiktar');
+      const birimEl = document.getElementById('dovizBirim');
+      const sonucEl = document.getElementById('dovizSonuc');
+      if (!miktarEl || !birimEl || !sonucEl) return;
+
+      const miktar = parseFloat(miktarEl.value) || 0;
+      const birim = birimEl.value;
+      const tlKarsiligi = birim === 'TRY' ? miktar : miktar * (kurlar[birim] || 1);
+      const fmt = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      sonucEl.innerHTML = `
+        <strong>${fmt(miktar)} ${birim}</strong> Karşılığı:<br>
+        • Türk Lirası: <strong>${fmt(tlKarsiligi)} ₺</strong> &nbsp;|&nbsp;
+        • Dolar: <strong>${fmt(tlKarsiligi / kurlar.USD)} $</strong> &nbsp;|&nbsp;
+        • Euro: <strong>${fmt(tlKarsiligi / kurlar.EUR)} €</strong> &nbsp;|&nbsp;
+        • Gram Altın: <strong>${fmt(tlKarsiligi / kurlar.GA)} gr</strong>
+      `;
+    }
+
+    function metrajHesapla() {
+      const enEl = document.getElementById('alanEn');
+      const boyEl = document.getElementById('alanBoy');
+      const turEl = document.getElementById('isTuru');
+      const sonucEl = document.getElementById('metrajSonuc');
+      if (!enEl || !boyEl || !turEl || !sonucEl) return;
+
+      const en = parseFloat(enEl.value) || 0;
+      const boy = parseFloat(boyEl.value) || 0;
+      const tur = turEl.value;
+      const alan = en * boy;
+
+      if (tur === 'duvar') {
+        const briket = Math.ceil(alan * 12.5);
+        const cimento = Math.ceil(alan * 0.35);
+        const kum = (alan * 0.04).toFixed(2);
+        sonucEl.innerHTML = `
+          <strong>Toplam Alan: ${alan.toFixed(2)} m²</strong><br>
+          • Tahmini Briket İhtiyacı: <strong>~${briket} Adet</strong><br>
+          • Harç İçin Çimento: <strong>~${cimento} Torba (50 kg)</strong> &nbsp;|&nbsp; Sıva/Örgü Kumu: <strong>~${kum} m³</strong>
+        `;
+      } else if (tur === 'parke') {
+        const fireliAlan = alan * 1.05;
+        const paket = Math.ceil(fireliAlan / 2.22);
+        sonucEl.innerHTML = `
+          <strong>Net Alan: ${alan.toFixed(2)} m²</strong> (%5 Fire Dahil: <strong>${fireliAlan.toFixed(2)} m²</strong>)<br>
+          • Tahmini Laminat Parke: <strong>${paket} Paket</strong> (Ortalama 2,22 m²/paket baz alınmıştır) &nbsp;|&nbsp; Şilte: <strong>${Math.ceil(alan)} m²</strong>
+        `;
+      } else {
+        const boyaLitre = (alan / 7.5).toFixed(1);
+        sonucEl.innerHTML = `
+          <strong>Toplam Boyanacak Yüzey: ${alan.toFixed(2)} m²</strong><br>
+          • 2 Kat Uygulama İçin Tahmini İç Cephe Boyası: <strong>~${boyaLitre} Litre</strong>
+        `;
+      }
+    }
+
+    function yakitHesapla() {
+      const mesafeEl = document.getElementById('yolMesafe');
+      const tuketimEl = document.getElementById('yakitTuketim');
+      const fiyatEl = document.getElementById('yakitFiyat');
+      const sonucEl = document.getElementById('yakitSonuc');
+      if (!mesafeEl || !tuketimEl || !fiyatEl || !sonucEl) return;
+
+      const mesafe = parseFloat(mesafeEl.value) || 0;
+      const tuketim = parseFloat(tuketimEl.value) || 0;
+      const fiyat = parseFloat(fiyatEl.value) || 0;
+
+      const toplamLitre = (mesafe / 100) * tuketim;
+      const toplamTutar = toplamLitre * fiyat;
+      const kmBasi = mesafe > 0 ? toplamTutar / mesafe : 0;
+      const fmt = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      sonucEl.innerHTML = `
+        • Tahmini Yakıt İhtiyacı: <strong>${fmt(toplamLitre)} Litre</strong><br>
+        • Toplam Yol Maliyeti: <strong>${fmt(toplamTutar)} ₺</strong> &nbsp;|&nbsp;
+        • Kilometre Başına Maliyet: <strong>${fmt(kmBasi)} ₺/km</strong>
+      `;
+    }
+
+    function kdvHesapla() {
+      const tutarEl = document.getElementById('kdvTutar');
+      const oranEl = document.getElementById('kdvOran');
+      const tipEl = document.getElementById('kdvTip');
+      const sonucEl = document.getElementById('kdvSonuc');
+      if (!tutarEl || !oranEl || !tipEl || !sonucEl) return;
+
+      const tutar = parseFloat(tutarEl.value) || 0;
+      const oran = parseFloat(oranEl.value) || 0.20;
+      const tip = tipEl.value;
+      const fmt = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      let net = 0, kdv = 0, toplam = 0;
+      if (tip === 'haric') {
+        net = tutar;
+        kdv = tutar * oran;
+        toplam = net + kdv;
+      } else {
+        toplam = tutar;
+        net = tutar / (1 + oran);
+        kdv = toplam - net;
+      }
+
+      sonucEl.innerHTML = `
+        • KDV Hariç Net Tutar: <strong>${fmt(net)} ₺</strong><br>
+        • KDV Tutarı (%${Math.round(oran * 100)}): <strong>${fmt(kdv)} ₺</strong><br>
+        • Genel Toplam (KDV Dahil): <strong>${fmt(toplam)} ₺</strong>
+      `;
+    }
+
+    const rehberVerileri = [
+      { plaka: 'ACİL', ad: '112 Acil Çağrı Merkezi (Ambulans, İtfaiye, Polis, Jandarma)', kod: '112' },
+      { plaka: 'ACİL', ad: 'AFAD Acil Durum', kod: '122' },
+      { plaka: 'ACİL', ad: 'Orman Yangını İhbar', kod: '177' },
+      { plaka: '80', ad: 'Osmaniye / Düziçi', kod: '0 328' },
+      { plaka: '01', ad: 'Adana', kod: '0 322' },
+      { plaka: '06', ad: 'Ankara', kod: '0 312' },
+      { plaka: '10', ad: 'Balıkesir', kod: '0 266' },
+      { plaka: '17', ad: 'Çanakkale', kod: '0 286' },
+      { plaka: '27', ad: 'Gaziantep', kod: '0 342' },
+      { plaka: '31', ad: 'Hatay', kod: '0 326' },
+      { plaka: '34', ad: 'İstanbul (Avrupa / Anadolu)', kod: '0 212 / 0 216' },
+      { plaka: '35', ad: 'İzmir', kod: '0 232' },
+      { plaka: '46', ad: 'Kahramanmaraş', kod: '0 344' },
+      { plaka: '33', ad: 'Mersin', kod: '0 324' }
+    ];
+
+    function alanKoduFiltrele() {
+      const inputEl = document.getElementById('kodAra');
+      const tbody = document.getElementById('alanKoduTablosu');
+      if (!inputEl || !tbody) return;
+
+      const aranan = inputEl.value.toLowerCase().trim();
+      const filtreli = rehberVerileri.filter(item =>
+        item.ad.toLowerCase().includes(aranan) ||
+        item.kod.toLowerCase().includes(aranan) ||
+        item.plaka.toLowerCase().includes(aranan)
+      );
+
+      tbody.innerHTML = filtreli.map(item => `
+        <tr>
+          <td><strong>${item.plaka}</strong></td>
+          <td>${item.ad}</td>
+          <td><strong>${item.kod}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    async function kurlariGuncelle() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.rates || !data.rates.TRY) return;
+
+        const tryRate = data.rates.TRY;
+        const eurTry = data.rates.EUR ? tryRate / data.rates.EUR : kurlar.EUR;
+        const gbpTry = data.rates.GBP ? tryRate / data.rates.GBP : kurlar.GBP;
+        const chfTry = data.rates.CHF ? tryRate / data.rates.CHF : kurlar.CHF;
+        const fmt = (val) => val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+
+        kurYazdir('USD', fmt(tryRate), 'Canlı');
+        kurYazdir('EUR', fmt(eurTry), 'Canlı');
+        kurYazdir('GBP', fmt(gbpTry), 'Canlı');
+        kurYazdir('CHF', fmt(chfTry), 'Canlı');
+
+        if (data.rates.XAU) {
+          const gramAltin = (tryRate / data.rates.XAU) / 31.1034768;
+          kurYazdir('GA', fmt(gramAltin), 'Canlı');
+          kurYazdir('CA', fmt(gramAltin * 1.635), 'Canlı');
+        }
+        if (data.rates.XAG) {
+          const gramGumus = (tryRate / data.rates.XAG) / 31.1034768;
+          kurYazdir('GUMUS', fmt(gramGumus), 'Canlı');
+        }
+
+        kopyaListeyiGuncelle();
+        dovizHesapla();
+      } catch (err) {
+        // Ağ veya tarayıcı engeli durumunda mevcut kurlar ve çevirici sorunsuz çalışır
+      }
+    }
+
+    kopyaListeyiGuncelle();
+    dovizHesapla();
+    metrajHesapla();
+    yakitHesapla();
+    kdvHesapla();
+    alanKoduFiltrele();
+    kurlariGuncelle();
+    setInterval(kurlariGuncelle, 60000);
+  </script>
+
+</body>
+</html>
