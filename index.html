@@ -152,7 +152,7 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -160,7 +160,7 @@
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
@@ -193,7 +193,7 @@
     .hero {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 52px 24px 46px;
+      padding: 48px 24px 42px;
       text-align: center;
     }
 
@@ -210,7 +210,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-size: clamp(2rem, 4vw, 2.85rem);
       font-weight: 800;
       color: var(--text);
       line-height: 1.2;
@@ -218,10 +218,10 @@
     }
 
     .hero p {
-      max-width: 760px;
-      margin: 0 auto 26px;
+      max-width: 780px;
+      margin: 0 auto 24px;
       color: var(--text-secondary);
-      font-size: 1.04rem;
+      font-size: 1.03rem;
     }
 
     .hero-actions {
@@ -235,10 +235,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 22px;
+      padding: 11px 20px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
@@ -258,7 +258,7 @@
     .btn-outline { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
     .btn-outline:hover { background: var(--surface-alt); }
 
-    /* 3 Sütunlu Sayfa Düzeni */
+    /* 3 Sütunlu Ana Yerleşim */
     .page-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -417,12 +417,16 @@
       min-width: 0;
     }
 
+    .content-block {
+      margin-bottom: 34px;
+    }
+
     .section-header {
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .section-title {
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 4px;
@@ -430,14 +434,13 @@
 
     .section-subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -445,7 +448,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -453,34 +456,34 @@
     }
 
     .card-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: var(--primary-light);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .card p {
       color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 12px;
+      font-size: 0.91rem;
+      margin-bottom: 10px;
     }
 
     .card ul {
       padding-left: 18px;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .card ul li {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .inline-btn {
@@ -503,9 +506,9 @@
       font-size: 0.82rem;
       color: var(--muted);
       background: var(--surface-alt);
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
       border-left: 3px solid var(--primary-light);
     }
 
@@ -513,15 +516,15 @@
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
       border-radius: 12px;
-      padding: 26px;
-      margin-bottom: 24px;
+      padding: 24px;
+      margin-bottom: 34px;
       box-shadow: var(--shadow-md);
     }
 
     .promo-badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.18);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
@@ -530,28 +533,76 @@
     }
 
     .promo-box h2 {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       margin-bottom: 8px;
     }
 
     .promo-box p {
       color: #dbeafe;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: var(--shadow-sm);
+    }
+
+    /* SSS Akordeon */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: none;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-q:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 14px 18px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
     }
 
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .contact-item {
@@ -585,7 +636,7 @@
       inset: 0;
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(5px);
-      z-index: 999;
+      z-index: 9999;
       padding: 20px;
       overflow-y: auto;
       align-items: flex-start;
@@ -599,8 +650,8 @@
     .assistant-modal {
       background: var(--surface);
       width: 100%;
-      max-width: 1020px;
-      margin: 24px auto;
+      max-width: 1080px;
+      margin: 20px auto;
       border-radius: 14px;
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
@@ -618,7 +669,7 @@
     }
 
     .assistant-header h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
     }
 
@@ -646,19 +697,19 @@
     .assistant-tabs {
       display: flex;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text-secondary);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -670,7 +721,7 @@
     }
 
     .assistant-body {
-      padding: 22px;
+      padding: 20px;
     }
 
     .tab-content {
@@ -691,7 +742,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding: 14px;
+      padding: 13px 14px;
       border-radius: 10px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -705,12 +756,12 @@
 
     .link-card strong {
       color: var(--primary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .link-card span {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .tool-panel {
@@ -718,11 +769,23 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .tool-panel:last-child {
+      margin-bottom: 0;
+    }
+
+    .tool-panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
     }
 
     .tool-inputs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
       margin-bottom: 14px;
     }
@@ -734,17 +797,19 @@
     }
 
     .field label {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
-      font-size: 0.94rem;
+      font-family: inherit;
+      font-size: 0.93rem;
       background: #ffffff;
       color: var(--text);
     }
@@ -755,7 +820,7 @@
       border-left: 4px solid var(--primary);
       border-radius: 8px;
       padding: 14px 16px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .info-table {
@@ -790,9 +855,7 @@
 
     /* En Alt Telif Hakkı Bölümü */
     .site-footer {
-      display: block !important;
-      visibility: visible !important;
-      opacity: 1 !important;
+      display: block;
       width: 100%;
       background-color: #0f172a;
       color: #ffffff;
@@ -841,7 +904,10 @@
       <a href="#" class="brand">Mustafa <span>Kalaycı</span></a>
       <div class="nav-links">
         <a href="#projeler">Faaliyet Alanları</a>
-        <a href="#hakkimda">Kurumsal & Kampanya</a>
+        <a href="#dogal-urunler">Doğal Ürünler</a>
+        <a href="#insaathizmet">İnşaat & Tadilat</a>
+        <a href="#tarih-notlari">Tarih & Kültür</a>
+        <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
         <button type="button" class="nav-assistant-btn" data-open-assistant="baglantilar">Vatandaş Asistanı</button>
       </div>
@@ -875,7 +941,10 @@
         <h3 class="side-title">Hızlı Erişim</h3>
         <ul class="side-menu">
           <li><a href="#projeler"><span>Faaliyet Alanları</span> <span>→</span></a></li>
-          <li><a href="#hakkimda"><span>Toptan Alım Fırsatı</span> <span>→</span></a></li>
+          <li><a href="#dogal-urunler"><span>Doğal Ürün Kataloğu</span> <span>→</span></a></li>
+          <li><a href="#insaathizmet"><span>İnşaat & Tadilat</span> <span>→</span></a></li>
+          <li><a href="#tarih-notlari"><span>Yerel Tarih Notları</span> <span>→</span></a></li>
+          <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
           <li><a href="#iletisim"><span>İletişim & Teklif</span> <span>→</span></a></li>
         </ul>
       </div>
@@ -891,14 +960,16 @@
 
       <div class="side-card assistant-box">
         <h3 class="side-title">Vatandaş Asistanı</h3>
-        <p>Günlük pratik hesaplayıcılar, alan kodları, yakıt/KDV hesabı ve tek ekran hızlı erişim modülleri.</p>
+        <p>Mesafe/yol, kredi/taksit, metraj, vakit/hava, eczane/sorgu ve IBAN/not araçları tek pencerede.</p>
         <button type="button" class="btn" data-open-assistant="baglantilar">Asistanı Aç →</button>
       </div>
     </aside>
 
     <!-- ORTA İÇERİK -->
     <main class="main-content">
-      <section id="projeler">
+
+      <!-- 1. FAALİYET ALANLARI -->
+      <section class="content-block" id="projeler">
         <div class="section-header">
           <h2 class="section-title">Faaliyet Alanları ve Projeler</h2>
           <p class="section-subtitle">Dijital çözümlerden doğal üretime ve yapı uygulamalarına kadar profesyonel hizmetlerimiz</p>
@@ -909,10 +980,7 @@
             <div>
               <div class="card-tag">Dijital & Yazılım Çözümleri</div>
               <h3>Dijital Projeler ve Web Araçları</h3>
-              <p>
-                Günlük ihtiyaçlara yönelik pratik araçları ve hızlı erişim bağlantılarını sade,
-                güvenli ve mobil uyumlu arayüzlerde sunuyoruz.
-              </p>
+              <p>Günlük ihtiyaçlara yönelik pratik araçları ve hızlı erişim bağlantılarını sade, güvenli ve mobil uyumlu arayüzlerde sunuyoruz.</p>
               <ul>
                 <li>
                   <strong>Vatandaş Asistanı:</strong> Üyelik gerektirmeyen, ücretsiz günlük hesaplama ve yönlendirme araçları
@@ -930,9 +998,7 @@
             <div>
               <div class="card-tag">Geleneksel & Doğal Gıda</div>
               <h3>Doğal ve Geleneksel Üretim</h3>
-              <p>
-                Katkı maddesi kullanmadan, geleneksel yöntemlerle hazırlanan doğal ve yöresel ürünleri doğrudan tüketiciyle buluşturuyoruz.
-              </p>
+              <p>Katkı maddesi kullanmadan, geleneksel yöntemlerle hazırlanan doğal ve yöresel ürünleri doğrudan tüketiciyle buluşturuyoruz.</p>
               <ul>
                 <li><strong>Doğal Üzüm Pekmezi ve Tahin:</strong> Özenle seçilen mahsullerden geleneksel yöntemlerle hazırlanan üretim.</li>
                 <li><strong>Karakovan ve Süzme Bal:</strong> Doğal koşullarda elde edilen petek karakovan ve süzme bal çeşitleri.</li>
@@ -947,21 +1013,66 @@
             <div>
               <div class="card-tag">Yapı, Tadilat & Araştırma</div>
               <h3>İnşaat, Tarih, Kültür ve Saha Çalışmaları</h3>
-              <p>
-                Bölgesel tarih araştırmaları ile profesyonel yapı ve uygulama işlerini saha tecrübesiyle birleştiriyoruz.
-              </p>
+              <p>Bölgesel tarih araştırmaları ile profesyonel yapı ve uygulama işlerini saha tecrübesiyle birleştiriyoruz.</p>
               <ul>
                 <li><strong>Yerel Tarih İncelemeleri:</strong> Düziçi ve çevresindeki tarihi yapılar, hatlar ve coğrafi güzergâhlar üzerine incelemeler.</li>
-                <li><strong>Uygulamalı İnşaat & Tadilat:</strong> Anahtar teslim inşaat, 2/3 peşinat ile taksitli ödeme avantajları, metraj ve malzeme hesaplamaları, plan-proje çalışmaları, bakım, onarım ve dekorasyon işleri.</li>
+                <li><strong>Uygulamalı İnşaat & Tadilat:</strong> Anahtar teslim inşaat, 2/3 peşinat ile taksitli ödeme avantajları, metraj ve malzeme hesaplamaları, bakım, onarım ve dekorasyon işleri.</li>
               </ul>
             </div>
             <div class="note">
-              Resmi ve yoğun inşaat stresinden uzak, tek muhatap ile bütçenize uygun, ferah bir ev veya iş yeri için bizimle iletişime geçip detaylı bilgi alabilirsiniz.
+              Resmi ve yoğun inşaat stresinden uzak, tek muhatap ile bütçenize uygun, ferah bir ev veya iş yeri için detaylı bilgi alabilirsiniz.
             </div>
           </article>
         </div>
       </section>
 
+      <!-- 2. DOĞAL ÜRÜNLER KATALOĞU -->
+      <section class="content-block" id="dogal-urunler">
+        <div class="section-header">
+          <h2 class="section-title">Doğal Ürünler Kataloğu & Fayda Rehberi</h2>
+          <p class="section-subtitle">Katkısız yöresel üretim ürünlerimizin özellikleri ve saklama önerileri</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Doğal Enerji Kaynağı</div>
+              <h3>Doğal Üzüm Pekmezi</h3>
+              <p>Seçkin üzümlerden geleneksel usullerle kaynatılarak hazırlanan yoğun kıvamlı, katkısız pekmez.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Kahvaltılarda, tahinle karıştırılarak veya doğal tatlandırıcı olarak tüketilebilir.</li>
+                <li><strong>Saklama:</strong> Serin, güneş görmeyen yerde cam/uygun kapta kapalı muhafaza ediniz.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Taş Değirmen Lezzeti</div>
+              <h3>Doğal Tahin</h3>
+              <p>Özenle kavrulmuş susamlardan elde edilen, akışkan ve aromatik doğal tahin.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Pekmezle klasik ikili olarak veya hamur ve tatlı tariflerinde tercih edilir.</li>
+                <li><strong>Saklama:</strong> Oda sıcaklığında veya serin ortamda ağzı kapalı saklanmalıdır.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Kovan Bereketi</div>
+              <h3>Karakovan & Süzme Bal</h3>
+              <p>Doğal flora şartlarında üretilen petek karakovan balı ve özenle süzülmüş bal çeşitleri.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Günlük doğal beslenmede doğrudan veya ılık içeceklerle tüketilebilir.</li>
+                <li><strong>Saklama:</strong> Doğrudan güneş ışığından uzak, kuru ve serin ortamda saklayınız.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- KAMPANYA BANNERI -->
       <section class="promo-box" id="hakkimda">
         <span class="promo-badge">Özel Toptan Alım Avantajı</span>
         <h2>Geleneksel Gıda Alanındaki Ürünlerimizde 100 kg ve Üzeri Peşin Alımlarda Sürpriz İndirim Fırsatı Sizleri Bekliyor</h2>
@@ -970,6 +1081,116 @@
         </p>
       </section>
 
+      <!-- 3. İNŞAAT & TADİLAT HİZMET KAPSAMI -->
+      <section class="content-block" id="insaathizmet">
+        <div class="section-header">
+          <h2 class="section-title">İnşaat & Tadilat Hizmet Kapsamı</h2>
+          <p class="section-subtitle">Keşiften teslimata tek muhatap, net metraj ve esnek ödeme planı yaklaşımı</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Kaba & İnce Yapı</div>
+              <h3>Anahtar Teslim & Duvar / Balkon İşleri</h3>
+              <ul>
+                <li><strong>Briket & Tuğla Örme:</strong> Balkon duvarı, bölme duvar ve tadilat uygulamaları.</li>
+                <li><strong>Cam Balkon & Kapama:</strong> Mevcut alanlara uygun ölçülendirme ve düzenli montaj.</li>
+                <li><strong>Esnek Ödeme Yaklaşımı:</strong> Uygun projelerde 2/3 peşinat + taksitli ödeme kolaylıkları.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">İç Mekan & Dekorasyon</div>
+              <h3>Zemin, Lambri & Akustik Uygulamalar</h3>
+              <ul>
+                <li><strong>Laminat Parke & Seramik:</strong> Fire payı hesaplanmış zemin kaplama ve fayans işleri.</li>
+                <li><strong>Duvar Paneli & Lambri:</strong> Akustik panel, PVC/ahşap lambri ve duvar dekorasyonu.</li>
+                <li><strong>Boya, Sıva & Onarım:</strong> İç cephe boya, tamirat ve yenileme uygulamaları.</li>
+              </ul>
+            </div>
+            <div class="note">
+              Metraj ve malzeme adetlerini anında test etmek için <button type="button" class="inline-btn" data-open-assistant="metraj">Metraj Hesabını Aç</button>.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. DÜZİÇİ & ÇEVRESİ YEREL TARİH & KÜLTÜR NOTLARI -->
+      <section class="content-block" id="tarih-notlari">
+        <div class="section-header">
+          <h2 class="section-title">Düziçi & Çevresi Yerel Tarih ve Kültür Notları</h2>
+          <p class="section-subtitle">Çukurova ile İç Anadolu/Doğu bağlantısındaki tarihi hatlar, yapılar ve coğrafi hafıza</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Güzergâh & Ulaşım Hafızası</div>
+              <h3>Amanos Geçitleri ve Tarihi Yollar</h3>
+              <p>
+                Düziçi ve çevresi, tarih boyunca ticaret, göç ve askeri güzergâhların kesiştiği stratejik bir eşikte yer alır.
+                Dağ eteklerindeki eski patikalar, pınar başları ve yerleşim dokusu yerel belleğin temel taşlarını oluşturur.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Kültürel Miras</div>
+              <h3>Yöresel Yaşam, Üretim ve Komşuluk</h3>
+              <p>
+                Yayla kültürü, bağ-bahçe emeği, geleneksel pekmez ve bal üretimi ile ortak iş kültürü bölgenin kimliğini yaşatır.
+                Geçmiş kayıtları bugünkü saha gözlemleriyle birleştirerek yerel tarih notları derliyoruz.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. SIKÇA SORULAN SORULAR (SSS) -->
+      <section class="content-block" id="sss">
+        <div class="section-header">
+          <h2 class="section-title">Sıkça Sorulan Sorular (SSS)</h2>
+          <p class="section-subtitle">Hizmetlerimiz, siparişler ve Vatandaş Asistanı hakkında merak edilenler</p>
+        </div>
+
+        <div class="faq-list" id="faqContainer">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Vatandaş Asistanı ücretli mi veya üyelik gerektiriyor mu?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Hayır. Vatandaş Asistanı tamamen ücretsizdir, üyelik gerektirmez ve resmi devlet kurumlarından bağımsız bir kişisel yardımcı araçtır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>100 kg ve üzeri doğal gıda siparişlerinde nasıl avantaj sağlanıyor?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Pekmez, tahin ve bal ürünlerinde 100 kg ve üzeri peşin alımlarda sürpriz toptan indirim ve toplu sevkiyat planlaması sunulmaktadır. Detaylar için telefon veya WhatsApp hattından ulaşabilirsiniz.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>İnşaat ve tadilat işlerinde keşif ve ödeme nasıl ilerliyor?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              İhtiyaç duyulan alana göre metraj ve uygulama kapsamı netleştirilir; uygun işlerde 2/3 peşinat ile taksitli ödeme seçenekleri ve tek muhatap iletişim sağlanır.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- İLETİŞİM -->
       <section class="box" id="iletisim">
         <h2 class="section-title">İletişim ve Teklif Talebi</h2>
         <p>
@@ -1027,10 +1248,10 @@
         <h3 class="side-title">Vatandaş Asistanı Araçları</h3>
         <ul class="side-menu">
           <li><button type="button" data-open-assistant="doviz"><span>Döviz & Altın Çevirici</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="metraj"><span>İnşaat Metraj Hesabı</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="yakit"><span>Yakıt & Yol Maliyeti</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="kdv"><span>KDV Hesaplayıcı</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="rehber"><span>İl Alan Kodları & Acil</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="mesafe"><span>Mesafe, Yol & Kredi</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="metraj"><span>Detaylı Metraj & KDV</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="vakit"><span>Vakit, Hava & Eczane</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="araclar"><span>IBAN, Not & Alan Kodu</span> <span>→</span></button></li>
         </ul>
       </div>
     </aside>
@@ -1049,15 +1270,16 @@
       </div>
 
       <div class="assistant-tabs">
-        <button type="button" class="tab-btn active" data-t="baglantilar">Hızlı Erişim Bağlantıları</button>
-        <button type="button" class="tab-btn" data-t="doviz">Döviz & Altın Çevirici</button>
-        <button type="button" class="tab-btn" data-t="metraj">İnşaat & Tadilat Metrajı</button>
-        <button type="button" class="tab-btn" data-t="yakit">Yakıt & Yol Maliyeti</button>
-        <button type="button" class="tab-btn" data-t="kdv">KDV Hesaplayıcı</button>
-        <button type="button" class="tab-btn" data-t="rehber">İl Alan Kodları & Acil</button>
+        <button type="button" class="tab-btn active" data-tab-target="baglantilar">Hızlı Erişim</button>
+        <button type="button" class="tab-btn" data-tab-target="doviz">Döviz & Altın</button>
+        <button type="button" class="tab-btn" data-tab-target="mesafe">Mesafe, Yol & Kredi</button>
+        <button type="button" class="tab-btn" data-tab-target="metraj">Detaylı Metraj & KDV</button>
+        <button type="button" class="tab-btn" data-tab-target="vakit">Vakit, Hava & Eczane</button>
+        <button type="button" class="tab-btn" data-tab-target="araclar">IBAN, Not & Kodlar</button>
       </div>
 
       <div class="assistant-body">
+        <!-- SEKME 1: HIZLI ERİŞİM -->
         <div class="tab-content active" id="panel-baglantilar">
           <div class="links-grid">
             <a href="https://www.turkiye.gov.tr" target="_blank" rel="noopener" class="link-card">
@@ -1078,19 +1300,19 @@
             </a>
             <a href="https://www.iskur.gov.tr" target="_blank" rel="noopener" class="link-card">
               <strong>İŞKUR İş Arayan</strong>
-              <span>iskur.gov.tr — İş ilanları ve işsizlik ödeneği</span>
+              <span>iskur.gov.tr — İş ilanları ve destekler</span>
             </a>
             <a href="https://www.kosgeb.gov.tr" target="_blank" rel="noopener" class="link-card">
               <strong>KOSGEB Destekleri</strong>
-              <span>kosgeb.gov.tr — KOBİ ve girişimcilik destekleri</span>
+              <span>kosgeb.gov.tr — KOBİ ve girişimcilik</span>
             </a>
             <a href="https://www.duzici.bel.tr" target="_blank" rel="noopener" class="link-card">
               <strong>Düziçi Belediyesi</strong>
-              <span>duzici.bel.tr — Yerel belediye duyuru ve işlemleri</span>
+              <span>duzici.bel.tr — Yerel belediye işlemleri</span>
             </a>
             <a href="https://www.afad.gov.tr/depremler" target="_blank" rel="noopener" class="link-card">
               <strong>AFAD Son Depremler</strong>
-              <span>afad.gov.tr — Güncel sismik hareket kayıtları</span>
+              <span>afad.gov.tr — Güncel deprem kayıtları</span>
             </a>
           </div>
           <div class="disclaimer">
@@ -1098,8 +1320,10 @@
           </div>
         </div>
 
+        <!-- SEKME 2: DÖVİZ & ALTIN ÇEVİRİCİ -->
         <div class="tab-content" id="panel-doviz">
           <div class="tool-panel">
+            <h3>Döviz & Altın Çevirici</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="cMiktar">Tutar Giriniz</label>
@@ -1112,6 +1336,7 @@
                   <option value="EUR">Euro (EUR)</option>
                   <option value="GBP">İngiliz Sterlini (GBP)</option>
                   <option value="GA">Gram Altın</option>
+                  <option value="CA">Çeyrek Altın</option>
                   <option value="TRY">Türk Lirası (TRY)</option>
                 </select>
               </div>
@@ -1120,8 +1345,62 @@
           </div>
         </div>
 
+        <!-- SEKME 3: MESAFE, YOL & KREDİ/TAKSİT -->
+        <div class="tab-content" id="panel-mesafe">
+          <div class="tool-panel">
+            <h3>İller Arası Mesafe, Yol Süresi & Yakıt Maliyeti</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="rotaSec">Hazır Rota Seçin (veya km girin)</label>
+                <select id="rotaSec">
+                  <option value="110|1.5">Osmaniye / Düziçi → Adana (~110 km)</option>
+                  <option value="130|1.8">Osmaniye / Düziçi → Gaziantep (~130 km)</option>
+                  <option value="540|6.2">Osmaniye / Düziçi → Ankara (~540 km)</option>
+                  <option value="990|11.0">Osmaniye / Düziçi → İstanbul (~990 km)</option>
+                  <option value="910|10.2">Osmaniye / Düziçi → İzmir (~910 km)</option>
+                  <option value="1280|14.5">Osmaniye / Düziçi → Susurluk / Balıkesir (~1.280 km)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="yMesafe">Mesafe (km)</label>
+                <input type="number" id="yMesafe" value="110" min="1" step="1">
+              </div>
+              <div class="field">
+                <label for="yTuketim">100 km Ort. Tüketim (lt)</label>
+                <input type="number" id="yTuketim" value="7.5" min="0.5" step="0.1">
+              </div>
+              <div class="field">
+                <label for="yFiyat">Yakıt Litre Fiyatı (₺)</label>
+                <input type="number" id="yFiyat" value="44.50" min="1" step="0.1">
+              </div>
+            </div>
+            <div class="output-box" id="ySonuc"></div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>Kredi & Taksit Hesaplayıcı</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="krTutar">Ana Tutar (₺)</label>
+                <input type="number" id="krTutar" value="100000" min="100" step="500">
+              </div>
+              <div class="field">
+                <label for="krVade">Vade (Ay)</label>
+                <input type="number" id="krVade" value="12" min="1" max="120" step="1">
+              </div>
+              <div class="field">
+                <label for="krOran">Aylık Faiz / Vade Farkı (%)</label>
+                <input type="number" id="krOran" value="3.5" min="0" max="50" step="0.1">
+              </div>
+            </div>
+            <div class="output-box" id="krSonuc"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: DETAYLI METRAJ & KDV -->
         <div class="tab-content" id="panel-metraj">
           <div class="tool-panel">
+            <h3>Detaylı İnşaat & Tadilat Metraj Hesaplayıcı</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="mEn">En / Uzunluk (m)</label>
@@ -1136,36 +1415,18 @@
                 <select id="mTur">
                   <option value="duvar">Briket / Tuğla Duvar Örümü</option>
                   <option value="parke">Laminat Parke Döşeme (%5 Fireli)</option>
+                  <option value="seramik">Seramik / Fayans Döşeme (%8 Fireli)</option>
+                  <option value="sap">Şap / Sıva Harç Hesabı</option>
+                  <option value="panel">Duvar Paneli / Lambri Hesabı</option>
                   <option value="boya">İç Cephe Boya (2 Kat Uygulama)</option>
                 </select>
               </div>
             </div>
             <div class="output-box" id="mSonuc"></div>
           </div>
-        </div>
 
-        <div class="tab-content" id="panel-yakit">
           <div class="tool-panel">
-            <div class="tool-inputs">
-              <div class="field">
-                <label for="yMesafe">Mesafe (km)</label>
-                <input type="number" id="yMesafe" value="100" min="1" step="1">
-              </div>
-              <div class="field">
-                <label for="yTuketim">100 km Ort. Tüketim (lt)</label>
-                <input type="number" id="yTuketim" value="7.5" min="0.5" step="0.1">
-              </div>
-              <div class="field">
-                <label for="yFiyat">Litre Fiyatı (₺)</label>
-                <input type="number" id="yFiyat" value="44.50" min="1" step="0.1">
-              </div>
-            </div>
-            <div class="output-box" id="ySonuc"></div>
-          </div>
-        </div>
-
-        <div class="tab-content" id="panel-kdv">
-          <div class="tool-panel">
+            <h3>KDV Hesaplayıcı</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="kTutar">Tutar (₺)</label>
@@ -1191,8 +1452,51 @@
           </div>
         </div>
 
-        <div class="tab-content" id="panel-rehber">
+        <!-- SEKME 5: VAKİT, HAVA & ECZANE -->
+        <div class="tab-content" id="panel-vakit">
           <div class="tool-panel">
+            <h3>Şehir Bazlı Namaz Vakitleri, Hava Durumu & Nöbetçi Eczane Hızlı Erişim</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="sehirSec">Şehir Seçiniz</label>
+                <select id="sehirSec">
+                  <option value="OSMANIYE">Osmaniye / Düziçi</option>
+                  <option value="ADANA">Adana</option>
+                  <option value="ANKARA">Ankara</option>
+                  <option value="ISTANBUL">İstanbul</option>
+                  <option value="IZMIR">İzmir</option>
+                  <option value="BALIKESIR">Balıkesir</option>
+                  <option value="CANAKKALE">Çanakkale</option>
+                </select>
+              </div>
+            </div>
+            <div class="links-grid" id="sehirBaglantilari"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 6: IBAN, NOT DEFTERİ & ALAN KODLARI -->
+        <div class="tab-content" id="panel-araclar">
+          <div class="tool-panel">
+            <h3>IBAN Format Kontrolü</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="ibanGiris">TR IBAN Numarası</label>
+                <input type="text" id="ibanGiris" placeholder="TR00 0000 0000 0000 0000 0000 00">
+              </div>
+            </div>
+            <div class="output-box" id="ibanSonuc"></div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>Kişisel Hızlı Not Defteri (Tarayıcıda Kaydedilir)</h3>
+            <div class="field">
+              <label for="notDefteri">Notlarınız (Alışveriş, metraj, telefon veya hatırlatmalar)</label>
+              <textarea id="notDefteri" rows="3" placeholder="Buraya yazdığınız notlar bu tarayıcıda otomatik saklanır..."></textarea>
+            </div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>İl Alan Kodları & Acil Hatlar</h3>
             <div class="field">
               <label for="rAra">İl Adı veya Alan Kodu Ara (Örn: Osmaniye, 328, Ankara, 312)</label>
               <input type="text" id="rAra" placeholder="İl adı veya alan kodu yazınız...">
@@ -1274,10 +1578,14 @@
 
       function sekmeAc(sekmeAdi) {
         const hedef = sekmeAdi || 'baglantilar';
-        document.querySelectorAll('#assistantModal .tab-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-t') === hedef);
+        const modal = document.getElementById('assistantModal');
+        if (!modal) return;
+
+        modal.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab-target') === hedef);
         });
-        document.querySelectorAll('#assistantModal .tab-content').forEach(function (panel) {
+
+        modal.querySelectorAll('.tab-content').forEach(function (panel) {
           panel.classList.toggle('active', panel.id === 'panel-' + hedef);
         });
       }
@@ -1300,6 +1608,54 @@
           '• Gram Altın: <strong>' + sayiBicimle(tlTutar / kurDegerleri.GA) + ' gr</strong>';
       }
 
+      function yakitHesapla() {
+        const mesafeEl = document.getElementById('yMesafe');
+        const tuketimEl = document.getElementById('yTuketim');
+        const fiyatEl = document.getElementById('yFiyat');
+        const sonucEl = document.getElementById('ySonuc');
+        if (!mesafeEl || !tuketimEl || !fiyatEl || !sonucEl) return;
+
+        const mesafe = parseFloat(mesafeEl.value) || 0;
+        const tuketim = parseFloat(tuketimEl.value) || 0;
+        const fiyat = parseFloat(fiyatEl.value) || 0;
+
+        const toplamLitre = (mesafe / 100) * tuketim;
+        const toplamTutar = toplamLitre * fiyat;
+        const kmBasi = mesafe > 0 ? toplamTutar / mesafe : 0;
+        const tahminiSaat = (mesafe / 80).toFixed(1);
+
+        sonucEl.innerHTML =
+          '• Mesafe: <strong>' + mesafe + ' km</strong> &nbsp;|&nbsp; Tahmini Sürüş: <strong>~' + tahminiSaat + ' saat</strong> (80 km/s ort.)<br>' +
+          '• Tahmini Yakıt: <strong>' + sayiBicimle(toplamLitre) + ' Litre</strong> &nbsp;|&nbsp; ' +
+          '• Toplam Yol Maliyeti: <strong>' + sayiBicimle(toplamTutar) + ' ₺</strong> (' + sayiBicimle(kmBasi) + ' ₺/km)';
+      }
+
+      function krediHesapla() {
+        const tutarEl = document.getElementById('krTutar');
+        const vadeEl = document.getElementById('krVade');
+        const oranEl = document.getElementById('krOran');
+        const sonucEl = document.getElementById('krSonuc');
+        if (!tutarEl || !vadeEl || !oranEl || !sonucEl) return;
+
+        const tutar = parseFloat(tutarEl.value) || 0;
+        const vade = Math.max(1, parseInt(vadeEl.value, 10) || 1);
+        const r = (parseFloat(oranEl.value) || 0) / 100;
+
+        let aylikTaksit = 0;
+        if (r === 0) {
+          aylikTaksit = tutar / vade;
+        } else {
+          const carpan = Math.pow(1 + r, vade);
+          aylikTaksit = (tutar * r * carpan) / (carpan - 1);
+        }
+        const toplamOdeme = aylikTaksit * vade;
+
+        sonucEl.innerHTML =
+          '• Aylık Taksit Tutarı: <strong>' + sayiBicimle(aylikTaksit) + ' ₺</strong> (' + vade + ' ay)<br>' +
+          '• Toplam Geri Ödeme: <strong>' + sayiBicimle(toplamOdeme) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• Toplam Faiz / Vade Farkı: <strong>' + sayiBicimle(Math.max(0, toplamOdeme - tutar)) + ' ₺</strong>';
+      }
+
       function metrajHesapla() {
         const enEl = document.getElementById('mEn');
         const boyEl = document.getElementById('mBoy');
@@ -1318,7 +1674,7 @@
           const kum = (alan * 0.04).toFixed(2);
           sonucEl.innerHTML =
             '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
-            '• Tahmini Briket İhtiyacı: <strong>~' + briket + ' Adet</strong><br>' +
+            '• Tahmini Briket: <strong>~' + briket + ' Adet</strong> &nbsp;|&nbsp; ' +
             '• Çimento: <strong>~' + cimento + ' Torba (50 kg)</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
         } else if (tur === 'parke') {
           const fireli = alan * 1.05;
@@ -1326,32 +1682,29 @@
           sonucEl.innerHTML =
             '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
             '• Tahmini Laminat Parke: <strong>' + paket + ' Paket</strong> (2,22 m²/paket)';
+        } else if (tur === 'seramik') {
+          const fireli = alan * 1.08;
+          const kutu = Math.ceil(fireli / 1.44);
+          sonucEl.innerHTML =
+            '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%8 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
+            '• Tahmini Seramik/Fayans: <strong>' + kutu + ' Kutu</strong> (1,44 m²/kutu baz alınmıştır)';
+        } else if (tur === 'sap') {
+          const cimento = Math.ceil(alan * 0.45);
+          const kum = (alan * 0.06).toFixed(2);
+          sonucEl.innerHTML =
+            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
+            '• Tahmini Çimento: <strong>~' + cimento + ' Torba</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
+        } else if (tur === 'panel') {
+          const adet = Math.ceil((alan * 1.05) / 1.65);
+          sonucEl.innerHTML =
+            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fire Dahil)<br>' +
+            '• Tahmini Panel / Lambri: <strong>~' + adet + ' Adet</strong> (60×275 cm ≈ 1,65 m²/adet)';
         } else {
           const litre = (alan / 7.5).toFixed(1);
           sonucEl.innerHTML =
             '<strong>Toplam Yüzey: ' + alan.toFixed(2) + ' m²</strong><br>' +
             '• 2 Kat İçin Tahmini Boya: <strong>~' + litre + ' Litre</strong>';
         }
-      }
-
-      function yakitHesapla() {
-        const mesafeEl = document.getElementById('yMesafe');
-        const tuketimEl = document.getElementById('yTuketim');
-        const fiyatEl = document.getElementById('yFiyat');
-        const sonucEl = document.getElementById('ySonuc');
-        if (!mesafeEl || !tuketimEl || !fiyatEl || !sonucEl) return;
-
-        const mesafe = parseFloat(mesafeEl.value) || 0;
-        const tuketim = parseFloat(tuketimEl.value) || 0;
-        const fiyat = parseFloat(fiyatEl.value) || 0;
-        const litre = (mesafe / 100) * tuketim;
-        const tutar = litre * fiyat;
-        const kmBasi = mesafe > 0 ? tutar / mesafe : 0;
-
-        sonucEl.innerHTML =
-          '• Tahmini Yakıt: <strong>' + sayiBicimle(litre) + ' Litre</strong><br>' +
-          '• Toplam Yol Maliyeti: <strong>' + sayiBicimle(tutar) + ' ₺</strong> &nbsp;|&nbsp; ' +
-          '• Km Başına Maliyet: <strong>' + sayiBicimle(kmBasi) + ' ₺/km</strong>';
       }
 
       function kdvHesapla() {
@@ -1377,9 +1730,50 @@
         }
 
         sonucEl.innerHTML =
-          '• KDV Hariç Net: <strong>' + sayiBicimle(net) + ' ₺</strong><br>' +
-          '• KDV Tutarı (%' + Math.round(oran * 100) + '): <strong>' + sayiBicimle(kdv) + ' ₺</strong><br>' +
+          '• KDV Hariç Net: <strong>' + sayiBicimle(net) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• KDV (%' + Math.round(oran * 100) + '): <strong>' + sayiBicimle(kdv) + ' ₺</strong> &nbsp;|&nbsp; ' +
           '• Genel Toplam: <strong>' + sayiBicimle(toplam) + ' ₺</strong>';
+      }
+
+      function sehirBaglantilariniGuncelle() {
+        const secEl = document.getElementById('sehirSec');
+        const wrap = document.getElementById('sehirBaglantilari');
+        if (!secEl || !wrap) return;
+
+        const sehir = secEl.value;
+        const adMetni = secEl.options[secEl.selectedIndex].text;
+
+        wrap.innerHTML =
+          '<a href="https://namazvakitleri.diyanet.gov.tr" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Namaz Vakitleri — ' + adMetni + '</strong>' +
+            '<span>Diyanet İşleri Başkanlığı resmi vakit ekranı</span>' +
+          '</a>' +
+          '<a href="https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=' + encodeURIComponent(sehir) + '" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Hava Durumu — ' + adMetni + '</strong>' +
+            '<span>Meteoroloji Genel Müdürlüğü il/ilçe tahmini</span>' +
+          '</a>' +
+          '<a href="https://www.google.com/maps/search/' + encodeURIComponent(adMetni + ' nöbetçi eczane') + '" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Nöbetçi Eczane — ' + adMetni + '</strong>' +
+            '<span>Haritada güncel nöbetçi eczane araması</span>' +
+          '</a>';
+      }
+
+      function ibanKontrolEt() {
+        const girisEl = document.getElementById('ibanGiris');
+        const sonucEl = document.getElementById('ibanSonuc');
+        if (!girisEl || !sonucEl) return;
+
+        const temiz = (girisEl.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!temiz) {
+          sonucEl.innerHTML = 'Kontrol için <strong>TR</strong> ile başlayan 26 haneli IBAN giriniz.';
+          return;
+        }
+        const gecerliYapida = /^TR\d{24}$/.test(temiz);
+        const gruplu = temiz.match(/.{1,4}/g).join(' ');
+
+        sonucEl.innerHTML = gecerliYapida
+          ? '• Biçim: <strong>Geçerli TR IBAN Yapısı (26 Karakter)</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
+          : '• Biçim: <strong>Eksik veya Hatalı Yapı</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
       }
 
       function rehberFiltrele() {
@@ -1403,17 +1797,41 @@
           .join('');
       }
 
+      function notDefteriYukle() {
+        const el = document.getElementById('notDefteri');
+        if (!el) return;
+        try {
+          const kayitli = localStorage.getItem('mk_vatandas_notlar');
+          if (kayitli !== null) el.value = kayitli;
+        } catch (e) {}
+      }
+
+      function notDefteriKaydet() {
+        const el = document.getElementById('notDefteri');
+        if (!el) return;
+        try {
+          localStorage.setItem('mk_vatandas_notlar', el.value);
+        } catch (e) {}
+      }
+
+      function tumHesaplariYenile() {
+        cevirHesapla();
+        yakitHesapla();
+        krediHesapla();
+        metrajHesapla();
+        kdvHesapla();
+        sehirBaglantilariniGuncelle();
+        ibanKontrolEt();
+        rehberFiltrele();
+      }
+
       function asistaniAc(sekmeAdi) {
         const modal = document.getElementById('assistantModal');
         if (!modal) return;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
         sekmeAc(sekmeAdi || 'baglantilar');
-        cevirHesapla();
-        metrajHesapla();
-        yakitHesapla();
-        kdvHesapla();
-        rehberFiltrele();
+        tumHesaplariYenile();
       }
 
       function asistaniKapat() {
@@ -1423,69 +1841,72 @@
         document.body.style.overflow = '';
       }
 
-      document.querySelectorAll('[data-open-assistant]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
+      document.addEventListener('click', function (e) {
+        const target = e.target;
+
+        const faqBtn = target.closest ? target.closest('.faq-q') : null;
+        if (faqBtn) {
+          const item = faqBtn.parentElement;
+          if (item) {
+            item.classList.toggle('open');
+            const sign = faqBtn.querySelectorAll('span')[1];
+            if (sign) sign.textContent = item.classList.contains('open') ? '−' : '+';
+          }
+          return;
+        }
+
+        const openTrigger = target.closest ? target.closest('[data-open-assistant]') : null;
+        if (openTrigger) {
           e.preventDefault();
-          asistaniAc(this.getAttribute('data-open-assistant'));
-        });
+          asistaniAc(openTrigger.getAttribute('data-open-assistant'));
+          return;
+        }
+
+        const tabBtn = target.closest ? target.closest('.tab-btn[data-tab-target]') : null;
+        if (tabBtn) {
+          e.preventDefault();
+          sekmeAc(tabBtn.getAttribute('data-tab-target'));
+          return;
+        }
+
+        const closeBtn = target.closest ? target.closest('#closeAssistantBtn') : null;
+        if (closeBtn) {
+          e.preventDefault();
+          asistaniKapat();
+          return;
+        }
+
+        const modal = document.getElementById('assistantModal');
+        if (modal && e.target === modal) {
+          asistaniKapat();
+        }
       });
 
-      document.querySelectorAll('#assistantModal .tab-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          sekmeAc(this.getAttribute('data-t'));
-        });
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'rotaSec') {
+          const parca = String(e.target.value || '').split('|');
+          const mesafeEl = document.getElementById('yMesafe');
+          if (mesafeEl && parca[0]) mesafeEl.value = parca[0];
+        }
+        tumHesaplariYenile();
       });
 
-      const closeBtn = document.getElementById('closeAssistantBtn');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', asistaniKapat);
-      }
-
-      const modalEl = document.getElementById('assistantModal');
-      if (modalEl) {
-        modalEl.addEventListener('click', function (e) {
-          if (e.target === modalEl) asistaniKapat();
-        });
-      }
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'notDefteri') {
+          notDefteriKaydet();
+        }
+        tumHesaplariYenile();
+      });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') asistaniKapat();
+        if (e.key === 'Escape') {
+          asistaniKapat();
+        }
       });
 
-      ['cMiktar', 'cBirim'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', cevirHesapla);
-        if (el) el.addEventListener('change', cevirHesapla);
-      });
-
-      ['mEn', 'mBoy', 'mTur'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', metrajHesapla);
-        if (el) el.addEventListener('change', metrajHesapla);
-      });
-
-      ['yMesafe', 'yTuketim', 'yFiyat'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', yakitHesapla);
-      });
-
-      ['kTutar', 'kOran', 'kTip'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', kdvHesapla);
-        if (el) el.addEventListener('change', kdvHesapla);
-      });
-
-      const rAraEl = document.getElementById('rAra');
-      if (rAraEl) {
-        rAraEl.addEventListener('input', rehberFiltrele);
-      }
-
+      notDefteriYukle();
       kurBandiniSenkronizeEt();
-      cevirHesapla();
-      metrajHesapla();
-      yakitHesapla();
-      kdvHesapla();
-      rehberFiltrele();
+      tumHesaplariYenile();
 
       fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
         .then(function (res) { return res.ok ? res.json() : null; })
