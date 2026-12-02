@@ -40,7 +40,6 @@
       line-height: 1.65;
     }
 
-    /* En Üst Kayan Döviz Bandı */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -116,7 +115,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Üst Menü */
     nav {
       position: sticky;
       top: 0;
@@ -184,7 +182,6 @@
       color: #ffffff;
     }
 
-    /* Hero Alanı */
     .hero-wrapper {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
       border-bottom: 1px solid #cbd5e1;
@@ -258,7 +255,6 @@
     .btn-outline { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
     .btn-outline:hover { background: var(--surface-alt); }
 
-    /* 3 Sütunlu Ana Yerleşim */
     .page-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -412,7 +408,6 @@
       font-size: 0.88rem;
     }
 
-    /* Orta Ana İçerik */
     .main-content {
       min-width: 0;
     }
@@ -550,7 +545,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* SSS Akordeon */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -629,7 +623,6 @@
       font-weight: 700;
     }
 
-    /* Vatandaş Asistanı Penceresi */
     .assistant-overlay {
       display: none;
       position: fixed;
@@ -886,7 +879,6 @@
       border: 1px solid var(--border);
     }
 
-    /* En Alt Telif Hakkı Bölümü */
     .site-footer {
       display: block;
       width: 100%;
@@ -914,7 +906,6 @@
 </head>
 <body>
 
-  <!-- EN ÜST SAĞDAN SOLA KAYAN DÖVİZ BANDI -->
   <div class="ticker-wrap" aria-label="Güncel Piyasa Kurları">
     <div class="ticker-label"><span class="live-dot"></span> PİYASALAR</div>
     <div class="ticker-track">
@@ -931,6 +922,1109 @@
     </div>
   </div>
 
-  <!-- ÜST MENÜ -->
   <nav>
-    <div class="nav
+    <div class="nav-inner">
+      <a href="#" class="brand">Mustafa <span>Kalaycı</span></a>
+      <div class="nav-links">
+        <a href="#projeler">Faaliyet Alanları</a>
+        <a href="#dogal-urunler">Doğal Ürünler</a>
+        <a href="#insaathizmet">İnşaat & Tadilat</a>
+        <a href="#tarih-notlari">Tarih & Kültür</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim">İletişim</a>
+        <button type="button" class="nav-assistant-btn" data-open-assistant="baglantilar">Vatandaş Asistanı</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-wrapper">
+    <header class="hero">
+      <div class="badge">Dijital Araçlar • Doğal Üretim • İnşaat & Saha Çözümleri</div>
+      <h1>Mustafa Kalaycı</h1>
+      <p>
+        Teknoloji, geleneksel doğal üretim ve anahtar teslim saha uygulamalarını kurumsal bir anlayışla bir araya getiriyoruz.
+        Tek sayfalık pratik dijital araçlar tasarlamanın yanı sıra katkısız gıda üretimi, bölgesel tarih araştırmaları
+        ve anahtar teslim inşaat-tadilat projeleri yürütüyoruz.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-assistant="baglantilar">Vatandaş Asistanını Aç</button>
+        <a href="https://wa.me/905416429094" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp ile İletişime Geç</a>
+        <a href="tel:+905416429094" class="btn btn-outline">0 541 642 90 94</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="page-layout">
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3 class="side-title">Hızlı Erişim</h3>
+        <ul class="side-menu">
+          <li><a href="#projeler"><span>Faaliyet Alanları</span> <span>→</span></a></li>
+          <li><a href="#dogal-urunler"><span>Doğal Ürün Kataloğu</span> <span>→</span></a></li>
+          <li><a href="#insaathizmet"><span>İnşaat & Tadilat</span> <span>→</span></a></li>
+          <li><a href="#tarih-notlari"><span>Yerel Tarih Notları</span> <span>→</span></a></li>
+          <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
+          <li><a href="#iletisim"><span>İletişim & Teklif</span> <span>→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3 class="side-title">Kurumsal İlkelerimiz</h3>
+        <ul class="trust-list">
+          <li><span class="trust-check">✓</span> <span><strong>Tek Muhatap:</strong> İnşaat ve tadilat süreçlerinde baştan sona doğrudan iletişim.</span></li>
+          <li><span class="trust-check">✓</span> <span><strong>%100 Doğal Üretim:</strong> Katkısız üzüm pekmezi, tahin ve karakovan balı.</span></li>
+          <li><span class="trust-check">✓</span> <span><strong>Şeffaf Planlama:</strong> Net metraj, malzeme hesabı ve bütçe dostu çözümler.</span></li>
+        </ul>
+      </div>
+
+      <div class="side-card assistant-box">
+        <h3 class="side-title">Vatandaş Asistanı</h3>
+        <p>81 il alan kodları & meşhur ürünleri, mesafe/yol, kredi/taksit, metraj ve IBAN/not araçları tek pencerede.</p>
+        <button type="button" class="btn" data-open-assistant="baglantilar">Asistanı Aç →</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="content-block" id="projeler">
+        <div class="section-header">
+          <h2 class="section-title">Faaliyet Alanları ve Projeler</h2>
+          <p class="section-subtitle">Dijital çözümlerden doğal üretime ve yapı uygulamalarına kadar profesyonel hizmetlerimiz</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Dijital & Yazılım Çözümleri</div>
+              <h3>Dijital Projeler ve Web Araçları</h3>
+              <p>Günlük ihtiyaçlara yönelik pratik araçları ve hızlı erişim bağlantılarını sade, güvenli ve mobil uyumlu arayüzlerde sunuyoruz.</p>
+              <ul>
+                <li>
+                  <strong>Vatandaş Asistanı:</strong> Üyelik gerektirmeyen, ücretsiz günlük hesaplama ve yönlendirme araçları
+                  <button type="button" class="inline-btn" data-open-assistant="baglantilar">Buradan Aç</button>.
+                </li>
+                <li><strong>Uygulama Simülatörleri:</strong> HTML5, CSS, JavaScript ve Flutter (Dart) ile geliştirilen interaktif arayüzler.</li>
+              </ul>
+            </div>
+            <div class="note">
+              <strong>Bilgilendirme:</strong> Vatandaş Asistanı kişisel ve bağımsız bir yardımcı araç platformudur; hiçbir resmi devlet kurumuyla bağlantısı yoktur.
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Geleneksel & Doğal Gıda</div>
+              <h3>Doğal ve Geleneksel Üretim</h3>
+              <p>Katkı maddesi kullanmadan, geleneksel yöntemlerle hazırlanan doğal ve yöresel ürünleri doğrudan tüketiciyle buluşturuyoruz.</p>
+              <ul>
+                <li><strong>Doğal Üzüm Pekmezi ve Tahin:</strong> Özenle seçilen mahsullerden geleneksel yöntemlerle hazırlanan üretim.</li>
+                <li><strong>Karakovan ve Süzme Bal:</strong> Doğal koşullarda elde edilen petek karakovan ve süzme bal çeşitleri.</li>
+              </ul>
+            </div>
+            <div class="note">
+              Toptan ve perakende siparişleriniz ile güncel ürün bilgisi için telefon veya WhatsApp üzerinden doğrudan ulaşabilirsiniz.
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Yapı, Tadilat & Araştırma</div>
+              <h3>İnşaat, Tarih, Kültür ve Saha Çalışmaları</h3>
+              <p>Bölgesel tarih araştırmaları ile profesyonel yapı ve uygulama işlerini saha tecrübesiyle birleştiriyoruz.</p>
+              <ul>
+                <li><strong>Yerel Tarih İncelemeleri:</strong> Düziçi ve çevresindeki tarihi yapılar, hatlar ve coğrafi güzergâhlar üzerine incelemeler.</li>
+                <li><strong>Uygulamalı İnşaat & Tadilat:</strong> Anahtar teslim inşaat, 2/3 peşinat ile taksitli ödeme avantajları, metraj ve malzeme hesaplamaları, bakım, onarım ve dekorasyon işleri.</li>
+              </ul>
+            </div>
+            <div class="note">
+              Resmi ve yoğun inşaat stresinden uzak, tek muhatap ile bütçenize uygun, ferah bir ev veya iş yeri için detaylı bilgi alabilirsiniz.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block" id="dogal-urunler">
+        <div class="section-header">
+          <h2 class="section-title">Doğal Ürünler Kataloğu & Fayda Rehberi</h2>
+          <p class="section-subtitle">Katkısız yöresel üretim ürünlerimizin özellikleri ve saklama önerileri</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Doğal Enerji Kaynağı</div>
+              <h3>Doğal Üzüm Pekmezi</h3>
+              <p>Seçkin üzümlerden geleneksel usullerle kaynatılarak hazırlanan yoğun kıvamlı, katkısız pekmez.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Kahvaltılarda, tahinle karıştırılarak veya doğal tatlandırıcı olarak tüketilebilir.</li>
+                <li><strong>Saklama:</strong> Serin, güneş görmeyen yerde cam/uygun kapta kapalı muhafaza ediniz.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Taş Değirmen Lezzeti</div>
+              <h3>Doğal Tahin</h3>
+              <p>Özenle kavrulmuş susamlardan elde edilen, akışkan ve aromatik doğal tahin.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Pekmezle klasik ikili olarak veya hamur ve tatlı tariflerinde tercih edilir.</li>
+                <li><strong>Saklama:</strong> Oda sıcaklığında veya serin ortamda ağzı kapalı saklanmalıdır.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Kovan Bereketi</div>
+              <h3>Karakovan & Süzme Bal</h3>
+              <p>Doğal flora şartlarında üretilen petek karakovan balı ve özenle süzülmüş bal çeşitleri.</p>
+              <ul>
+                <li><strong>Kullanım:</strong> Günlük doğal beslenmede doğrudan veya ılık içeceklerle tüketilebilir.</li>
+                <li><strong>Saklama:</strong> Doğrudan güneş ışığından uzak, kuru ve serin ortamda saklayınız.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="promo-box" id="hakkimda">
+        <span class="promo-badge">Özel Toptan Alım Avantajı</span>
+        <h2>Geleneksel Gıda Alanındaki Ürünlerimizde 100 kg ve Üzeri Peşin Alımlarda Sürpriz İndirim Fırsatı Sizleri Bekliyor</h2>
+        <p>
+          Doğal üzüm pekmezi, tahin ve bal gruplarında yapacağınız toplu siparişler için özel fiyat teklifi ve sevkiyat detaylarını öğrenmek üzere doğrudan bizimle iletişime geçebilirsiniz.
+        </p>
+      </section>
+
+      <section class="content-block" id="insaathizmet">
+        <div class="section-header">
+          <h2 class="section-title">İnşaat & Tadilat Hizmet Kapsamı</h2>
+          <p class="section-subtitle">Keşiften teslimata tek muhatap, net metraj ve esnek ödeme planı yaklaşımı</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Kaba & İnce Yapı</div>
+              <h3>Anahtar Teslim & Duvar / Balkon İşleri</h3>
+              <ul>
+                <li><strong>Briket & Tuğla Örme:</strong> Balkon duvarı, bölme duvar ve tadilat uygulamaları.</li>
+                <li><strong>Cam Balkon & Kapama:</strong> Mevcut alanlara uygun ölçülendirme ve düzenli montaj.</li>
+                <li><strong>Esnek Ödeme Yaklaşımı:</strong> Uygun projelerde 2/3 peşinat + taksitli ödeme kolaylıkları.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">İç Mekan & Dekorasyon</div>
+              <h3>Zemin, Lambri & Akustik Uygulamalar</h3>
+              <ul>
+                <li><strong>Laminat Parke & Seramik:</strong> Fire payı hesaplanmış zemin kaplama ve fayans işleri.</li>
+                <li><strong>Duvar Paneli & Lambri:</strong> Akustik panel, PVC/ahşap lambri ve duvar dekorasyonu.</li>
+                <li><strong>Boya, Sıva & Onarım:</strong> İç cephe boya, tamirat ve yenileme uygulamaları.</li>
+              </ul>
+            </div>
+            <div class="note">
+              Metraj ve malzeme adetlerini anında test etmek için <button type="button" class="inline-btn" data-open-assistant="metraj">Metraj Hesabını Aç</button>.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block" id="tarih-notlari">
+        <div class="section-header">
+          <h2 class="section-title">Düziçi & Çevresi Yerel Tarih ve Kültür Notları</h2>
+          <p class="section-subtitle">Çukurova ile İç Anadolu/Doğu bağlantısındaki tarihi hatlar, yapılar ve coğrafi hafıza</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Güzergâh & Ulaşım Hafızası</div>
+              <h3>Amanos Geçitleri ve Tarihi Yollar</h3>
+              <p>
+                Düziçi ve çevresi, tarih boyunca ticaret, göç ve askeri güzergâhların kesiştiği stratejik bir eşikte yer alır.
+                Dağ eteklerindeki eski patikalar, pınar başları ve yerleşim dokusu yerel belleğin temel taşlarını oluşturur.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Kültürel Miras</div>
+              <h3>Yöresel Yaşam, Üretim ve Komşuluk</h3>
+              <p>
+                Yayla kültürü, bağ-bahçe emeği, geleneksel pekmez ve bal üretimi ile ortak iş kültürü bölgenin kimliğini yaşatır.
+                Geçmiş kayıtları bugünkü saha gözlemleriyle birleştirerek yerel tarih notları derliyoruz.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block" id="sss">
+        <div class="section-header">
+          <h2 class="section-title">Sıkça Sorulan Sorular (SSS)</h2>
+          <p class="section-subtitle">Hizmetlerimiz, siparişler ve Vatandaş Asistanı hakkında merak edilenler</p>
+        </div>
+
+        <div class="faq-list" id="faqContainer">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Vatandaş Asistanı ücretli mi veya üyelik gerektiriyor mu?</span>
+              <span>−</span>
+            </button>
+            <div class="faq-a">
+              Hayır. Vatandaş Asistanı tamamen ücretsizdir, üyelik gerektirmez ve resmi devlet kurumlarından bağımsız bir kişisel yardımcı araçtır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>100 kg ve üzeri doğal gıda siparişlerinde nasıl avantaj sağlanıyor?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Pekmez, tahin ve bal ürünlerinde 100 kg ve üzeri peşin alımlarda sürpriz toptan indirim ve toplu sevkiyat planlaması sunulmaktadır. Detaylar için telefon veya WhatsApp hattından ulaşabilirsiniz.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>İnşaat ve tadilat işlerinde keşif ve ödeme nasıl ilerliyor?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              İhtiyaç duyulan alana göre metraj ve uygulama kapsamı netleştirilir; uygun işlerde 2/3 peşinat ile taksitli ödeme seçenekleri ve tek muhatap iletişim sağlanır.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box" id="iletisim">
+        <h2 class="section-title">İletişim ve Teklif Talebi</h2>
+        <p>
+          Projelerimiz, doğal ürün siparişleriniz veya anahtar teslim inşaat-tadilat talepleriniz için aşağıdaki kanallardan doğrudan ulaşabilirsiniz.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>Telefon İletişim Hattı</span>
+            <a href="tel:+905416429094">0 541 642 90 94</a>
+          </div>
+          <div class="contact-item">
+            <span>WhatsApp Hızlı Destek</span>
+            <a href="https://wa.me/905416429094" target="_blank" rel="noopener">Mesaj Gönder</a>
+          </div>
+          <div class="contact-item">
+            <span>Günlük Yardımcı Modüller</span>
+            <a href="#iletisim" data-open-assistant="baglantilar">Vatandaş Asistanını Aç</a>
+          </div>
+          <div class="contact-item">
+            <span>Hizmet Bölgesi</span>
+            <strong>Düziçi / Osmaniye & Türkiye Geneli</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3 class="side-title">Piyasa Özeti</h3>
+        <table class="market-table">
+          <tbody>
+            <tr><td>Dolar (USD)</td><td data-side="USD">50,81 ₺</td></tr>
+            <tr><td>Euro (EUR)</td><td data-side="EUR">55,44 ₺</td></tr>
+            <tr><td>Sterlin (GBP)</td><td data-side="GBP">66,34 ₺</td></tr>
+            <tr><td>Gram Altın</td><td data-side="GA">5.965,00 ₺</td></tr>
+            <tr><td>Çeyrek Altın</td><td data-side="CA">9.750,00 ₺</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="side-card">
+        <h3 class="side-title">Hızlı Sipariş & Teklif</h3>
+        <p style="font-size: 0.87rem; color: var(--text-secondary);">
+          Doğal gıda siparişleri veya inşaat-tadilat keşif talepleri için hemen ulaşın:
+        </p>
+        <div class="quick-contact-btns">
+          <a href="https://wa.me/905416429094" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Sipariş / Bilgi</a>
+          <a href="tel:+905416429094" class="btn btn-primary">Hemen Ara: 0541 642 90 94</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3 class="side-title">Vatandaş Asistanı Araçları</h3>
+        <ul class="side-menu">
+          <li><button type="button" data-open-assistant="doviz"><span>Döviz & Altın Çevirici</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="mesafe"><span>Mesafe, Yol & Kredi</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="metraj"><span>Detaylı Metraj & KDV</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="vakit"><span>Vakit, Hava & Eczane</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="araclar"><span>81 İl Alan Kodu, IBAN & Not</span> <span>→</span></button></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="assistant-overlay" id="assistantModal" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
+    <div class="assistant-modal">
+      <div class="assistant-header">
+        <div>
+          <h2 id="assistantTitle">VATANDAŞ ASİSTANI — GÜNLÜK YARDIMCI ARAÇLAR</h2>
+          <p>Bağımsız, ücretsiz ve üyelik gerektirmeyen kişisel yardımcı araçlar merkezi</p>
+        </div>
+        <button type="button" class="assistant-close" id="closeAssistantBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="assistant-tabs">
+        <button type="button" class="tab-btn active" data-tab-target="baglantilar">Hızlı Erişim</button>
+        <button type="button" class="tab-btn" data-tab-target="doviz">Döviz & Altın</button>
+        <button type="button" class="tab-btn" data-tab-target="mesafe">Mesafe, Yol & Kredi</button>
+        <button type="button" class="tab-btn" data-tab-target="metraj">Detaylı Metraj & KDV</button>
+        <button type="button" class="tab-btn" data-tab-target="vakit">Vakit, Hava & Eczane</button>
+        <button type="button" class="tab-btn" data-tab-target="araclar">81 İl Alan Kodu, IBAN & Not</button>
+      </div>
+
+      <div class="assistant-body">
+        <div class="tab-content active" id="panel-baglantilar">
+          <div class="links-grid">
+            <a href="https://www.turkiye.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>e-Devlet Kapısı</strong>
+              <span>turkiye.gov.tr — Resmi kamu hizmetleri girişi</span>
+            </a>
+            <a href="https://enabiz.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>e-Nabız Kişisel Sağlık</strong>
+              <span>enabiz.gov.tr — Tahlil, reçete ve randevu</span>
+            </a>
+            <a href="https://mhrs.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>MHRS Hastane Randevu</strong>
+              <span>mhrs.gov.tr — Merkezi Hekim Randevu Sistemi</span>
+            </a>
+            <a href="https://vatandas.uyap.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>UYAP Sorgulama</strong>
+              <span>vatandas.uyap.gov.tr — Dava ve dosya sorgulama</span>
+            </a>
+            <a href="https://www.iskur.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>İŞKUR İş Arayan</strong>
+              <span>iskur.gov.tr — İş ilanları ve destekler</span>
+            </a>
+            <a href="https://www.kosgeb.gov.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>KOSGEB Destekleri</strong>
+              <span>kosgeb.gov.tr — KOBİ ve girişimcilik</span>
+            </a>
+            <a href="https://www.duzici.bel.tr" target="_blank" rel="noopener" class="link-card">
+              <strong>Düziçi Belediyesi</strong>
+              <span>duzici.bel.tr — Yerel belediye işlemleri</span>
+            </a>
+            <a href="https://www.afad.gov.tr/depremler" target="_blank" rel="noopener" class="link-card">
+              <strong>AFAD Son Depremler</strong>
+              <span>afad.gov.tr — Güncel deprem kayıtları</span>
+            </a>
+          </div>
+          <div class="disclaimer">
+            <strong>Yasal Bilgilendirme:</strong> Vatandaş Asistanı, Mustafa Kalaycı tarafından hazırlanan bağımsız ve ücretsiz bir kişisel yardımcı araçtır. Hiçbir resmi devlet kurumuyla kurumsal bağı veya temsil yetkisi yoktur; yalnızca ilgili kurumların halka açık resmi web sitelerine hızlı yönlendirme sağlar.
+          </div>
+        </div>
+
+        <div class="tab-content" id="panel-doviz">
+          <div class="tool-panel">
+            <h3>Döviz & Altın Çevirici</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="cMiktar">Tutar Giriniz</label>
+                <input type="number" id="cMiktar" value="100" min="0" step="any">
+              </div>
+              <div class="field">
+                <label for="cBirim">Birim Seçiniz</label>
+                <select id="cBirim">
+                  <option value="USD">ABD Doları (USD)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="GBP">İngiliz Sterlini (GBP)</option>
+                  <option value="GA">Gram Altın</option>
+                  <option value="CA">Çeyrek Altın</option>
+                  <option value="TRY">Türk Lirası (TRY)</option>
+                </select>
+              </div>
+            </div>
+            <div class="output-box" id="cSonuc"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="panel-mesafe">
+          <div class="tool-panel">
+            <h3>İller Arası Mesafe, Yol Süresi & Yakıt Maliyeti</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="rotaSec">Hazır Rota Seçin (veya km girin)</label>
+                <select id="rotaSec">
+                  <option value="110|1.5">Osmaniye / Düziçi → Adana (~110 km)</option>
+                  <option value="130|1.8">Osmaniye / Düziçi → Gaziantep (~130 km)</option>
+                  <option value="540|6.2">Osmaniye / Düziçi → Ankara (~540 km)</option>
+                  <option value="990|11.0">Osmaniye / Düziçi → İstanbul (~990 km)</option>
+                  <option value="910|10.2">Osmaniye / Düziçi → İzmir (~910 km)</option>
+                  <option value="1280|14.5">Osmaniye / Düziçi → Susurluk / Balıkesir (~1.280 km)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="yMesafe">Mesafe (km)</label>
+                <input type="number" id="yMesafe" value="110" min="1" step="1">
+              </div>
+              <div class="field">
+                <label for="yTuketim">100 km Ort. Tüketim (lt)</label>
+                <input type="number" id="yTuketim" value="7.5" min="0.5" step="0.1">
+              </div>
+              <div class="field">
+                <label for="yFiyat">Yakıt Litre Fiyatı (₺)</label>
+                <input type="number" id="yFiyat" value="44.50" min="1" step="0.1">
+              </div>
+            </div>
+            <div class="output-box" id="ySonuc"></div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>Kredi & Taksit Hesaplayıcı</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="krTutar">Ana Tutar (₺)</label>
+                <input type="number" id="krTutar" value="100000" min="100" step="500">
+              </div>
+              <div class="field">
+                <label for="krVade">Vade (Ay)</label>
+                <input type="number" id="krVade" value="12" min="1" max="120" step="1">
+              </div>
+              <div class="field">
+                <label for="krOran">Aylık Faiz / Vade Farkı (%)</label>
+                <input type="number" id="krOran" value="3.5" min="0" max="50" step="0.1">
+              </div>
+            </div>
+            <div class="output-box" id="krSonuc"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="panel-metraj">
+          <div class="tool-panel">
+            <h3>Detaylı İnşaat & Tadilat Metraj Hesaplayıcı</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="mEn">En / Uzunluk (m)</label>
+                <input type="number" id="mEn" value="5" min="0.1" step="0.1">
+              </div>
+              <div class="field">
+                <label for="mBoy">Boy / Yükseklik (m)</label>
+                <input type="number" id="mBoy" value="3" min="0.1" step="0.1">
+              </div>
+              <div class="field">
+                <label for="mTur">Uygulama Türü</label>
+                <select id="mTur">
+                  <option value="duvar">Briket / Tuğla Duvar Örümü</option>
+                  <option value="parke">Laminat Parke Döşeme (%5 Fireli)</option>
+                  <option value="seramik">Seramik / Fayans Döşeme (%8 Fireli)</option>
+                  <option value="sap">Şap / Sıva Harç Hesabı</option>
+                  <option value="panel">Duvar Paneli / Lambri Hesabı</option>
+                  <option value="boya">İç Cephe Boya (2 Kat Uygulama)</option>
+                </select>
+              </div>
+            </div>
+            <div class="output-box" id="mSonuc"></div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>KDV Hesaplayıcı</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="kTutar">Tutar (₺)</label>
+                <input type="number" id="kTutar" value="1000" min="0" step="any">
+              </div>
+              <div class="field">
+                <label for="kOran">KDV Oranı</label>
+                <select id="kOran">
+                  <option value="0.01">%1</option>
+                  <option value="0.10">%10</option>
+                  <option value="0.20" selected>%20</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kTip">Hesaplama Türü</label>
+                <select id="kTip">
+                  <option value="haric">KDV Hariç Tutardan Ekle</option>
+                  <option value="dahil">KDV Dahil Tutardan Ayır</option>
+                </select>
+              </div>
+            </div>
+            <div class="output-box" id="kSonuc"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="panel-vakit">
+          <div class="tool-panel">
+            <h3>Şehir Bazlı Namaz Vakitleri, Hava Durumu & Nöbetçi Eczane Hızlı Erişim</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="sehirSec">Şehir Seçiniz</label>
+                <select id="sehirSec">
+                  <option value="OSMANIYE">Osmaniye / Düziçi</option>
+                  <option value="ADANA">Adana</option>
+                  <option value="ANKARA">Ankara</option>
+                  <option value="ISTANBUL">İstanbul</option>
+                  <option value="IZMIR">İzmir</option>
+                  <option value="BALIKESIR">Balıkesir</option>
+                  <option value="CANAKKALE">Çanakkale</option>
+                </select>
+              </div>
+            </div>
+            <div class="links-grid" id="sehirBaglantilari"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="panel-araclar">
+          <div class="tool-panel">
+            <h3>81 İl Alan Kodları, Acil Hatlar & Meşhur Ürünler Rehberi (01 Adana – 81 Düzce)</h3>
+            <div class="field">
+              <label for="rAra">İl Adı, İlçe, Plaka, Alan Kodu veya Meşhur Ürün Ara (Örn: Osmaniye, Düziçi, 328, 80, Kebap, Kayısı)</label>
+              <input type="text" id="rAra" placeholder="İl adı, ilçe, plaka (01-81), alan kodu veya meşhur ürün yazınız...">
+            </div>
+            <div class="table-scroll">
+              <table class="info-table">
+                <thead>
+                  <tr>
+                    <th style="width: 72px;">Plaka</th>
+                    <th style="width: 170px;">İl / Kurum</th>
+                    <th style="width: 145px;">Alan Kodu / No</th>
+                    <th>Kapsam (İl & İlçeler) & Meşhur Özellikleri</th>
+                  </tr>
+                </thead>
+                <tbody id="rTablo"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>IBAN Format Kontrolü</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="ibanGiris">TR IBAN Numarası</label>
+                <input type="text" id="ibanGiris" placeholder="TR00 0000 0000 0000 0000 0000 00">
+              </div>
+            </div>
+            <div class="output-box" id="ibanSonuc"></div>
+          </div>
+
+          <div class="tool-panel">
+            <h3>Kişisel Hızlı Not Defteri (Tarayıcıda Kaydedilir)</h3>
+            <div class="field">
+              <label for="notDefteri">Notlarınız (Alışveriş, metraj, telefon veya hatırlatmalar)</label>
+              <textarea id="notDefteri" rows="3" placeholder="Buraya yazdığınız notlar bu tarayıcıda otomatik saklanır..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="telif-alani">
+    © Copyright 2026 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
+  </footer>
+
+  <script>
+    (function () {
+      const kurDegerleri = {
+        USD: 50.81,
+        EUR: 55.44,
+        GBP: 66.34,
+        CHF: 57.50,
+        GA: 5965.00,
+        CA: 9750.00,
+        GUMUS: 72.10
+      };
+
+      const rehberKayitlari = [
+        { plaka: 'ACİL', acil: true, ad: '112 Acil Çağrı Merkezi', kod: '112', detay: 'Ambulans, İtfaiye, Polis, Jandarma, AFAD ve Sahil Güvenlik tek numara' },
+        { plaka: 'ACİL', acil: true, ad: 'AFAD Acil Durum', kod: '122', detay: 'Afet ve Acil Durum Yönetimi Başkanlığı ihbar hattı' },
+        { plaka: 'ACİL', acil: true, ad: 'Orman Yangını İhbar', kod: '177', detay: 'Orman Genel Müdürlüğü ücretsiz yangın ihbar hattı' },
+        { plaka: 'ACİL', acil: true, ad: 'ALO 182 MHRS / 184 SABİM', kod: '182 / 184', detay: 'Merkezi Hastane Randevu Sistemi ve Sağlık Bakanlığı İletişim Merkezi' },
+        { plaka: '01', ad: 'Adana', kod: '0 322', detay: 'Merkez ve tüm ilçeler (Seyhan, Çukurova, Yüreğir, Ceyhan, Kozan...) • Meşhuru: Adana Kebabı, Şalgam Suyu, Bici Bici, Pamuk, Taşköprü' },
+        { plaka: '02', ad: 'Adıyaman', kod: '0 416', detay: 'Merkez ve tüm ilçeler (Kahta, Besni, Gölbaşı, Gerger...) • Meşhuru: Nemrut Dağı, Çiğ Köfte, Besni Üzümü, Cendere Köprüsü' },
+        { plaka: '03', ad: 'Afyonkarahisar', kod: '0 272', detay: 'Merkez ve tüm ilçeler (Sandıklı, Dinar, Bolvadin, Emirdağ...) • Meşhuru: Kaymak, Sucuk, Lokum, Mermer, Termal Kaplıcalar' },
+        { plaka: '04', ad: 'Ağrı', kod: '0 472', detay: 'Merkez ve tüm ilçeler (Doğubayazıt, Patnos, Diyadin, Eleşkirt...) • Meşhuru: Ağrı Dağı, İshak Paşa Sarayı, Abdigör Köftesi' },
+        { plaka: '05', ad: 'Amasya', kod: '0 358', detay: 'Merkez ve tüm ilçeler (Merzifon, Suluova, Taşova, Gümüşhacıköy...) • Meşhuru: Misket Elması, Kral Kaya Mezarları, Bamya Çorbası' },
+        { plaka: '06', ad: 'Ankara', kod: '0 312', detay: 'Merkez ve tüm ilçeler (Çankaya, Keçiören, Yenimahalle, Polatlı, Beypazarı...) • Meşhuru: Anıtkabir, Beypazarı Kurusu, Ankara Tava, Tiftik Keçisi' },
+        { plaka: '07', ad: 'Antalya', kod: '0 242', detay: 'Merkez ve tüm ilçeler (Alanya, Manavgat, Kemer, Kaş, Kumluca, Serik...) • Meşhuru: Düden & Manavgat Şelalesi, Piyaz, Turunç Reçeli, Antik Kentler' },
+        { plaka: '08', ad: 'Artvin', kod: '0 466', detay: 'Merkez ve tüm ilçeler (Hopa, Borçka, Arhavi, Yusufeli, Şavşat...) • Meşhuru: Karagöl, Çoruh Nehri, Kafkasör Yaylası, Kestane Balı' },
+        { plaka: '09', ad: 'Aydın', kod: '0 256', detay: 'Merkez ve tüm ilçeler (Nazilli, Söke, Kuşadası, Didim, İncirliova...) • Meşhuru: Kuru İncir, Zeytinyağı, Kestane, Afrodisias & Didyma' },
+        { plaka: '10', ad: 'Balıkesir', kod: '0 266', detay: 'Merkez ve tüm ilçeler (Bandırma, Edremit, Ayvalık, Susurluk, Gönen...) • Meşhuru: Susurluk Ayranı & Tostu, Ayvalık Zeytinyağı, Höşmerim' },
+        { plaka: '11', ad: 'Bilecik', kod: '0 228', detay: 'Merkez ve tüm ilçeler (Bozüyük, Söğüt, Osmaneli, Gölpazarı...) • Meşhuru: Söğüt Ertuğrul Gazi Türbesi, Şeyh Edebali, Osmaneli Karpuzu' },
+        { plaka: '12', ad: 'Bingöl', kod: '0 426', detay: 'Merkez ve tüm ilçeler (Genç, Solhan, Karlıova, Kiğı...) • Meşhuru: Yüzen Adalar, Bingöl Balı, Kavurma, Çobantaşı Kavurması' },
+        { plaka: '13', ad: 'Bitlis', kod: '0 434', detay: 'Merkez ve tüm ilçeler (Tatvan, Ahlat, Güroymak, Adilcevaz...) • Meşhuru: Nemrut Krater Gölü, Büryan Kebabı, Ahlat Selçuklu Mezarlığı, Ceviz' },
+        { plaka: '14', ad: 'Bolu', kod: '0 374', detay: 'Merkez ve tüm ilçeler (Gerede, Mudurnu, Göynük, Mengen...) • Meşhuru: Abant & Yedigöller, Mengen Aşçıları, Bolu Çikolatası, Saray Helvası' },
+        { plaka: '15', ad: 'Burdur', kod: '0 248', detay: 'Merkez ve tüm ilçeler (Bucak, Gölhisar, Yeşilova, Tefenni...) • Meşhuru: Salda Gölü, Burdur Şiş, Ceviz Ezmesi, Sagalassos' },
+        { plaka: '16', ad: 'Bursa', kod: '0 224', detay: 'Merkez ve tüm ilçeler (İnegöl, Gemlik, Mustafakemalpaşa, Mudanya, İznik...) • Meşhuru: İskender Kebap, Uludağ, Kestane Şekeri, İnegöl Köfte, İznik Çinisi' },
+        { plaka: '17', ad: 'Çanakkale', kod: '0 286', detay: 'Merkez ve tüm ilçeler (Biga, Çan, Gelibolu, Eceabat, Ezine, Ayvacık...) • Meşhuru: Şehitlikler, Truva, Ezine Peyniri, Peynir Helvası, Sardalya' },
+        { plaka: '18', ad: 'Çankırı', kod: '0 376', detay: 'Merkez ve tüm ilçeler (Çerkeş, Ilgaz, Kurşunlu, Şabanözü...) • Meşhuru: Kaya Tuzu Mağarası, Ilgaz Dağı, Sarımsaklı Et, Yaren Kültürü' },
+        { plaka: '19', ad: 'Çorum', kod: '0 364', detay: 'Merkez ve tüm ilçeler (Sungurlu, Osmancık, İskilip, Alaca...) • Meşhuru: Çorum Leblebisi, Hattuşa, İskilip Dolması, Osmancık Pirinci' },
+        { plaka: '20', ad: 'Denizli', kod: '0 258', detay: 'Merkez ve tüm ilçeler (Pamukkale, Merkezefendi, Çivril, Acıpayam, Tavas...) • Meşhuru: Pamukkale Travertenleri, Denizli Horozu, Buldan Bezi, Kebabı' },
+        { plaka: '21', ad: 'Diyarbakır', kod: '0 412', detay: 'Merkez ve tüm ilçeler (Bağlar, Kayapınar, Ergani, Bismil, Silvan...) • Meşhuru: Diyarbakır Karpuzu, Tarihi Surlar, Ciğer Kebabı, Burmalı Kadayıf' },
+        { plaka: '22', ad: 'Edirne', kod: '0 284', detay: 'Merkez ve tüm ilçeler (Keşan, Uzunköprü, İpsala, Havsa...) • Meşhuru: Selimiye Camii, Tava Ciğer, Kırkpınar Yağlı Güreşleri, Badem Ezmesi' },
+        { plaka: '23', ad: 'Elazığ', kod: '0 424', detay: 'Merkez ve tüm ilçeler (Kovancılar, Karakoçan, Palu, Maden...) • Meşhuru: Harput Kalesi, Orcik (Cevizli Sucuk), Ağın Leblebisi, Çayda Çıra' },
+        { plaka: '24', ad: 'Erzincan', kod: '0 446', detay: 'Merkez ve tüm ilçeler (Tercan, Üzümlü, Refahiye, Kemaliye...) • Meşhuru: Tulum Peyniri, Kemaliye Karanlık Kanyon, Bakır İşlemeciliği, Cimin Üzümü' },
+        { plaka: '25', ad: 'Erzurum', kod: '0 442', detay: 'Merkez ve tüm ilçeler (Yakutiye, Palandöken, Oltu, Horasan, Pasinler...) • Meşhuru: Cağ Kebabı, Kadayıf Dolması, Oltu Taşı, Palandöken, Çifte Minareli Medrese' },
+        { plaka: '26', ad: 'Eskişehir', kod: '0 222', detay: 'Merkez ve tüm ilçeler (Odunpazarı, Tepebaşı, Sivrihisar, Çifteler...) • Meşhuru: Çibörek, Lületaşı, Odunpazarı Evleri, Porsuk Çayı, Met Helvası' },
+        { plaka: '27', ad: 'Gaziantep', kod: '0 342', detay: 'Merkez ve tüm ilçeler (Şahinbey, Şehitkamil, Nizip, İslahiye, Nurdağı...) • Meşhuru: Antep Baklavası, Antep Fıstığı, Lahmacun, Beyran, Zeugma Mozaik Müzesi' },
+        { plaka: '28', ad: 'Giresun', kod: '0 454', detay: 'Merkez ve tüm ilçeler (Bulancak, Espiye, Görele, Tirebolu...) • Meşhuru: Giresun Fındığı, Giresun Adası, Kiraz, Pide, Kümbet Yaylası' },
+        { plaka: '29', ad: 'Gümüşhane', kod: '0 456', detay: 'Merkez ve tüm ilçeler (Kelkit, Şiran, Kürtün, Torul...) • Meşhuru: Pestil & Köme, Karaca Mağarası, Kuşburnu, Zigana Geçidi' },
+        { plaka: '30', ad: 'Hakkari', kod: '0 438', detay: 'Merkez ve tüm ilçeler (Yüksekova, Şemdinli, Çukurca, Derecik...) • Meşhuru: Cilo Dağları & Buzulları, Ters Lale, Şemdinli Balı, Zap Suyu' },
+        { plaka: '31', ad: 'Hatay', kod: '0 326', detay: 'Merkez ve tüm ilçeler (Antakya, İskenderun, Dörtyol, Samandağ, Kırıkhan, Reyhanlı...) • Meşhuru: Künefe, Tepsi Kebabı, Humus, Harbiye Şelalesi, Titus Tüneli' },
+        { plaka: '32', ad: 'Isparta', kod: '0 246', detay: 'Merkez ve tüm ilçeler (Yalvaç, Eğirdir, Şarkikaraağaç, Gelendost...) • Meşhuru: Isparta Gülü & Gül Ürünleri, Eğirdir Gölü, Elma, Halı' },
+        { plaka: '33', ad: 'Mersin', kod: '0 324', detay: 'Merkez ve tüm ilçeler (Tarsus, Erdemli, Silifke, Anamur, Mut...) • Meşhuru: Tantuni, Cezerye, Kerebiç, Anamur Muzu, Kızkalesi, Silifke Yoğurdu' },
+        { plaka: '34', ad: 'İstanbul', kod: '0 212 / 0 216', detay: 'Avrupa Yakası (0 212) ve Anadolu Yakası (0 216) tüm ilçeler • Meşhuru: Tarihi Yarımada, Boğaziçi, Sultanahmet Köftesi, Kanlıca Yoğurdu, Simit' },
+        { plaka: '35', ad: 'İzmir', kod: '0 232', detay: 'Merkez ve tüm ilçeler (Konak, Karşıyaka, Bornova, Çeşme, Bergama, Ödemiş...) • Meşhuru: Boyoz, Kumru, Saat Kulesi, Efes Antik Kenti, Çeşme Kumrusu & Sakızı' },
+        { plaka: '36', ad: 'Kars', kod: '0 474', detay: 'Merkez ve tüm ilçeler (Kağızman, Sarıkamış, Selim, Digor...) • Meşhuru: Kars Kaşarı & Gravyeri, Ani Harabeleri, Kaz Eti, Sarıkamış Kayak Merkezi' },
+        { plaka: '37', ad: 'Kastamonu', kod: '0 366', detay: 'Merkez ve tüm ilçeler (Tosya, Taşköprü, İnebolu, Cide...) • Meşhuru: Taşköprü Sarımsağı, Etli Ekmek, Çekme Helva, Ilgaz & Küre Dağları' },
+        { plaka: '38', ad: 'Kayseri', kod: '0 352', detay: 'Merkez ve tüm ilçeler (Melikgazi, Kocasinan, Talas, Develi, Yahyalı...) • Meşhuru: Kayseri Mantısı, Pastırma, Sucuk, Erciyes Dağı, Kapuzbaşı Şelalesi' },
+        { plaka: '39', ad: 'Kırklareli', kod: '0 288', detay: 'Merkez ve tüm ilçeler (Lüleburgaz, Babaeski, Vize, Demirköy...) • Meşhuru: İğneada Longoz Ormanları, Hardaliye, Kırklareli Köftesi, Eski Kaşar' },
+        { plaka: '40', ad: 'Kırşehir', kod: '0 386', detay: 'Merkez ve tüm ilçeler (Kaman, Mucur, Çiçekdağı, Boztepe...) • Meşhuru: Kaman Cevizi, Neşet Ertaş Kültürü, Ahi Evran Külliyesi, Seyfe Gölü' },
+        { plaka: '41', ad: 'Kocaeli', kod: '0 262', detay: 'Merkez ve tüm ilçeler (İzmit, Gebze, Darıca, Körfez, Gölcük, Kartepe...) • Meşhuru: İzmit Pişmaniyesi, Kartepe, Hereke Halısı, Kandıra Yoğurdu' },
+        { plaka: '42', ad: 'Konya', kod: '0 332', detay: 'Merkez ve tüm ilçeler (Selçuklu, Meram, Karatay, Ereğli, Akşehir, Beyşehir...) • Meşhuru: Etli Ekmek, Mevlana Türbesi, Fırın Kebabı, Mevlana Şekeri' },
+        { plaka: '43', ad: 'Kütahya', kod: '0 274', detay: 'Merkez ve tüm ilçeler (Tavşanlı, Simav, Gediz, Emet...) • Meşhuru: Kütahya Çinisi & Porseleni, Aizanoi Antik Kenti, Tavşanlı Leblebisi' },
+        { plaka: '44', ad: 'Malatya', kod: '0 422', detay: 'Merkez ve tüm ilçeler (Battalgazi, Yeşilyurt, Doğanşehir, Darende...) • Meşhuru: Malatya Kayısısı, Kağıt Kebabı, Analı Kızlı, Somuncu Baba Külliyesi' },
+        { plaka: '45', ad: 'Manisa', kod: '0 236', detay: 'Merkez ve tüm ilçeler (Yunusemre, Şehzadeler, Akhisar, Salihli, Turgutlu, Soma...) • Meşhuru: Mesir Macunu, Sultaniye Üzümü, Akhisar Köftesi, Spil Dağı' },
+        { plaka: '46', ad: 'Kahramanmaraş', kod: '0 344', detay: 'Merkez ve tüm ilçeler (Onikişubat, Dulkadiroğlu, Elbistan, Afşin, Pazarcık, Göksun...) • Meşhuru: Maraş Dondurması, Kırmızı Biber, Tarhana, Bakır İşlemeciliği' },
+        { plaka: '47', ad: 'Mardin', kod: '0 482', detay: 'Merkez ve tüm ilçeler (Artuklu, Kızıltepe, Midyat, Nusaybin, Derik...) • Meşhuru: Tarihi Taş Evler, Midyat Telkari Gümüşü, Kaburga Dolması, Mavi Badem Şekeri' },
+        { plaka: '48', ad: 'Muğla', kod: '0 252', detay: 'Merkez ve tüm ilçeler (Bodrum, Fethiye, Marmaris, Milas, Datça...) • Meşhuru: Ölüdeniz, Bodrum Mandalinası, Çam Balı, Datça Bademi' },
+        { plaka: '49', ad: 'Muş', kod: '0 436', detay: 'Merkez ve tüm ilçeler (Bulanık, Malazgirt, Varto, Hasköy...) • Meşhuru: Muş Lalesi, Muş Ovası, Malazgirt Anıtı, Muş Köftesi' },
+        { plaka: '50', ad: 'Nevşehir', kod: '0 384', detay: 'Merkez ve tüm ilçeler (Ürgüp, Avanos, Göreme, Gülşehir, Hacıbektaş...) • Meşhuru: Kapadokya Peri Bacaları, Testi Kebabı, Avanos Çömleği, Kabak Çekirdeği' },
+        { plaka: '51', ad: 'Niğde', kod: '0 388', detay: 'Merkez ve tüm ilçeler (Bor, Çiftlik, Ulukışla, Altunhisar...) • Meşhuru: Niğde Gazozu, Niğde Tavası, Aladağlar, Elma & Patates' },
+        { plaka: '52', ad: 'Ordu', kod: '0 452', detay: 'Merkez ve tüm ilçeler (Altınordu, Ünye, Fatsa, Perşembe, Akkuş...) • Meşhuru: Ordu Fındığı, Boztepe, Perşembe Yaylası, Ordu Tostu' },
+        { plaka: '53', ad: 'Rize', kod: '0 464', detay: 'Merkez ve tüm ilçeler (Çayeli, Ardeşen, Pazar, Fındıklı, Çamlıhemşin...) • Meşhuru: Rize Çayı, Ayder Yaylası, Anzer Balı, Muhlama, Rize Bezi' },
+        { plaka: '54', ad: 'Sakarya', kod: '0 264', detay: 'Merkez ve tüm ilçeler (Adapazarı, Serdivan, Akyazı, Hendek, Karasu, Sapanca...) • Meşhuru: Islama Köfte, Sapanca Gölü, Kabak Tatlısı, Taraklı Evleri' },
+        { plaka: '55', ad: 'Samsun', kod: '0 362', detay: 'Merkez ve tüm ilçeler (İlkadım, Atakum, Bafra, Çarşamba, Terme...) • Meşhuru: Bafra & Terme Pidesi, Bandırma Vapuru, Çarşamba Kıvratması' },
+        { plaka: '56', ad: 'Siirt', kod: '0 484', detay: 'Merkez ve tüm ilçeler (Kurtalan, Pervari, Baykan, Şirvan, Tillo...) • Meşhuru: Büryan Kebabı, Pervari Balı, Siirt Fıstığı, Tiftik Battaniyesi' },
+        { plaka: '57', ad: 'Sinop', kod: '0 368', detay: 'Merkez ve tüm ilçeler (Boyabat, Gerze, Ayancık, Durağan...) • Meşhuru: Sinop Mantısı, Hamsilos Koyu, Tarihi Cezaevi, Gemi Maketleri' },
+        { plaka: '58', ad: 'Sivas', kod: '0 346', detay: 'Merkez ve tüm ilçeler (Şarkışla, Yıldızeli, Suşehri, Gemerek, Divriği...) • Meşhuru: Kangal Köpeği, Sivas Köftesi, Divriği Ulu Camii, Madımak' },
+        { plaka: '59', ad: 'Tekirdağ', kod: '0 282', detay: 'Merkez ve tüm ilçeler (Çorlu, Çerkezköy, Kapaklı, Malkara, Hayrabolu...) • Meşhuru: Tekirdağ Köftesi, Hayrabolu Tatlısı, Velimeşe Bozası, Ayçiçeği' },
+        { plaka: '60', ad: 'Tokat', kod: '0 356', detay: 'Merkez ve tüm ilçeler (Erbaa, Turhal, Niksar, Zile, Reşadiye...) • Meşhuru: Tokat Kebabı, Zile Pekmezi, Yaprak Sarması, Ballıca Mağarası' },
+        { plaka: '61', ad: 'Trabzon', kod: '0 462', detay: 'Merkez ve tüm ilçeler (Ortahisar, Akçaabat, Araklı, Of, Vakfıkebir, Maçka...) • Meşhuru: Sümela Manastırı, Uzungöl, Akçaabat Köftesi, Vakfıkebir Ekmeği, Hamsi' },
+        { plaka: '62', ad: 'Tunceli', kod: '0 428', detay: 'Merkez ve tüm ilçeler (Pertek, Mazgirt, Çemişgezek, Hozat, Ovacık...) • Meşhuru: Munzur Vadisi & Gözeleri, Ovacık Sarımsağı, Dut Pekmezi' },
+        { plaka: '63', ad: 'Şanlıurfa', kod: '0 414', detay: 'Merkez ve tüm ilçeler (Eyyübiye, Haliliye, Karaköprü, Siverek, Viranşehir, Suruç...) • Meşhuru: Göbeklitepe, Balıklıgöl, İsot, Çiğ Köfte, Sıra Gecesi' },
+        { plaka: '64', ad: 'Uşak', kod: '0 276', detay: 'Merkez ve tüm ilçeler (Banaz, Eşme, Sivaslı, Ulubey...) • Meşhuru: Uşak Tarhanası, Ulubey Kanyonu, Eşme Kilimi, Helva' },
+        { plaka: '65', ad: 'Van', kod: '0 432', detay: 'Merkez ve tüm ilçeler (İpekyolu, Tuşba, Edremit, Erciş, Başkale...) • Meşhuru: Van Kahvaltısı, Van Kedisi, Akdamar Adası, Otlu Peynir, İnci Kefali' },
+        { plaka: '66', ad: 'Yozgat', kod: '0 354', detay: 'Merkez ve tüm ilçeler (Sorgun, Akdağmadeni, Yerköy, Boğazlıyan...) • Meşhuru: Testi Kebabı, Arabaşı Çorbası, Çamlık Milli Parkı, Parmak Çörek' },
+        { plaka: '67', ad: 'Zonguldak', kod: '0 372', detay: 'Merkez ve tüm ilçeler (Ereğli, Çaycuma, Devrek, Kozlu, Alaplı...) • Meşhuru: Taşkömürü, Devrek Bastonu, Osmanlı Çileği, Gökgöl Mağarası' },
+        { plaka: '68', ad: 'Aksaray', kod: '0 382', detay: 'Merkez ve tüm ilçeler (Ortaköy, Eskil, Gülağaç, Güzelyurt...) • Meşhuru: Ihlara Vadisi, Hasan Dağı, Aksaray Malaklısı, Sultanhanı Kervansarayı' },
+        { plaka: '69', ad: 'Bayburt', kod: '0 458', detay: 'Merkez ve tüm ilçeler (Demirözü, Aydıntepe) • Meşhuru: Bayburt Kalesi, Baksı Müzesi, Lor Dolması, Ehram Dokuması' },
+        { plaka: '70', ad: 'Karaman', kod: '0 338', detay: 'Merkez ve tüm ilçeler (Ermenek, Sarıveliler, Ayrancı, Kazımkarabekir...) • Meşhuru: Türk Dilinin Başkenti, Divle Obruk Peyniri, Karaman Elması' },
+        { plaka: '71', ad: 'Kırıkkale', kod: '0 318', detay: 'Merkez ve tüm ilçeler (Yahşihan, Keskin, Delice, Sulakyurt...) • Meşhuru: Keskin Tava, Silah Sanayi Müzesi, Çeşnigir Köprüsü' },
+        { plaka: '72', ad: 'Batman', kod: '0 488', detay: 'Merkez ve tüm ilçeler (Kozluk, Sason, Beşiri, Gercüş, Hasankeyf...) • Meşhuru: Tarihi Hasankeyf, Malabadi Köprüsü, Sason Çileği & Balı' },
+        { plaka: '73', ad: 'Şırnak', kod: '0 486', detay: 'Merkez ve tüm ilçeler (Cizre, Silopi, İdil, Uludere, Beytüşşebap...) • Meşhuru: Cudi Dağı, Mem u Zin Türbesi, Kasrik Boğazı, Şal Şepik Kumaşı' },
+        { plaka: '74', ad: 'Bartın', kod: '0 378', detay: 'Merkez ve tüm ilçeler (Amasra, Ulus, Kurucaşile) • Meşhuru: Amasra Kalesi & Salatası, İnkumu Plajı, Tel Kırma Sanatı' },
+        { plaka: '75', ad: 'Ardahan', kod: '0 478', detay: 'Merkez ve tüm ilçeler (Göle, Çıldır, Hanak, Posof, Damal...) • Meşhuru: Çıldır Gölü, Göle Kaşarı, Damal Bebeği, Ardahan Balı' },
+        { plaka: '76', ad: 'Iğdır', kod: '0 476', detay: 'Merkez ve tüm ilçeler (Tuzluca, Aralık, Karakoyunlu) • Meşhuru: Iğdır Kayısısı, Tuzluca Tuz Mağaraları, Bozbaş Yemeği' },
+        { plaka: '77', ad: 'Yalova', kod: '0 226', detay: 'Merkez ve tüm ilçeler (Çiftlikköy, Çınarcık, Altınova, Armutlu, Termal...) • Meşhuru: Termal Kaplıcalar, Yürüyen Köşk, Yalova Sütlüsü, Kivi' },
+        { plaka: '78', ad: 'Karabük', kod: '0 370', detay: 'Merkez ve tüm ilçeler (Safranbolu, Yenice, Eskipazar, Eflani...) • Meşhuru: Tarihi Safranbolu Evleri, Safranbolu Lokumu, Safran Bitkisi, Yenice Ormanları' },
+        { plaka: '79', ad: 'Kilis', kod: '0 348', detay: 'Merkez ve tüm ilçeler (Musabeyli, Elbeyli, Polateli) • Meşhuru: Kilis Tava, Cennet Çamuru Tatlısı, Zeytinyağı, Ravanda Kalesi' },
+        { plaka: '80', ad: 'Osmaniye', kod: '0 328', detay: 'Merkez ve tüm ilçeler (Düziçi, Kadirli, Bahçe, Toprakkale, Hasanbeyli, Sumbas...) • Meşhuru: Yer Fıstığı, Doğal Üzüm Pekmezi & Tahin, Karakovan Balı, Karatepe-Aslantaş, Haruniye Kaplıcaları' },
+        { plaka: '81', ad: 'Düzce', kod: '0 380', detay: 'Merkez ve tüm ilçeler (Akçakoca, Kaynaşlı, Gölyaka, Cumayeri, Yığılca...) • Meşhuru: Samandere & Güzeldere Şelaleleri, Akçakoca Sahili, Fındık, Konuralp Pirinci' }
+      ];
+
+      function sayiBicimle(sayi) {
+        return Number(sayi || 0).toLocaleString('tr-TR', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function turkceKucult(metin) {
+        return String(metin || '').toLocaleLowerCase('tr-TR').trim();
+      }
+
+      function kurBandiniSenkronizeEt() {
+        const a = document.getElementById('tickerListA');
+        const b = document.getElementById('tickerListB');
+        if (!a || !b) return;
+
+        Object.keys(kurDegerleri).forEach(function (kod) {
+          const tekst = sayiBicimle(kurDegerleri[kod]) + ' ₺';
+          a.querySelectorAll('[data-k="' + kod + '"]').forEach(function (el) {
+            el.textContent = tekst;
+          });
+          document.querySelectorAll('[data-side="' + kod + '"]').forEach(function (el) {
+            el.textContent = tekst;
+          });
+        });
+
+        b.innerHTML = a.innerHTML;
+      }
+
+      function sekmeAc(sekmeAdi) {
+        const hedef = sekmeAdi || 'baglantilar';
+        const modal = document.getElementById('assistantModal');
+        if (!modal) return;
+
+        modal.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab-target') === hedef);
+        });
+
+        modal.querySelectorAll('.tab-content').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + hedef);
+        });
+      }
+
+      function cevirHesapla() {
+        const miktarEl = document.getElementById('cMiktar');
+        const birimEl = document.getElementById('cBirim');
+        const sonucEl = document.getElementById('cSonuc');
+        if (!miktarEl || !birimEl || !sonucEl) return;
+
+        const miktar = parseFloat(miktarEl.value) || 0;
+        const birim = birimEl.value;
+        const tlTutar = birim === 'TRY' ? miktar : miktar * (kurDegerleri[birim] || 1);
+
+        sonucEl.innerHTML =
+          '<strong>' + sayiBicimle(miktar) + ' ' + birim + '</strong> Karşılığı:<br>' +
+          '• Türk Lirası: <strong>' + sayiBicimle(tlTutar) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• Dolar: <strong>' + sayiBicimle(tlTutar / kurDegerleri.USD) + ' $</strong> &nbsp;|&nbsp; ' +
+          '• Euro: <strong>' + sayiBicimle(tlTutar / kurDegerleri.EUR) + ' €</strong> &nbsp;|&nbsp; ' +
+          '• Gram Altın: <strong>' + sayiBicimle(tlTutar / kurDegerleri.GA) + ' gr</strong>';
+      }
+
+      function yakitHesapla() {
+        const mesafeEl = document.getElementById('yMesafe');
+        const tuketimEl = document.getElementById('yTuketim');
+        const fiyatEl = document.getElementById('yFiyat');
+        const sonucEl = document.getElementById('ySonuc');
+        if (!mesafeEl || !tuketimEl || !fiyatEl || !sonucEl) return;
+
+        const mesafe = parseFloat(mesafeEl.value) || 0;
+        const tuketim = parseFloat(tuketimEl.value) || 0;
+        const fiyat = parseFloat(fiyatEl.value) || 0;
+
+        const toplamLitre = (mesafe / 100) * tuketim;
+        const toplamTutar = toplamLitre * fiyat;
+        const kmBasi = mesafe > 0 ? toplamTutar / mesafe : 0;
+        const tahminiSaat = (mesafe / 80).toFixed(1);
+
+        sonucEl.innerHTML =
+          '• Mesafe: <strong>' + mesafe + ' km</strong> &nbsp;|&nbsp; Tahmini Sürüş: <strong>~' + tahminiSaat + ' saat</strong> (80 km/s ort.)<br>' +
+          '• Tahmini Yakıt: <strong>' + sayiBicimle(toplamLitre) + ' Litre</strong> &nbsp;|&nbsp; ' +
+          '• Toplam Yol Maliyeti: <strong>' + sayiBicimle(toplamTutar) + ' ₺</strong> (' + sayiBicimle(kmBasi) + ' ₺/km)';
+      }
+
+      function krediHesapla() {
+        const tutarEl = document.getElementById('krTutar');
+        const vadeEl = document.getElementById('krVade');
+        const oranEl = document.getElementById('krOran');
+        const sonucEl = document.getElementById('krSonuc');
+        if (!tutarEl || !vadeEl || !oranEl || !sonucEl) return;
+
+        const tutar = parseFloat(tutarEl.value) || 0;
+        const vade = Math.max(1, parseInt(vadeEl.value, 10) || 1);
+        const r = (parseFloat(oranEl.value) || 0) / 100;
+
+        let aylikTaksit = 0;
+        if (r === 0) {
+          aylikTaksit = tutar / vade;
+        } else {
+          const carpan = Math.pow(1 + r, vade);
+          aylikTaksit = (tutar * r * carpan) / (carpan - 1);
+        }
+        const toplamOdeme = aylikTaksit * vade;
+
+        sonucEl.innerHTML =
+          '• Aylık Taksit Tutarı: <strong>' + sayiBicimle(aylikTaksit) + ' ₺</strong> (' + vade + ' ay)<br>' +
+          '• Toplam Geri Ödeme: <strong>' + sayiBicimle(toplamOdeme) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• Toplam Faiz / Vade Farkı: <strong>' + sayiBicimle(Math.max(0, toplamOdeme - tutar)) + ' ₺</strong>';
+      }
+
+      function metrajHesapla() {
+        const enEl = document.getElementById('mEn');
+        const boyEl = document.getElementById('mBoy');
+        const turEl = document.getElementById('mTur');
+        const sonucEl = document.getElementById('mSonuc');
+        if (!enEl || !boyEl || !turEl || !sonucEl) return;
+
+        const en = parseFloat(enEl.value) || 0;
+        const boy = parseFloat(boyEl.value) || 0;
+        const tur = turEl.value;
+        const alan = en * boy;
+
+        if (tur === 'duvar') {
+          const briket = Math.ceil(alan * 12.5);
+          const cimento = Math.ceil(alan * 0.35);
+          const kum = (alan * 0.04).toFixed(2);
+          sonucEl.innerHTML =
+            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
+            '• Tahmini Briket: <strong>~' + briket + ' Adet</strong> &nbsp;|&nbsp; ' +
+            '• Çimento: <strong>~' + cimento + ' Torba (50 kg)</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
+        } else if (tur === 'parke') {
+          const fireli = alan * 1.05;
+          const paket = Math.ceil(fireli / 2.22);
+          sonucEl.innerHTML =
+            '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
+            '• Tahmini Laminat Parke: <strong>' + paket + ' Paket</strong> (2,22 m²/paket)';
+        } else if (tur === 'seramik') {
+          const fireli = alan * 1.08;
+          const kutu = Math.ceil(fireli / 1.44);
+          sonucEl.innerHTML =
+            '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%8 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
+            '• Tahmini Seramik/Fayans: <strong>' + kutu + ' Kutu</strong> (1,44 m²/kutu baz alınmıştır)';
+        } else if (tur === 'sap') {
+          const cimento = Math.ceil(alan * 0.45);
+          const kum = (alan * 0.06).toFixed(2);
+          sonucEl.innerHTML =
+            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
+            '• Tahmini Çimento: <strong>~' + cimento + ' Torba</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
+        } else if (tur === 'panel') {
+          const adet = Math.ceil((alan * 1.05) / 1.65);
+          sonucEl.innerHTML =
+            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fire Dahil)<br>' +
+            '• Tahmini Panel / Lambri: <strong>~' + adet + ' Adet</strong> (60×275 cm ≈ 1,65 m²/adet)';
+        } else {
+          const litre = (alan / 7.5).toFixed(1);
+          sonucEl.innerHTML =
+            '<strong>Toplam Yüzey: ' + alan.toFixed(2) + ' m²</strong><br>' +
+            '• 2 Kat İçin Tahmini Boya: <strong>~' + litre + ' Litre</strong>';
+        }
+      }
+
+      function kdvHesapla() {
+        const tutarEl = document.getElementById('kTutar');
+        const oranEl = document.getElementById('kOran');
+        const tipEl = document.getElementById('kTip');
+        const sonucEl = document.getElementById('kSonuc');
+        if (!tutarEl || !oranEl || !tipEl || !sonucEl) return;
+
+        const tutar = parseFloat(tutarEl.value) || 0;
+        const oran = parseFloat(oranEl.value) || 0.2;
+        const tip = tipEl.value;
+        let net = 0, kdv = 0, toplam = 0;
+
+        if (tip === 'haric') {
+          net = tutar;
+          kdv = tutar * oran;
+          toplam = net + kdv;
+        } else {
+          toplam = tutar;
+          net = tutar / (1 + oran);
+          kdv = toplam - net;
+        }
+
+        sonucEl.innerHTML =
+          '• KDV Hariç Net: <strong>' + sayiBicimle(net) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• KDV (%' + Math.round(oran * 100) + '): <strong>' + sayiBicimle(kdv) + ' ₺</strong> &nbsp;|&nbsp; ' +
+          '• Genel Toplam: <strong>' + sayiBicimle(toplam) + ' ₺</strong>';
+      }
+
+      function sehirBaglantilariniGuncelle() {
+        const secEl = document.getElementById('sehirSec');
+        const wrap = document.getElementById('sehirBaglantilari');
+        if (!secEl || !wrap) return;
+
+        const sehir = secEl.value;
+        const adMetni = secEl.options[secEl.selectedIndex].text;
+
+        wrap.innerHTML =
+          '<a href="https://namazvakitleri.diyanet.gov.tr" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Namaz Vakitleri — ' + adMetni + '</strong>' +
+            '<span>Diyanet İşleri Başkanlığı resmi vakit ekranı</span>' +
+          '</a>' +
+          '<a href="https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=' + encodeURIComponent(sehir) + '" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Hava Durumu — ' + adMetni + '</strong>' +
+            '<span>Meteoroloji Genel Müdürlüğü il/ilçe tahmini</span>' +
+          '</a>' +
+          '<a href="https://www.google.com/maps/search/' + encodeURIComponent(adMetni + ' nöbetçi eczane') + '" target="_blank" rel="noopener" class="link-card">' +
+            '<strong>Nöbetçi Eczane — ' + adMetni + '</strong>' +
+            '<span>Haritada güncel nöbetçi eczane araması</span>' +
+          '</a>';
+      }
+
+      function ibanKontrolEt() {
+        const girisEl = document.getElementById('ibanGiris');
+        const sonucEl = document.getElementById('ibanSonuc');
+        if (!girisEl || !sonucEl) return;
+
+        const temiz = (girisEl.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!temiz) {
+          sonucEl.innerHTML = 'Kontrol için <strong>TR</strong> ile başlayan 26 haneli IBAN giriniz.';
+          return;
+        }
+        const gecerliYapida = /^TR\d{24}$/.test(temiz);
+        const gruplu = temiz.match(/.{1,4}/g).join(' ');
+
+        sonucEl.innerHTML = gecerliYapida
+          ? '• Biçim: <strong>Geçerli TR IBAN Yapısı (26 Karakter)</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
+          : '• Biçim: <strong>Eksik veya Hatalı Yapı</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
+      }
+
+      function rehberFiltrele() {
+        const inputEl = document.getElementById('rAra');
+        const tbody = document.getElementById('rTablo');
+        if (!inputEl || !tbody) return;
+
+        const q = turkceKucult(inputEl.value);
+        const liste = rehberKayitlari.filter(function (x) {
+          if (!q) return true;
+          const birlesik = turkceKucult(x.plaka + ' ' + x.ad + ' ' + x.kod + ' ' + x.detay);
+          return birlesik.indexOf(q) !== -1;
+        });
+
+        tbody.innerHTML = liste
+          .map(function (x) {
+            const badgeSinif = x.acil ? 'badge-plaka badge-acil' : 'badge-plaka';
+            return (
+              '<tr>' +
+                '<td><span class="' + badgeSinif + '">' + x.plaka + '</span></td>' +
+                '<td><strong>' + x.ad + '</strong></td>' +
+                '<td><strong>' + x.kod + '</strong></td>' +
+                '<td>' + x.detay + '</td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      function notDefteriYukle() {
+        const el = document.getElementById('notDefteri');
+        if (!el) return;
+        try {
+          const kayitli = localStorage.getItem('mk_vatandas_notlar');
+          if (kayitli !== null) el.value = kayitli;
+        } catch (e) {}
+      }
+
+      function notDefteriKaydet() {
+        const el = document.getElementById('notDefteri');
+        if (!el) return;
+        try {
+          localStorage.setItem('mk_vatandas_notlar', el.value);
+        } catch (e) {}
+      }
+
+      function tumHesaplariYenile() {
+        cevirHesapla();
+        yakitHesapla();
+        krediHesapla();
+        metrajHesapla();
+        kdvHesapla();
+        sehirBaglantilariniGuncelle();
+        ibanKontrolEt();
+        rehberFiltrele();
+      }
+
+      function asistaniAc(sekmeAdi) {
+        const modal = document.getElementById('assistantModal');
+        if (!modal) return;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        sekmeAc(sekmeAdi || 'baglantilar');
+        tumHesaplariYenile();
+      }
+
+      function asistaniKapat() {
+        const modal = document.getElementById('assistantModal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', function (e) {
+        const target = e.target;
+
+        const faqBtn = target.closest ? target.closest('.faq-q') : null;
+        if (faqBtn) {
+          const item = faqBtn.parentElement;
+          if (item) {
+            item.classList.toggle('open');
+            const sign = faqBtn.querySelectorAll('span')[1];
+            if (sign) sign.textContent = item.classList.contains('open') ? '−' : '+';
+          }
+          return;
+        }
+
+        const openTrigger = target.closest ? target.closest('[data-open-assistant]') : null;
+        if (openTrigger) {
+          e.preventDefault();
+          asistaniAc(openTrigger.getAttribute('data-open-assistant'));
+          return;
+        }
+
+        const tabBtn = target.closest ? target.closest('.tab-btn[data-tab-target]') : null;
+        if (tabBtn) {
+          e.preventDefault();
+          sekmeAc(tabBtn.getAttribute('data-tab-target'));
+          return;
+        }
+
+        const closeBtn = target.closest ? target.closest('#closeAssistantBtn') : null;
+        if (closeBtn) {
+          e.preventDefault();
+          asistaniKapat();
+          return;
+        }
+
+        const modal = document.getElementById('assistantModal');
+        if (modal && e.target === modal) {
+          asistaniKapat();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'rotaSec') {
+          const parca = String(e.target.value || '').split('|');
+          const mesafeEl = document.getElementById('yMesafe');
+          if (mesafeEl && parca[0]) mesafeEl.value = parca[0];
+        }
+        tumHesaplariYenile();
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'notDefteri') {
+          notDefteriKaydet();
+        }
+        tumHesaplariYenile();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          asistaniKapat();
+        }
+      });
+
+      notDefteriYukle();
+      kurBandiniSenkronizeEt();
+      tumHesaplariYenile();
+
+      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (json) {
+          if (!json || !json.rates || typeof json.rates.TRY !== 'number') return;
+          const usdTry = json.rates.TRY;
+          if (usdTry > 35) {
+            kurDegerleri.USD = usdTry;
+            if (json.rates.EUR) kurDegerleri.EUR = usdTry / json.rates.EUR;
+            if (json.rates.GBP) kurDegerleri.GBP = usdTry / json.rates.GBP;
+            if (json.rates.CHF) kurDegerleri.CHF = usdTry / json.rates.CHF;
+            if (json.rates.XAU && json.rates.XAU > 0) {
+              const gramAltin = (usdTry / json.rates.XAU) / 31.1034768;
+              if (gramAltin > 1000) {
+                kurDegerleri.GA = gramAltin;
+                kurDegerleri.CA = gramAltin * 1.635;
+              }
+            }
+            if (json.rates.XAG && json.rates.XAG > 0) {
+              const gramGumus = (usdTry / json.rates.XAG) / 31.1034768;
+              if (gramGumus > 10) {
+                kurDegerleri.GUMUS = gramGumus;
+              }
+            }
+            kurBandiniSenkronizeEt();
+            cevirHesapla();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+
+</body>
+</html>
