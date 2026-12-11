@@ -22,11 +22,40 @@
     a { color: #9a3412; }
     .notice { padding: 14px 16px; border-left: 4px solid #ea580c; border-radius: 8px; background: #fff7ed; }
     footer { padding: 20px; text-align: center; color: #64748b; font-size: .85rem; }
+    .privacy-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #google_translate_element select {
+      min-height: 34px;
+      max-width: 150px;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+      background: #fff;
+      color: #0f172a;
+      padding: 6px 30px 6px 10px;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    #google_translate_element img,
+    #google_translate_element .goog-logo-link,
+    #google_translate_element .goog-te-gadget span,
+    body > .skiptranslate,
+    .goog-te-banner-frame,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+    body { top: 0 !important; }
     @media (max-width: 600px) { header { padding: 16px; } main { margin: 18px auto; padding: 0 12px; } }
   </style>
 </head>
 <body>
-  <header><a href="./">← Vatandaş Portalı ana sayfası</a></header>
+  <header class="privacy-header">
+    <a href="./">← Vatandaş Portalı ana sayfası</a>
+    <div id="google_translate_element" aria-label="Dil seçimi"></div>
+  </header>
   <main>
     <article>
       <h1>Gizlilik ve Kullanım Bilgilendirmesi</h1>
@@ -51,6 +80,7 @@
         <li>Hava durumu: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></li>
         <li>Deprem: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS dünya genelindeki son 24 saat akışı</a></li>
         <li>Yazı tipi ve simgeler: Google Fonts ve cdnjs (Cloudflare) CDN servisleri; sayfa açılırken yüklenebilir.</li>
+        <li>Otomatik çeviri: Sayfanın altındaki dil seçimi Google Translate hizmetini kullanır. Çeviri yapıldığında seçtiğiniz dil ve sayfa içeriği Google'a iletilebilir.</li>
         <li>WhatsApp bağlantısı: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp gizlilik bilgilendirmesi</a></li>
       </ul>
 
@@ -68,6 +98,16 @@
     </article>
   </main>
   <footer>© 2026 Mustafa Kalaycı Vatandaş Portalı</footer>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "tr",
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, "google_translate_element");
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       navigator.serviceWorker.register("./service-worker.js")

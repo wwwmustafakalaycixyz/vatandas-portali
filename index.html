@@ -182,6 +182,40 @@
       color: #ffffff;
     }
 
+    .google-language-switcher {
+      display: flex;
+      align-items: center;
+    }
+
+    #google_translate_element select {
+      min-height: 34px;
+      max-width: 150px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      padding: 6px 30px 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #google_translate_element img,
+    #google_translate_element .goog-logo-link,
+    #google_translate_element .goog-te-gadget span {
+      display: none !important;
+    }
+
+    body > .skiptranslate,
+    .goog-te-banner-frame,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
     .hero-wrapper {
       background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
       border-bottom: 1px solid #cbd5e1;
@@ -933,6 +967,7 @@
         <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
         <button type="button" class="nav-assistant-btn" data-open-assistant="baglantilar">Vatandaş Asistanı</button>
+        <div class="google-language-switcher" id="google_translate_element" aria-label="Dil seçimi"></div>
       </div>
     </div>
   </nav>
@@ -1527,6 +1562,17 @@
   <footer class="site-footer" id="telif-alani">
     © Copyright 2026 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
   </footer>
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "tr",
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, "google_translate_element");
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
     (function () {
