@@ -74,6 +74,13 @@
       display: inline-block;
     }
 
+    .market-update-status {
+      color: #dbeafe;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: none;
+    }
+
     .ticker-track {
       display: flex;
       width: max-content;
@@ -941,7 +948,7 @@
 <body>
 
   <div class="ticker-wrap" aria-label="Güncel Piyasa Kurları">
-    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR</div>
+    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR <span class="market-update-status" id="marketUpdateStatus">Yükleniyor</span></div>
     <div class="ticker-track">
       <ul class="ticker-list" id="tickerListA">
         <li class="ticker-item"><strong>USD/TRY:</strong> <span data-k="USD">50,81 ₺</span> <span class="rate-tag">Güncel</span></li>
@@ -1585,6 +1592,44 @@
         CA: 9750.00,
         GUMUS: 72.10
       };
+      const KUR_CACHE_KEY = 'vatandas-portali-piyasa-kurlari-v1';
+      const KUR_YENILEME_MS = 10 * 60 * 1000;
+
+      function kurDegerleriniYukle() {
+        try {
+          const kayit = JSON.parse(localStorage.getItem(KUR_CACHE_KEY));
+          if (!kayit || !kayit.rates) return;
+
+          Object.keys(kurDegerleri).forEach(function (kod) {
+            if (typeof kayit.rates[kod] === 'number' && kayit.rates[kod] > 0) {
+              kurDegerleri[kod] = kayit.rates[kod];
+            }
+          });
+
+          if (kayit.updatedAt) {
+            kurGuncellemeDurumunuGoster(new Date(kayit.updatedAt));
+          }
+        } catch (error) {}
+      }
+
+      function kurDegerleriniKaydet(updatedAt) {
+        try {
+          localStorage.setItem(KUR_CACHE_KEY, JSON.stringify({
+            updatedAt: updatedAt.toISOString(),
+            rates: Object.assign({}, kurDegerleri)
+          }));
+        } catch (error) {}
+      }
+
+      function kurGuncellemeDurumunuGoster(tarih) {
+        const durum = document.getElementById('marketUpdateStatus');
+        if (!durum || !(tarih instanceof Date) || Number.isNaN(tarih.getTime())) return;
+        durum.textContent = tarih.toLocaleTimeString('tr-TR', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        durum.title = 'Son güncelleme: ' + tarih.toLocaleString('tr-TR');
+      }
 
       const rehberKayitlari = [
         { plaka: 'ACİL', acil: true, ad: '112 Acil Çağrı Merkezi', kod: '112', detay: 'Ambulans, İtfaiye, Polis, Jandarma, AFAD ve Sahil Güvenlik tek numara' },
@@ -2038,37 +2083,73 @@
       });
 
       notDefteriYukle();
+      kurDegerleriniYukle();
       kurBandiniSenkronizeEt();
       tumHesaplariYenile();
 
-      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (json) {
-          if (!json || !json.rates || typeof json.rates.TRY !== 'number') return;
-          const usdTry = json.rates.TRY;
-          if (usdTry > 35) {
-            kurDegerleri.USD = usdTry;
-            if (json.rates.EUR) kurDegerleri.EUR = usdTry / json.rates.EUR;
-            if (json.rates.GBP) kurDegerleri.GBP = usdTry / json.rates.GBP;
-            if (json.rates.CHF) kurDegerleri.CHF = usdTry / json.rates.CHF;
-            if (json.rates.XAU && json.rates.XAU > 0) {
-              const gramAltin = (usdTry / json.rates.XAU) / 31.1034768;
-              if (gramAltin > 1000) {
-                kurDegerleri.GA = gramAltin;
-                kurDegerleri.CA = gramAltin * 1.635;
-              }
-            }
-            if (json.rates.XAG && json.rates.XAG > 0) {
-              const gramGumus = (usdTry / json.rates.XAG) / 31.1034768;
-              if (gramGumus > 10) {
-                kurDegerleri.GUMUS = gramGumus;
-              }
-            }
-            kurBandiniSenkronizeEt();
-            cevirHesapla();
-          }
+      function kurlariGuncelle() {
+        const durum = document.getElementById('marketUpdateStatus');
+        if (durum) {
+          durum.textContent = 'Güncelleniyor';
+          durum.title = 'Piyasa kurları güncelleniyor';
+        }
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const zamanAsimi = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
+        fetch('https://open.er-api.com/v6/latest/USD', {
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined
         })
-        .catch(function () {});
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) {
+            if (zamanAsimi) clearTimeout(zamanAsimi);
+            if (!json || !json.rates || typeof json.rates.TRY !== 'number') return;
+            const usdTry = json.rates.TRY;
+            if (usdTry > 35 && usdTry < 10000) {
+              kurDegerleri.USD = usdTry;
+              if (json.rates.EUR > 0) kurDegerleri.EUR = usdTry / json.rates.EUR;
+              if (json.rates.GBP > 0) kurDegerleri.GBP = usdTry / json.rates.GBP;
+              if (json.rates.CHF > 0) kurDegerleri.CHF = usdTry / json.rates.CHF;
+              if (json.rates.XAU > 0) {
+                const gramAltin = (usdTry / json.rates.XAU) / 31.1034768;
+                if (gramAltin > 1000) {
+                  kurDegerleri.GA = gramAltin;
+                  kurDegerleri.CA = gramAltin * 1.635;
+                }
+              }
+              if (json.rates.XAG > 0) {
+                const gramGumus = (usdTry / json.rates.XAG) / 31.1034768;
+                if (gramGumus > 10) {
+                  kurDegerleri.GUMUS = gramGumus;
+                }
+              }
+
+              const guncellemeZamani = new Date();
+              kurBandiniSenkronizeEt();
+              cevirHesapla();
+              kurGuncellemeDurumunuGoster(guncellemeZamani);
+              kurDegerleriniKaydet(guncellemeZamani);
+            }
+          })
+          .catch(function () {
+            if (zamanAsimi) clearTimeout(zamanAsimi);
+            if (durum) {
+              durum.textContent = 'Eski veri';
+              durum.title = 'Canlı kur alınamadı; kayıtlı son değerler gösteriliyor';
+            }
+          });
+      }
+
+      kurlariGuncelle();
+      setInterval(kurlariGuncelle, KUR_YENILEME_MS);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) kurlariGuncelle();
+      });
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('./service-worker.js').catch(function () {});
+      }
     })();
   </script>
 

@@ -74,9 +74,9 @@
       </ul>
 
       <h2>Harici servisler ve veri kaynakları</h2>
-      <p>Döviz kuru akışı ana sayfa açıldığında ExchangeRate-API'den istenir; hava durumu ve deprem akışları ilgili modül açıldığında yüklenir. Bu servisler istek sırasında IP adresinizi ve teknik bağlantı bilgilerini görebilir. Hava durumu modülünde seçtiğiniz şehrin sabit koordinatları Open-Meteo'ya gönderilir; portal cihazınızın GPS konumunu almaz.</p>
+      <p>Döviz kuru akışı ana sayfa açıldığında ve ardından her 10 dakikada bir, ayrıca sayfa tekrar odaklandığında open.er-api'den istenir. Başarılı kur verileri tarayıcınızda son bilinen değer olarak saklanır. Hava durumu ve deprem akışları ilgili modül açıldığında yüklenir. Bu servisler istek sırasında IP adresinizi ve teknik bağlantı bilgilerini görebilir. Hava durumu modülünde seçtiğiniz şehrin sabit koordinatları Open-Meteo'ya gönderilir; portal cihazınızın GPS konumunu almaz.</p>
       <ul>
-        <li>Döviz: <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>. Kurlar servis sağlayıcısının son güncelleme zamanıyla gösterilir; anlık piyasa verisi veya resmi finansal fiyat değildir.</li>
+        <li>Döviz: <a href="https://open.er-api.com/" target="_blank" rel="noopener noreferrer">open.er-api</a>. Kurlar servis sağlayıcısının son güncelleme zamanıyla gösterilir; anlık piyasa verisi veya resmi finansal fiyat değildir.</li>
         <li>Hava durumu: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></li>
         <li>Deprem: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS dünya genelindeki son 24 saat akışı</a></li>
         <li>Yazı tipi ve simgeler: Google Fonts ve cdnjs (Cloudflare) CDN servisleri; sayfa açılırken yüklenebilir.</li>
