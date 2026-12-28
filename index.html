@@ -3,153 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mustafa Kalaycı — Kurumsal Portal, Hizmetler &amp; 81 İl Rehberi</title>
+  <title>MUSTAFA KALAYCI VATANDAŞ ASİSTANI — Hizmetler &amp; 81 İl Rehberi</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f6f4ef;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #0f2942;
-      --primary-2: #1e3a5f;
-      --accent: #b45309;
+      --surface-2: #efeae0;
+      --text: #1c2430;
+      --muted: #5a6577;
+      --primary: #163a5f;
+      --primary-2: #b45309;
+      --accent: #0f766e;
       --danger: #b91c1c;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --border: #d9d1c3;
+      --shadow: 0 10px 28px rgba(22, 58, 95, 0.08);
+      --radius: 14px;
     }
-    body.mk-dark {
-      --bg: #0b1220;
-      --surface: #111827;
-      --surface-alt: #0f172a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #273549;
-      --primary: #1d4ed8;
-      --primary-2: #1e40af;
-      --accent: #f59e0b;
+
+    body.dark {
+      --bg: #171d26;
+      --surface: #202834;
+      --surface-2: #283241;
+      --text: #eef2f7;
+      --muted: #b6c2d1;
+      --primary: #60a5fa;
+      --primary-2: #f59e0b;
+      --accent: #2dd4bf;
       --danger: #f87171;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --border: #374354;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Üst Kurumsal Navigasyon & Kaydırılabilir Hızlı Şerit */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: var(--surface);
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
+
     .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
     }
+
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 0.92rem;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #163a5f, #b45309);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25);
+      flex-shrink: 0;
     }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      max-width: 100%;
-      padding-bottom: 2px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .nav-links a, .btn {
+
+    .nav-links a {
       text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+      color: var(--muted);
       font-weight: 600;
-      white-space: nowrap;
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      border-radius: 9px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .nav-links a:hover, .btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+
+    .btn:hover { transform: translateY(-1px); background: var(--surface-2); }
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #163a5f, #1e5285);
       color: #fff;
-      border-color: var(--primary);
+      border-color: transparent;
     }
-    .btn-primary:hover { color: #fff; opacity: 0.94; }
+    .btn-danger {
+      background: #b91c1c;
+      color: #fff;
+      border-color: transparent;
+    }
 
     .wrap {
       max-width: 1240px;
-      margin: 20px auto;
-      padding: 0 16px 48px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
     }
 
-    /* Hero & Arama */
     .hero {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      border-radius: 16px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, #163a5f 12%), color-mix(in srgb, var(--surface) 88%, #b45309 12%));
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.5vw, 1.95rem); }
-    .hero p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.88); font-size: 0.96rem; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+
     .search-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .search-row input {
-      flex: 1 1 260px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.96);
-      color: #0f172a;
-      font-size: 0.98rem;
+      flex: 1 1 280px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
     }
 
-    /* 3 Sütunlu Grid */
+    /* Hayati & Acil Afet Uyarı Bölümü */
+    .vital-alert {
+      border: 3px solid #dc2626;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.14), rgba(217, 119, 6, 0.14));
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 30px rgba(185, 28, 28, 0.16);
+    }
+
+    .vital-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .vital-badge {
+      display: inline-block;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .vital-alert h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      color: var(--danger);
+      font-weight: 900;
+    }
+
+    .vital-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .vital-box {
+      background: var(--surface);
+      border: 2px solid rgba(185, 28, 28, 0.35);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .vital-box h3 {
+      margin: 0 0 8px;
+      color: var(--danger);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .vital-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .vital-box li { margin-bottom: 5px; }
+
+    .vital-checklist {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 2px dashed #b91c1c;
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .vital-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vital-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vital-progress {
+      margin-top: 10px;
+      font-weight: 900;
+      color: var(--danger);
+      font-size: 0.92rem;
+    }
+
     .layout-grid {
       display: grid;
-      grid-template-columns: minmax(0, 2.2fr) minmax(270px, 1fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
       gap: 18px;
       align-items: start;
     }
+
     @media (max-width: 960px) {
       .layout-grid { grid-template-columns: 1fr; }
     }
@@ -157,208 +296,223 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
+
     .card h2 {
       margin: 0 0 6px;
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-    .sub {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
-    /* Filtre Çubuğu & Hizmet Kartları */
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+
     .filter-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
+
     .filter-chip {
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface-2);
       color: var(--text);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
+
     .filter-chip.active {
-      background: var(--primary);
+      background: #163a5f;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #163a5f;
     }
-    .service-grid {
+
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
+
     .service-card {
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface-2);
       border-radius: 12px;
       padding: 14px;
     }
-    .service-card h3 { margin: 0 0 6px; font-size: 1rem; }
-    .service-card p { margin: 0 0 10px; color: var(--muted); font-size: 0.88rem; }
+
+    .service-card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(15, 41, 66, 0.1);
+      background: rgba(22, 58, 95, 0.14);
       color: var(--primary);
       margin-bottom: 8px;
     }
 
-    /* Canlı Bilgi & Uyarı Sekmeleri */
-    .tab-bar {
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .gov-link {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .gov-link:hover {
+      border-color: var(--primary-2);
+      transform: translateY(-1px);
+    }
+
+    .gov-link strong { font-size: 0.9rem; }
+    .gov-link span { font-size: 0.76rem; color: var(--muted); }
+
+    /* 81 İl Harita & Tablo */
+    .map-box {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 13px;
+      padding: 12px;
       margin-bottom: 12px;
     }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .notice-box {
-      padding: 12px 14px;
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
       border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
+      background: color-mix(in srgb, var(--surface) 75%, #0f766e 25%);
     }
 
-    /* 81 İl Rehberi */
-    .field label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-    }
-    .field input {
-      width: 100%;
-      padding: 11px 13px;
+    .table-wrap {
+      max-height: 330px;
+      overflow: auto;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.96rem;
-      background: var(--surface);
-      color: var(--text);
+      border-radius: 12px;
     }
-    .output-box {
-      margin: 12px 0;
-      padding: 13px 15px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-    .table-scroll {
-      overflow-x: auto;
-      max-height: 440px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    table.info-table {
+
+    table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
-    .info-table th, .info-table td {
-      padding: 9px 11px;
+
+    th, td {
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      vertical-align: top;
     }
-    .info-table th {
-      background: var(--primary);
-      color: #fff;
+
+    th {
       position: sticky;
       top: 0;
-    }
-    .info-table tbody tr { cursor: pointer; }
-    .info-table tbody tr:hover { background: var(--surface-alt); }
-    .info-table tbody tr.is-selected { background: rgba(180, 83, 9, 0.14); }
-    .badge-plaka {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(15, 41, 66, 0.12);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-    }
-    .badge-acil {
-      background: rgba(185, 28, 28, 0.14);
-      color: var(--danger);
+      background: var(--surface-2);
+      font-weight: 800;
     }
 
-    /* Yan Panel */
-    .stack-actions { display: flex; flex-direction: column; gap: 8px; }
-    .quote-form input, .quote-form textarea, .quote-form select {
-      width: 100%;
-      padding: 9px 11px;
+    tr.selected-row {
+      background: rgba(180, 83, 9, 0.18);
+      font-weight: 700;
+    }
+
+    .tool-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tool-box {
       border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .tool-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      margin-bottom: 8px;
       font-family: inherit;
+      font-size: 0.88rem;
     }
 
-    /* Altbilgi & Toast */
-    .site-footer {
-      margin-top: 24px;
-      padding: 18px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .result-box {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
     }
+
+    .site-footer {
+      text-align: center;
+      padding: 22px 16px 34px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+    }
+
     .toast {
       position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--primary);
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: #163a5f;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
+      padding: 11px 16px;
+      border-radius: 11px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       opacity: 0;
+      transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 99;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
-      .site-header, .filter-bar, .tab-bar, .toast, #quoteCard, #printBtn, #themeBtn { display: none !important; }
+      .site-header, .filter-bar, .toast, #themeBtn, #printBtn { display: none !important; }
       body { background: #fff; color: #000; }
-      .card { box-shadow: none; break-inside: avoid; }
+      .card, .vital-alert { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -367,11 +521,11 @@
     <div class="header-inner">
       <a class="brand" href="#ust">
         <span class="brand-badge">MK</span>
-        <span>MUSTAFA KALAYCI</span>
+        <span>MUSTAFA KALAYCI VATANDAŞ ASİSTANI</span>
       </a>
       <nav class="nav-links" aria-label="Bölüm bağlantıları">
-        <a href="#hizmetler">Faaliyet Alanları</a>
-        <a href="#canli-merkez">Canlı Bilgi</a>
+        <a href="#hayati-uyari">Hayati Uyarı</a>
+        <a href="#kurumlar">Resmî Kurumlar</a>
         <a href="#panel-araclar">81 İl Rehberi</a>
         <a href="#iletisim">İletişim &amp; Teklif</a>
         <button type="button" class="btn" id="themeBtn">Koyu Mod</button>
@@ -382,376 +536,685 @@
 
   <main class="wrap" id="ust">
     <section class="hero">
-      <h1>Tüm İşlerini Bir Yerden Hallet</h1>
-      <p>Dijital çözümler, doğal üretim, yapı &amp; tadilat uygulamaları, resmî yönlendirmeler ve 81 il/acil hat rehberi tek ekranda.</p>
+      <h1>MUSTAFA KALAYCI VATANDAŞ ASİSTANI</h1>
+      <p>Hayati afet hazırlıkları, resmî kurum yönlendirmeleri, günlük hesaplama/doğrulama araçları ve 81 il rehberi tek ekranda.</p>
       <div class="search-row">
-        <input type="search" id="globalSearch" placeholder="Hizmet, duyuru, il, plaka veya alan kodu ara..." autocomplete="off" />
+        <input type="search" id="globalSearch" placeholder="Kurum, il, plaka, alan kodu veya meşhur ürün ara..." autocomplete="off" />
         <button type="button" class="btn btn-primary" id="copyPhoneBtn">Telefonu Kopyala (+90 541 642 90 94)</button>
+      </div>
+    </section>
+
+    <!-- Hayati & Acil Afet Uyarı Bölümü -->
+    <section class="vital-alert" id="hayati-uyari" aria-label="Hayati ve acil afet uyarıları">
+      <div class="vital-head">
+        <div>
+          <span class="vital-badge">HAYATİ UYARI — İHMALE GELMEZ</span>
+          <h2>DEPREM, SEL, TSUNAMİ VE ACİL AFETLERDE HAYATTA KALMA &amp; HAZIRLIK</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-danger" href="tel:112">112 ACİL ARA</a>
+          <button type="button" class="btn" id="copyBagBtn">Ev Çantası Listesini Kopyala</button>
+        </div>
+      </div>
+
+      <p style="margin:8px 0 0;font-weight:700;">
+        Afet anında ilk dakikalar hayat kurtarır. Aşağıdaki adımları bugün planlayın, evinizde mutlaka hazır bulundurun.
+      </p>
+
+      <div class="vital-grid">
+        <article class="vital-box">
+          <h3>Deprem Öncesi &amp; Anı</h3>
+          <ul>
+            <li><strong>Öncesi:</strong> Dolap, kombi ve TV’yi duvara sabitleyin; yatak üstüne ağır eşya koymayın.</li>
+            <li><strong>Anı:</strong> Çök-Kapan-Tutun yapın; merdiven, balkon ve asansöre koşmayın.</li>
+            <li><strong>Sonrası:</strong> Gaz/elektrik vanasını kapatın, artçılara karşı toplanma alanına geçin.</li>
+          </ul>
+        </article>
+
+        <article class="vital-box">
+          <h3>Sel &amp; Su Baskını</h3>
+          <ul>
+            <li><strong>Öncesi:</strong> Bodrum/zemin kat eşyalarını yükseltin, mazgal ve giderleri açık tutun.</li>
+            <li><strong>Anı:</strong> Yüksek kata çıkın; akan suya, dere yataklarına ve su basmış yollara girmeyin.</li>
+            <li><strong>Sonrası:</strong> Şebeke suyu temizlenene kadar içmeyin, ıslak prizlere dokunmayın.</li>
+          </ul>
+        </article>
+
+        <article class="vital-box">
+          <h3>Tsunami &amp; Kıyı Tehlikesi</h3>
+          <ul>
+            <li><strong>Öncesi:</strong> Kıyıdaysanız tahliye güzergâhlarını ve yüksek noktaları önceden öğrenin.</li>
+            <li><strong>Anı:</strong> Denizde ani çekilme veya şiddetli sarsıntı hissederseniz kıyıyı derhal terk edin.</li>
+            <li><strong>Sonrası:</strong> Resmî “tehlike geçti” anonsu yapılmadan sahile dönmeyin.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="vital-checklist">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--danger);font-size:0.98rem;">EVDE MUTLAKA BULUNDURULMASI GEREKENLER (KONTROL LİSTESİ)</strong>
+          <button type="button" class="btn" id="resetBagBtn">Listeyi Sıfırla</button>
+        </div>
+        <div class="vital-checklist-grid" id="bagChecklist">
+          <label class="vital-check"><input type="checkbox" data-bag="Kişi başı en az 3 günlük içme suyu" /> Kişi başı en az 3 günlük içme suyu</label>
+          <label class="vital-check"><input type="checkbox" data-bag="Bozulmayan gıda, konserve &amp; kuru yemiş" /> Bozulmayan gıda, konserve &amp; kuru yemiş</label>
+          <label class="vital-check"><input type="checkbox" data-bag="El feneri, kafa lambası ve yedek piller" /> El feneri, kafa lambası ve yedek piller</label>
+          <label class="vital-check"><input type="checkbox" data-bag="Tam şarjlı powerbank ve şarj kabloları" /> Tam şarjlı powerbank ve kablolar</label>
+          <label class="vital-check"><input type="checkbox" data-bag="İlk yardım çantası &amp; düzenli ilaçlar" /> İlk yardım çantası &amp; düzenli ilaçlar</label>
+          <label class="vital-check"><input type="checkbox" data-bag="Düdük, maske, ıslak mendil &amp; poşet" /> Düdük, maske, ıslak mendil &amp; poşet</label>
+          <label class="vital-check"><input type="checkbox" data-bag="Belge fotokopileri (su geçirmez) &amp; nakit" /> Belge fotokopileri (su geçirmez) &amp; nakit</label>
+          <label class="vital-check"><input type="checkbox" data-bag="Termal battaniye, giysi &amp; ayakkabı" /> Termal battaniye, giysi &amp; ayakkabı</label>
+        </div>
+        <div class="vital-progress" id="bagProgress">Hazırlık Durumu: 0 / 8 madde tamamlandı</div>
       </div>
     </section>
 
     <div class="layout-grid">
       <div>
-        <!-- Faaliyet Alanları -->
-        <section class="card" id="hizmetler">
-          <h2>Faaliyet Alanları ve İçerik Paylaşımı</h2>
-          <p class="sub">Kategorilere göre filtreleyebilir, doğrudan teklif veya bilgi talebi oluşturabilirsiniz.</p>
-          <div class="filter-bar" id="sectorFilterBar">
-            <button type="button" class="filter-chip active" data-sector="all">Tümü</button>
-            <button type="button" class="filter-chip" data-sector="dijital">Dijital Araçlar</button>
-            <button type="button" class="filter-chip" data-sector="dogal">Doğal Gıda</button>
-            <button type="button" class="filter-chip" data-sector="insaat">İnşaat &amp; Tarih</button>
+        <!-- Resmî Kurumlar -->
+        <section class="card" id="kurumlar">
+          <h2>Resmî Kurumlar &amp; Hızlı Yönlendirme</h2>
+          <p class="muted">Kategori seçerek resmî portallara doğrudan erişebilirsiniz.</p>
+          <div class="filter-bar" id="govFilterBar">
+            <button type="button" class="filter-chip active" data-cat="all">Tümü</button>
+            <button type="button" class="filter-chip" data-cat="dijital">Dijital &amp; İletişim</button>
+            <button type="button" class="filter-chip" data-cat="egitim">Eğitim</button>
+            <button type="button" class="filter-chip" data-cat="is-ihale">İş, İhale &amp; Adalet</button>
+            <button type="button" class="filter-chip" data-cat="savunma">Savunma &amp; Bilim</button>
+            <button type="button" class="filter-chip" data-cat="afet">Afet, Maliye &amp; İstatistik</button>
           </div>
-          <div class="service-grid" id="serviceGrid">
-            <article class="service-card" data-sector="dijital">
-              <span class="tag">Dijital Araçlar</span>
-              <h3>Kurumsal Web &amp; E-Hizmet</h3>
-              <p>Hızlı açılan, mobil uyumlu kurumsal sayfalar, formlar ve bilgilendirme panelleri.</p>
-            </article>
-            <article class="service-card" data-sector="dogal">
-              <span class="tag">Doğal Gıda</span>
-              <h3>Yöresel &amp; Doğal Ürünler</h3>
-              <p>Osmaniye/Düziçi ve Türkiye geneli yöresel üretim, paketleme ve sipariş koordinasyonu.</p>
-            </article>
-            <article class="service-card" data-sector="insaat">
-              <span class="tag">İnşaat &amp; Tarih</span>
-              <h3>Yapı, Tadilat &amp; Miras Notları</h3>
-              <p>Keşif, metraj planlama, saha uygulamaları ve yerel tarih/kültür kayıtları.</p>
-            </article>
-          </div>
+          <div class="gov-grid" id="govGrid"></div>
         </section>
 
-        <!-- Canlı Bilgi & Uyarı Merkezi -->
-        <section class="card" id="canli-merkez">
-          <h2>Canlı Bilgi &amp; Uyarı Merkezi</h2>
-          <p class="sub">Tarayıcı kısıtlamaları nedeniyle gömülü çerçeve yerine doğrudan resmî yönlendirmeler sunulur.</p>
-          <div class="tab-bar" id="liveTabs">
-            <button type="button" class="tab-btn active" data-tab="uyari">Resmî Uyarılar</button>
-            <button type="button" class="tab-btn" data-tab="yol">Yol &amp; Rota</button>
-            <button type="button" class="tab-btn" data-tab="eczane">Nöbetçi Eczane</button>
-          </div>
-          <div class="notice-box" id="liveTabContent">
-            <strong>Resmî Uyarılar:</strong> AFAD, Meteoroloji ve Valilik duyurularını 112 / 122 hatları ve resmî portallar üzerinden doğrulayın.
-          </div>
-        </section>
-
-        <!-- 81 İl Alan Kodu & Acil Hatlar -->
+        <!-- 81 İl Harita & Rehber -->
         <section class="card" id="panel-araclar">
-          <h2>81 İl Alan Kodu, Acil Hatlar &amp; Meşhur Özellikler</h2>
-          <p class="sub">Satıra tıkladığınızda kapsam, ilçeler ve meşhur ürünler üst kutuda açılır; alan kodu panoya kopyalanır.</p>
-
-          <div class="field">
-            <label for="rAra">İl, Plaka, Alan Kodu, Acil Hat veya Meşhur Ürün Ara</label>
-            <input type="text" id="rAra" autocomplete="off" placeholder="Örn. Osmaniye, Düziçi, 328, 80, 112, Kebap, Kayısı, Kahramankazan..." />
+          <h2>81 İl Harita &amp; Rehber</h2>
+          <p class="muted" id="selectedCityInfo">Seçili İl: Ankara — Plaka: 06 | Alan Kodu: 312 | Meşhur: Ankara Tiftiği &amp; Beypazarı Kurusu</p>
+          <div id="selectedCityHistory" style="margin:0 0 12px;padding:12px 14px;border-left:4px solid #b45309;background:var(--surface-2);border-radius:10px;font-size:0.9rem;">
+            <strong>Tarihçe (Ankara):</strong> Hititler, Frigler, Romalılar ve Selçuklulardan izler taşıyan Ankara, 13 Ekim 1923’te Türkiye Cumhuriyeti’nin başkenti ilan edildi.
           </div>
-
-          <div class="output-box" id="rDetay" aria-live="polite">
-            Bir il veya acil hat satırına tıklayın; kapsam, ilçeler ve meşhur özellikleri burada açılır.
+          <div class="map-box">
+            <svg class="map-svg" viewBox="0 0 800 320" role="img" aria-label="Türkiye 81 il interaktif haritası">
+              <path d="M55 150 Q120 75 235 80 Q360 55 510 72 Q650 68 745 125 Q730 215 620 245 Q470 265 320 250 Q180 265 85 215 Z"
+                    fill="rgba(22, 58, 95, 0.16)" stroke="#163a5f" stroke-width="2.5" />
+              <g id="mapPoints"></g>
+            </svg>
           </div>
-
-          <div class="table-scroll">
-            <table class="info-table">
+          <div class="table-wrap">
+            <table>
               <thead>
                 <tr>
-                  <th style="width:84px;">Plaka</th>
-                  <th style="width:190px;">İl / Kurum</th>
-                  <th style="width:130px;">Alan Kodu</th>
-                  <th>Kapsam &amp; Meşhur Özellikleri</th>
+                  <th>Plaka</th>
+                  <th>İl</th>
+                  <th>Alan Kodu</th>
+                  <th>Meşhur / Not</th>
                 </tr>
               </thead>
-              <tbody id="rTablo"></tbody>
+              <tbody id="cityTableBody"></tbody>
             </table>
+          </div>
+        </section>
+
+        <!-- Faaliyet Alanları -->
+        <section class="card" id="hizmetler">
+          <h2>Faaliyet Alanları</h2>
+          <div class="services-grid">
+            <article class="service-card">
+              <span class="tag">Dijital &amp; Web</span>
+              <h3>Kurumsal &amp; Vatandaş Araçları</h3>
+              <p>Hızlı bilgilendirme ekranları, hesaplayıcılar ve tek sayfa yardımcı sistemler.</p>
+            </article>
+            <article class="service-card">
+              <span class="tag">İnşaat &amp; Keşif</span>
+              <h3>Metraj &amp; Tadilat Planlama</h3>
+              <p>Alan hesabı, birim fiyat ön çalışması ve saha kontrol listeleri.</p>
+            </article>
+            <article class="service-card">
+              <span class="tag">Yerel Değerler</span>
+              <h3>81 İl &amp; Kültür Rehberi</h3>
+              <p>Plaka, alan kodu ve yöresel ürün eşleştirmeleriyle pratik başvuru kaynağı.</p>
+            </article>
           </div>
         </section>
       </div>
 
-      <!-- Sağ Yan Panel -->
       <aside>
-        <section class="card" id="iletisim">
-          <h2>İletişim &amp; Hızlı Erişim</h2>
-          <p class="sub"><strong>MUSTAFA KALAYCI</strong><br />+90 541 642 90 94</p>
-          <div class="stack-actions">
-            <a class="btn btn-primary" href="tel:+905416429094">Hemen Ara</a>
-            <a class="btn" href="https://wa.me/905416429094" target="_blank" rel="noopener noreferrer">WhatsApp ile Yaz</a>
-            <button type="button" class="btn" id="downloadVcfBtn">Rehbere Ekle (.VCF)</button>
-          </div>
-        </section>
+        <!-- Vatandaş Asistanı Araçları -->
+        <section class="card" id="asistan">
+          <h2>Vatandaş Asistanı Araçları</h2>
+          <div class="tool-stack">
+            <div class="tool-box">
+              <h3>Metraj &amp; KDV Hesaplayıcı</h3>
+              <div class="field-grid">
+                <input type="number" id="areaInput" placeholder="Alan (m²)" value="100" min="0" />
+                <input type="number" id="unitPriceInput" placeholder="Birim Fiyat" value="150" min="0" />
+                <select id="vatInput">
+                  <option value="20" selected>%20 KDV</option>
+                  <option value="10">%10 KDV</option>
+                  <option value="1">%1 KDV</option>
+                  <option value="0">%0 KDV</option>
+                </select>
+              </div>
+              <div class="result-box" id="calcOutput">Ara Toplam: 15.000 TL | KDV Dahil: 18.000 TL</div>
+            </div>
 
-        <section class="card" id="quoteCard">
-          <h2>Hızlı Sipariş &amp; Teklif</h2>
-          <form class="quote-form" id="quoteForm">
-            <input type="text" id="qName" placeholder="Adınız Soyadınız" required />
-            <select id="qTopic">
-              <option value="Kurumsal Web / Dijital">Kurumsal Web / Dijital</option>
-              <option value="Doğal / Yöresel Ürün">Doğal / Yöresel Ürün</option>
-              <option value="İnşaat / Keşif / Tadilat">İnşaat / Keşif / Tadilat</option>
-            </select>
-            <textarea id="qNote" rows="3" placeholder="Kısa talep veya metraj notu..."></textarea>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Teklif Metni Kopyala</button>
-          </form>
+            <div class="tool-box">
+              <h3>TR IBAN Doğrulayıcı (Mod-97)</h3>
+              <input type="text" id="ibanInput" placeholder="TR00 0000 0000 0000 0000 0000 00" />
+              <div class="result-box" id="ibanOutput">26 karakterli TR IBAN giriniz.</div>
+            </div>
+
+            <div class="tool-box">
+              <h3>Hızlı Not Defteri</h3>
+              <textarea id="noteInput" rows="3" placeholder="Hatırlatma veya keşif notu yazın..."></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="copyNoteBtn">Notu Kopyala</button>
+                <button type="button" class="btn" id="clearNoteBtn">Temizle</button>
+              </div>
+            </div>
+
+            <div class="tool-box">
+              <h3>Şehirler Arası Mesafe Robotu</h3>
+              <div class="field-grid">
+                <select id="distFrom" aria-label="Başlangıç ili"></select>
+                <select id="distTo" aria-label="Varış ili"></select>
+              </div>
+              <button type="button" class="btn btn-primary" id="calcDistBtn" style="width:100%;">Mesafeyi Hesapla</button>
+              <div class="result-box" id="distOutput">İki il seçerek tahmini karayolu mesafesi ve süreyi görün.</div>
+            </div>
+
+            <div class="tool-box">
+              <h3>Yaş, Boy &amp; Kilo Orantı Robotu (VKİ)</h3>
+              <div class="field-grid">
+                <input type="number" id="bmiAge" placeholder="Yaş" value="30" min="1" max="120" />
+                <input type="number" id="bmiHeight" placeholder="Boy (cm)" value="175" min="50" max="250" />
+                <input type="number" id="bmiWeight" placeholder="Kilo (kg)" value="75" min="10" max="300" />
+                <select id="bmiGender" aria-label="Cinsiyet">
+                  <option value="m">Erkek</option>
+                  <option value="f">Kadın</option>
+                </select>
+              </div>
+              <div class="result-box" id="bmiOutput">VKİ ve ideal kilo aralığı hesaplanıyor...</div>
+            </div>
+          </div>
         </section>
       </aside>
     </div>
   </main>
 
   <footer class="site-footer" translate="no">
-    © Copyright 2027 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
+    © Copyright 2027 MUSTAFA KALAYCI VATANDAŞ ASİSTANI TÜM HAKKI SAKLIDIR
   </footer>
 
   <div class="toast" id="mkToast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const rehberKayitlari = [
-        { plaka: '112', ad: 'Acil Çağrı Merkezi', kod: '112', acil: true, detay: 'Ambulans, polis, jandarma, itfaiye, AFAD ve orman yangını tek numara.' },
-        { plaka: '122', ad: 'AFAD Acil', kod: '122', acil: true, detay: 'Afet ve acil durum koordinasyon hattı.' },
-        { plaka: '177', ad: 'Orman Yangın İhbar', kod: '177', acil: true, detay: 'Orman yangını ve doğa tahribatı ihbar hattı.' },
-        { plaka: '184', ad: 'SABİM / Sağlık Hattı', kod: '184', acil: true, detay: 'Sağlık danışma ve başvuru hattı.' },
-        { plaka: '01', ad: 'Adana', kod: '322', detay: 'Seyhan, Yüreğir, Çukurova, Ceyhan, Kozan. Meşhur: Adana kebabı, şalgam, bici bici.' },
-        { plaka: '02', ad: 'Adıyaman', kod: '416', detay: 'Kahta, Besni, Gölbaşı, Çelikhan. Meşhur: Çiğ köfte, Nemrut Dağı, besni üzümü.' },
-        { plaka: '03', ad: 'Afyonkarahisar', kod: '272', detay: 'Sandıklı, Dinar, Bolvadin, Emirdağ. Meşhur: Kaymak, lokum, sucuk, termal.' },
-        { plaka: '04', ad: 'Ağrı', kod: '472', detay: 'Doğubayazıt, Patnos, Diyadin, Eleşkirt. Meşhur: Ağrı Dağı, İshak Paşa Sarayı, abdigör köftesi.' },
-        { plaka: '05', ad: 'Amasya', kod: '358', detay: 'Merzifon, Suluova, Taşova, Gümüşhacıköy. Meşhur: Amasya elması, kral kaya mezarları.' },
-        { plaka: '06', ad: 'Ankara', kod: '312', detay: 'Çankaya, Yenimahalle, Keçiören, Kahramankazan, Polatlı. Meşhur: Ankara simidi, döner, tiftik.' },
-        { plaka: '07', ad: 'Antalya', kod: '242', detay: 'Alanya, Manavgat, Kemer, Kaş, Korkuteli. Meşhur: Piyaz, turunç reçeli, Kaleiçi.' },
-        { plaka: '08', ad: 'Artvin', kod: '466', detay: 'Hopa, Arhavi, Şavşat, Yusufeli. Meşhur: Cağ/kuzu, yaylalar, Borçka Karagöl.' },
-        { plaka: '09', ad: 'Aydın', kod: '256', detay: 'Kuşadası, Nazilli, Söke, Didim. Meşhur: Aydın inciri, zeytinyağı, çöp şiş.' },
-        { plaka: '10', ad: 'Balıkesir', kod: '266', detay: 'Bandırma, Edremit, Ayvalık, Burhaniye. Meşhur: Höşmerim, zeytin, susurluk ayranı.' },
-        { plaka: '11', ad: 'Bilecik', kod: '228', detay: 'Bozüyük, Söğüt, Osmaneli, Gölpazarı. Meşhur: Osmanlı kuruluş mirası, pazaryeri helvası.' },
-        { plaka: '12', ad: 'Bingöl', kod: '426', detay: 'Genç, Solhan, Karlıova, Adaklı. Meşhur: Bingöl balı, yüzen adalar.' },
-        { plaka: '13', ad: 'Bitlis', kod: '434', detay: 'Tatvan, Ahlat, Güroymak, Adilcevaz. Meşhur: Büryan kebabı, Nemrut krater gölü.' },
-        { plaka: '14', ad: 'Bolu', kod: '374', detay: 'Gerede, Mudurnu, Göynük, Mengen. Meşhur: Aşçılık, Abant, Yedigöller, keş.' },
-        { plaka: '15', ad: 'Burdur', kod: '248', detay: 'Bucak, Yeşilova, Gölhisar. Meşhur: Burdur şiş, Salda Gölü, ceviz ezmesi.' },
-        { plaka: '16', ad: 'Bursa', kod: '224', detay: 'Osmangazi, Nilüfer, Yıldırım, İnegöl, Gemlik. Meşhur: İskender kebap, kestane şekeri, İnegöl köfte.' },
-        { plaka: '17', ad: 'Çanakkale', kod: '286', detay: 'Biga, Gelibolu, Ayvacık, Bozcaada. Meşhur: Peynir helvası, Truva, Gelibolu.' },
-        { plaka: '18', ad: 'Çankırı', kod: '376', detay: 'Ilgaz, Çerkeş, Kurşunlu. Meşhur: Kaya tuzu, yaren kültürü.' },
-        { plaka: '19', ad: 'Çorum', kod: '364', detay: 'Sungurlu, Osmancık, İskilip. Meşhur: Leblebi, İskilip dolması, Hattuşa.' },
-        { plaka: '20', ad: 'Denizli', kod: '258', detay: 'Pamukkale, Merkezefendi, Çivril, Tavas. Meşhur: Pamukkale travertenleri, Denizli horozu, kebap.' },
-        { plaka: '21', ad: 'Diyarbakır', kod: '412', detay: 'Sur, Bağlar, Kayapınar, Bismil, Ergani. Meşhur: Ciğer kebabı, kadayıf, karpuz.' },
-        { plaka: '22', ad: 'Edirne', kod: '284', detay: 'Keşan, Uzunköprü, İpsala. Meşhur: Edirne tava ciğeri, badem ezmesi, Kırkpınar.' },
-        { plaka: '23', ad: 'Elazığ', kod: '424', detay: 'Kovancılar, Karakoçan, Palu. Meşhur: Orcik, harput köfte, çedene kahvesi.' },
-        { plaka: '24', ad: 'Erzincan', kod: '446', detay: 'Tercan, Üzümlü, Kemaliye. Meşhur: Tulum peyniri, bakır işçiliği, Kemaliye.' },
-        { plaka: '25', ad: 'Erzurum', kod: '442', detay: 'Yakutiye, Palandöken, Aziziye, Oltu. Meşhur: Cağ kebabı, kadayıf dolması, Oltu taşı.' },
-        { plaka: '26', ad: 'Eskişehir', kod: '222', detay: 'Odunpazarı, Tepebaşı, Sivrihisar. Meşhur: Çibörek, met helvası, lületaşı.' },
-        { plaka: '27', ad: 'Gaziantep', kod: '342', detay: 'Şahinbey, Şehitkamil, Nizip, İslahiye. Meşhur: Baklava, fıstık, beyran, katmer.' },
-        { plaka: '28', ad: 'Giresun', kod: '454', detay: 'Bulancak, Görele, Espiye, Tirebolu. Meşhur: Giresun fındığı, pidesi.' },
-        { plaka: '29', ad: 'Gümüşhane', kod: '456', detay: 'Kelkit, Şiran, Torul. Meşhur: Pestil, köme, Zigana.' },
-        { plaka: '30', ad: 'Hakkari', kod: '438', detay: 'Yüksekova, Şemdinli, Çukurca. Meşhur: Ters lale, bal, kilim.' },
-        { plaka: '31', ad: 'Hatay', kod: '326', detay: 'Antakya, İskenderun, Dörtyol, Reyhanlı. Meşhur: Künefe, tepsi kebabı, nar ekşisi.' },
-        { plaka: '32', ad: 'Isparta', kod: '246', detay: 'Yalvaç, Eğirdir, Şarkikaraağaç. Meşhur: Gül yağı, gül ürünleri, lavanta.' },
-        { plaka: '33', ad: 'Mersin', kod: '324', detay: 'Tarsus, Silifke, Erdemli, Anamur. Meşhur: Tantuni, cezerye, kerebiç.' },
-        { plaka: '34', ad: 'İstanbul', kod: '212 / 216', detay: 'Avrupa ve Anadolu yakası 39 ilçe. Meşhur: Boğaz, tarihî yarımada, balık-ekmek.' },
-        { plaka: '35', ad: 'İzmir', kod: '232', detay: 'Konak, Karşıyaka, Bornova, Çeşme, Bergama. Meşhur: Boyoz, kumru, gevrek, Efes.' },
-        { plaka: '36', ad: 'Kars', kod: '474', detay: 'Sarıkamış, Kağızman, Digor. Meşhur: Kars kaşarı, kaz eti, Ani Harabeleri.' },
-        { plaka: '37', ad: 'Kastamonu', kod: '366', detay: 'Tosya, Taşköprü, İnebolu, Cide. Meşhur: Çekme helva, Taşköprü sarımsağı, pastırma.' },
-        { plaka: '38', ad: 'Kayseri', kod: '352', detay: 'Melikgazi, Kocasinan, Talas, Develi. Meşhur: Mantı, pastırma, sucuk, Erciyes.' },
-        { plaka: '39', ad: 'Kırklareli', kod: '288', detay: 'Lüleburgaz, Babaeski, Vize. Meşhur: Hardaliye, kıvırcık peyniri.' },
-        { plaka: '40', ad: 'Kırşehir', kod: '386', detay: 'Kaman, Mucur, Çiçekdağı. Meşhur: Kaman cevizi, ahilik mirası.' },
-        { plaka: '41', ad: 'Kocaeli', kod: '262', detay: 'İzmit, Gebze, Darıca, Gölcük. Meşhur: Pişmaniye, Kartepe, sanayi.' },
-        { plaka: '42', ad: 'Konya', kod: '332', detay: 'Selçuklu, Meram, Karatay, Ereğli, Akşehir. Meşhur: Etli ekmek, fırın kebabı, Mevlana.' },
-        { plaka: '43', ad: 'Kütahya', kod: '274', detay: 'Tavşanlı, Simav, Gediz. Meşhur: Çini, porselen, Frig Vadisi.' },
-        { plaka: '44', ad: 'Malatya', kod: '422', detay: 'Battalgazi, Yeşilyurt, Doğanşehir, Darende. Meşhur: Malatya kayısısı, kâğıt kebabı.' },
-        { plaka: '45', ad: 'Manisa', kod: '236', detay: 'Akhisar, Turgutlu, Salihli, Soma. Meşhur: Mesir macunu, sultaniye üzüm, Spil.' },
-        { plaka: '46', ad: 'Kahramanmaraş', kod: '344', detay: 'Onikişubat, Dulkadiroğlu, Elbistan, Afşin. Meşhur: Maraş dondurması, tarhana, biber.' },
-        { plaka: '47', ad: 'Mardin', kod: '482', detay: 'Midyat, Nusaybin, Kızıltepe. Meşhur: Mardin taşı, badem şekeri, telkari.' },
-        { plaka: '48', ad: 'Muğla', kod: '252', detay: 'Bodrum, Fethiye, Marmaris, Milas. Meşhur: Çam balı, koylar, Likya Yolu.' },
-        { plaka: '49', ad: 'Muş', kod: '436', detay: 'Bulanık, Malazgirt, Varto. Meşhur: Muş ovası, lale, peynir.' },
-        { plaka: '50', ad: 'Nevşehir', kod: '384', detay: 'Ürgüp, Göreme, Avanos, Kozaklı. Meşhur: Kapadokya, peri bacaları, testi kebabı.' },
-        { plaka: '51', ad: 'Niğde', kod: '388', detay: 'Bor, Çiftlik, Altunhisar. Meşhur: Niğde patatesi, Aladağlar.' },
-        { plaka: '52', ad: 'Ordu', kod: '452', detay: 'Ünye, Fatsa, Perşembe. Meşhur: Fındık, Ordu pidesi, Boztepe.' },
-        { plaka: '53', ad: 'Rize', kod: '464', detay: 'Çayeli, Ardeşen, Pazar, Fındıklı. Meşhur: Rize çayı, muhlama, Ayder.' },
-        { plaka: '54', ad: 'Sakarya', kod: '264', detay: 'Adapazarı, Serdivan, Sapanca, Akyazı. Meşhur: Islama köfte, kabak tatlısı, Sapanca.' },
-        { plaka: '55', ad: 'Samsun', kod: '362', detay: 'İlkadım, Atakum, Bafra, Çarşamba. Meşhur: Bafra pidesi, kaz tiridi, Bandırma Vapuru.' },
-        { plaka: '56', ad: 'Siirt', kod: '484', detay: 'Kurtalan, Pervari, Şirvan. Meşhur: Siirt fıstığı, büryan, perde pilavı.' },
-        { plaka: '57', ad: 'Sinop', kod: '368', detay: 'Boyabat, Ayancık, Gerze. Meşhur: Sinop mantısı, nokul, İnceburun.' },
-        { plaka: '58', ad: 'Sivas', kod: '346', detay: 'Şarkışla, Gemerek, Kangal, Divriği. Meşhur: Sivas köftesi, Kangal, Divriği Ulu Camii.' },
-        { plaka: '59', ad: 'Tekirdağ', kod: '282', detay: 'Çorlu, Çerkezköy, Malkara, Şarköy. Meşhur: Tekirdağ köftesi, rakı/üzüm.' },
-        { plaka: '60', ad: 'Tokat', kod: '356', detay: 'Turhal, Erbaa, Niksar, Zile. Meşhur: Tokat kebabı, yaprak sarma, yazma.' },
-        { plaka: '61', ad: 'Trabzon', kod: '462', detay: 'Ortahisar, Akçaabat, Of, Maçka. Meşhur: Akçaabat köftesi, kuymak, Sümela.' },
-        { plaka: '62', ad: 'Tunceli', kod: '428', detay: 'Pertek, Çemişgezek, Mazgirt. Meşhur: Munzur Vadisi, dağ sarımsağı, bal.' },
-        { plaka: '63', ad: 'Şanlıurfa', kod: '414', detay: 'Haliliye, Eyyübiye, Siverek, Viranşehir. Meşhur: Urfa kebabı, çiğ köfte, Göbeklitepe.' },
-        { plaka: '64', ad: 'Uşak', kod: '276', detay: 'Banaz, Eşme, Sivaslı. Meşhur: Tarhana, battaniye, Karun Hazinesi.' },
-        { plaka: '65', ad: 'Van', kod: '432', detay: 'İpekyolu, Tuşba, Edremit, Erciş. Meşhur: Van kahvaltısı, Van kedisi, otlu peynir.' },
-        { plaka: '66', ad: 'Yozgat', kod: '354', detay: 'Sorgun, Sarıkaya, Boğazlıyan. Meşhur: Testi kebabı, arabaşı, Çamlık.' },
-        { plaka: '67', ad: 'Zonguldak', kod: '372', detay: 'Ereğli, Çaycuma, Devrek. Meşhur: Maden kültürü, Devrek bastonu, Ereğli pidesi.' },
-        { plaka: '68', ad: 'Aksaray', kod: '382', detay: 'Ortaköy, Eskil, Gülağaç. Meşhur: Ihlara Vadisi, Hasandağı.' },
-        { plaka: '69', ad: 'Bayburt', kod: '458', detay: 'Demirözü, Aydıntepe. Meşhur: Lor dolması, Bayburt Kalesi.' },
-        { plaka: '70', ad: 'Karaman', kod: '338', detay: 'Ermenek, Ayrancı, Sarıveliler. Meşhur: Divle obruk peyniri, Karaman koyunu.' },
-        { plaka: '71', ad: 'Kırıkkale', kod: '318', detay: 'Yahşihan, Keskin, Sulakyurt. Meşhur: Keskin tulumu, savunma sanayi.' },
-        { plaka: '72', ad: 'Batman', kod: '488', detay: 'Kozluk, Sason, Beşiri. Meşhur: Hasankeyf mirası, petrol.' },
-        { plaka: '73', ad: 'Şırnak', kod: '486', detay: 'Cizre, Silopi, İdil. Meşhur: Cizre mirası, şal şepik.' },
-        { plaka: '74', ad: 'Bartın', kod: '378', detay: 'Amasra, Ulus, Kurucaşile. Meşhur: Amasra salatası, tel kırma, Bartın boğazı.' },
-        { plaka: '75', ad: 'Ardahan', kod: '478', detay: 'Göle, Hanak, Çıldır. Meşhur: Çıldır Gölü, kaz, kaşar.' },
-        { plaka: '76', ad: 'Iğdır', kod: '476', detay: 'Tuzluca, Aralık, Karakoyunlu. Meşhur: Iğdır kayısısı, Ağrı manzarası.' },
-        { plaka: '77', ad: 'Yalova', kod: '226', detay: 'Çınarcık, Altınova, Termal. Meşhur: Termal kaplıcalar, kivi, yürüyen köşk.' },
-        { plaka: '78', ad: 'Karabük', kod: '370', detay: 'Safranbolu, Yenice, Eskipazar. Meşhur: Safranbolu evleri, lokum, safran.' },
-        { plaka: '79', ad: 'Kilis', kod: '348', detay: 'Musabeyli, Elbeyli, Polateli. Meşhur: Kilis tava, zeytinyağı, katmer.' },
-        { plaka: '80', ad: 'Osmaniye', kod: '328', detay: 'Kadirli, Düziçi, Bahçe, Toprakkale. Meşhur: Yer fıstığı, Karatepe, Düziçi yaylaları.' },
-        { plaka: '81', ad: 'Düzce', kod: '380', detay: 'Akçakoca, Gölyaka, Kaynaşlı. Meşhur: Fındık, Samandere Şelalesi, Konuralp.' }
+      const GOVS = [
+        { name: "e-Devlet Kapısı", url: "https://www.turkiye.gov.tr", cat: "dijital", desc: "turkiye.gov.tr" },
+        { name: "Türksat", url: "https://www.turksat.com.tr", cat: "dijital", desc: "turksat.com.tr" },
+        { name: "MEB", url: "https://www.meb.gov.tr", cat: "egitim", desc: "meb.gov.tr" },
+        { name: "MEBBİS", url: "https://mebbis.meb.gov.tr", cat: "egitim", desc: "mebbis.meb.gov.tr" },
+        { name: "e-Okul", url: "https://eokul.meb.gov.tr", cat: "egitim", desc: "eokul.meb.gov.tr" },
+        { name: "YÖK", url: "https://www.yok.gov.tr", cat: "egitim", desc: "yok.gov.tr" },
+        { name: "KOSGEB", url: "https://www.kosgeb.gov.tr", cat: "is-ihale", desc: "kosgeb.gov.tr" },
+        { name: "İŞKUR", url: "https://www.iskur.gov.tr", cat: "is-ihale", desc: "iskur.gov.tr" },
+        { name: "ilan.gov.tr", url: "https://www.ilan.gov.tr", cat: "is-ihale", desc: "Resmî İlan Portalı" },
+        { name: "EKAP", url: "https://ekap.kik.gov.tr", cat: "is-ihale", desc: "Kamu İhale Platformu" },
+        { name: "UYAP", url: "https://vatandas.uyap.gov.tr", cat: "is-ihale", desc: "Adalet Bilişim" },
+        { name: "TUSAŞ", url: "https://www.tusas.com", cat: "savunma", desc: "Türk Havacılık Uzay" },
+        { name: "ASELSAN", url: "https://www.aselsan.com", cat: "savunma", desc: "Savunma Teknolojileri" },
+        { name: "SSB", url: "https://www.ssb.gov.tr", cat: "savunma", desc: "Savunma Sanayii Bşk." },
+        { name: "TÜBİTAK", url: "https://www.tubitak.gov.tr", cat: "savunma", desc: "Bilim & Teknoloji" },
+        { name: "AFAD", url: "https://www.afad.gov.tr", cat: "afet", desc: "Afet ve Acil Durum" },
+        { name: "KGM", url: "https://www.kgm.gov.tr", cat: "afet", desc: "Karayolları Genel Md." },
+        { name: "TÜİK", url: "https://www.tuik.gov.tr", cat: "afet", desc: "Türkiye İstatistik Kurumu" }
       ];
 
-      let toastTimer = null;
-      let activeSector = 'all';
-      let globalQuery = '';
+      const CITIES = [
+        [1, "Adana", 322, "Kebap & Şalgam"], [2, "Adıyaman", 416, "Nemrut"], [3, "Afyonkarahisar", 272, "Kaymak & Lokum"],
+        [4, "Ağrı", 472, "İshak Paşa Sarayı"], [5, "Amasya", 358, "Misket Elması"], [6, "Ankara", 312, "Ankara Tiftiği"],
+        [7, "Antalya", 242, "Turunçgil"], [8, "Artvin", 466, "Cağ & Yaylalar"], [9, "Aydın", 256, "İncir"],
+        [10, "Balıkesir", 266, "Zeytin & Höşmerim"], [11, "Bilecik", 228, "Osmanlı Mirası"], [12, "Bingöl", 426, "Bal"],
+        [13, "Bitlis", 434, "Büryan"], [14, "Bolu", 374, "Abant & Mengen"], [15, "Burdur", 248, "Salda & Ceviz"],
+        [16, "Bursa", 224, "İskender & Kestane"], [17, "Çanakkale", 286, "Peynir Helvası"], [18, "Çankırı", 376, "Tuz Mağarası"],
+        [19, "Çorum", 364, "Leblebi"], [20, "Denizli", 258, "Pamukkale"], [21, "Diyarbakır", 412, "Karpuz"],
+        [22, "Edirne", 284, "Tava Ciğer"], [23, "Elazığ", 424, "Orçik"], [24, "Erzincan", 446, "Tulum Peyniri"],
+        [25, "Erzurum", 442, "Cağ Kebabı"], [26, "Eskişehir", 222, "Met Helvası"], [27, "Gaziantep", 342, "Baklava & Antep Fıstığı"],
+        [28, "Giresun", 454, "Fındık"], [29, "Gümüşhane", 456, "Pestil & Köme"], [30, "Hakkari", 438, "Ters Lale"],
+        [31, "Hatay", 326, "Künefe"], [32, "Isparta", 246, "Gül"], [33, "Mersin", 324, "Tantuni"],
+        [34, "İstanbul", 212, "Boğaz & Tarih"], [35, "İzmir", 232, "Boyoz & Kumru"], [36, "Kars", 474, "Kaşar & Kaz"],
+        [37, "Kastamonu", 366, "Çekme Helva"], [38, "Kayseri", 352, "Mantı & Pastırma"], [39, "Kırklareli", 288, "Hardaliye"],
+        [40, "Kırşehir", 386, "Ahi Mirası"], [41, "Kocaeli", 262, "Pişmaniye"], [42, "Konya", 332, "Etliekmek"],
+        [43, "Kütahya", 274, "Çini"], [44, "Malatya", 422, "Kayısı"], [45, "Manisa", 236, "Mesir Macunu"],
+        [46, "Kahramanmaraş", 344, "Dondurma"], [47, "Mardin", 482, "Taş Mimari"], [48, "Muğla", 252, "Çam Balı"],
+        [49, "Muş", 436, "Muș Lalesi"], [50, "Nevşehir", 384, "Kapadokya"], [51, "Niğde", 388, "Elma"],
+        [52, "Ordu", 452, "Fındık"], [53, "Rize", 464, "Çay"], [54, "Sakarya", 264, "Islama Köfte"],
+        [55, "Samsun", 362, "Bafra Pidesi"], [56, "Siirt", 484, "Bıttım Sabunu"], [57, "Sinop", 368, "Kotra & Mantı"],
+        [58, "Sivas", 346, "Kangal"], [59, "Tekirdağ", 282, "Tekirdağ Köfte"], [60, "Tokat", 356, "Tokat Kebabı"],
+        [61, "Trabzon", 462, "Hamsi & Kuymak"], [62, "Tunceli", 428, "Munzur"], [63, "Şanlıurfa", 414, "Göbeklitepe"],
+        [64, "Uşak", 276, "Tarhana"], [65, "Van", 432, "Van Kahvaltısı"], [66, "Yozgat", 354, "Arabaşı"],
+        [67, "Zonguldak", 372, "Devrek Bastonu"], [68, "Aksaray", 382, "Ihlara"], [69, "Bayburt", 458, "Lor Dolması"],
+        [70, "Karaman", 338, "Türk Dili Mirası"], [71, "Kırıkkale", 318, "Keskin"], [72, "Batman", 488, "Hasankeyf"],
+        [73, "Şırnak", 486, "Cudi"], [74, "Bartın", 378, "Amasra"], [75, "Ardahan", 478, "Kaşar"],
+        [76, "Iğdır", 476, "Kayısı"], [77, "Yalova", 226, "Termal"], [78, "Karabük", 370, "Safranbolu"],
+        [79, "Kilis", 348, "Kilis Tava"], [80, "Osmaniye", 328, "Yer Fıstığı"], [81, "Düzce", 380, "Melon Şapkası"]
+      ];
 
-      function showToast(msg) {
-        const el = document.getElementById('mkToast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-      }
+      let activeGovCat = "all";
+      let selectedPlate = 6;
+      let searchQuery = "";
 
-      function copySafe(text, okMsg) {
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
-          } else {
-            fallbackCopy(text, okMsg);
-          }
-        } catch (_) {
-          fallbackCopy(text, okMsg);
-        }
-      }
-
-      function fallbackCopy(text, okMsg) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(okMsg);
-        } catch (_) {
-          showToast('Kopyalama desteklenmiyor.');
-        }
-      }
-
-      function renderServices() {
-        const q = globalQuery.toLocaleLowerCase('tr-TR').trim();
-        document.querySelectorAll('#serviceGrid .service-card').forEach((card) => {
-          const sectorMatch = activeSector === 'all' || card.getAttribute('data-sector') === activeSector;
-          const textMatch = !q || card.textContent.toLocaleLowerCase('tr-TR').includes(q);
-          card.style.display = sectorMatch && textMatch ? '' : 'none';
-        });
-      }
-
-      function renderRehberDetay(item) {
-        const detayBox = document.getElementById('rDetay');
-        if (!detayBox || !item) return;
-        const etiket = item.acil ? 'Acil Hat' : `Plaka ${item.plaka}`;
-        detayBox.innerHTML =
-          `<strong>${etiket} — ${item.ad}</strong> | Alan Kodu: <strong>${item.kod}</strong>` +
-          `<br>${item.detay}` +
-          `<br><span style="opacity:.8">İpucu: Alan kodu panoya kopyalandı.</span>`;
-      }
-
-      function calcTools() {
-        const localQ = (document.getElementById('rAra')?.value || '').trim();
-        const q = (localQ || globalQuery).toLocaleLowerCase('tr-TR').trim();
-        const tbody = document.getElementById('rTablo');
-        if (!tbody) return;
-
-        const filtered = rehberKayitlari.filter((x) => {
-          if (!q) return true;
-          return `${x.plaka} ${x.ad} ${x.kod} ${x.detay}`.toLocaleLowerCase('tr-TR').includes(q);
-        });
-
-        if (!filtered.length) {
-          tbody.innerHTML = `<tr><td colspan="4">Aramanızla eşleşen il veya acil hat bulunamadı.</td></tr>`;
-        } else {
-          tbody.innerHTML = filtered
-            .map((x, idx) => {
-              const badgeClass = x.acil ? 'badge-plaka badge-acil' : 'badge-plaka';
-              return `<tr data-rehber-idx="${idx}"><td><span class="${badgeClass}">${x.plaka}</span></td><td><strong>${x.ad}</strong></td><td><strong>${x.kod}</strong></td><td>${x.detay}</td></tr>`;
-            })
-            .join('');
-        }
-        tbody._filtered = filtered;
-      }
-
-      // Sektor filtreleme
-      document.getElementById('sectorFilterBar')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-sector]');
-        if (!btn) return;
-        activeSector = btn.getAttribute('data-sector');
-        document.querySelectorAll('#sectorFilterBar .filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
-        renderServices();
-      });
-
-      // Canlı bilgi sekmeleri
-      const liveMessages = {
-        uyari: '<strong>Resmî Uyarılar:</strong> AFAD, Meteoroloji ve Valilik duyurularını 112 / 122 hatları ve resmî portallar üzerinden doğrulayın.',
-        yol: '<strong>Yol &amp; Rota:</strong> KGM yol durumu ve harita yönlendirmeleri için <a href="https://www.kgm.gov.tr" target="_blank" rel="noopener noreferrer">kgm.gov.tr</a> veya <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">Google Haritalar</a> kullanın.',
-        eczane: '<strong>Nöbetçi Eczane:</strong> İl sağlık müdürlükleri ve eczacı odalarının güncel nöbet listelerini doğrudan kontrol edin.'
+      const CITY_HISTORY = {
+        1: "Hititlerden Roma ve Osmanlı’ya uzanan Kilikya mirasının merkezi; Çukurova’nın tarım ve kültür başkentidir.",
+        2: "Kommagene Krallığı’na başkentlik yapan Adıyaman, Nemrut Dağı dev heykelleriyle UNESCO mirasıdır.",
+        3: "Frig, Roma ve Selçuklu kavşağında yer alan il, Kurtuluş Savaşı Büyük Taarruz’un başlangıç noktasıdır.",
+        4: "İpek Yolu üzerindeki stratejik geçit; İshak Paşa Sarayı ve Ağrı Dağı ile Anadolu’nun doğu kapısıdır.",
+        5: "Pontus kralları ve Osmanlı şehzadelerinin yetiştirildiği tarihi şehir; Amasya Genelgesi ile simgedir.",
+        6: "Hititler, Frigler, Romalılar ve Selçuklulardan izler taşıyan Ankara, 13 Ekim 1923’te Türkiye Cumhuriyeti’nin başkenti ilan edildi.",
+        7: "Likya, Pamfilya ve Pisidya antik kentlerini barındıran Akdeniz incisi; köklü denizcilik ve ticaret geçmişine sahiptir.",
+        8: "Çoruh Vadisi boyunca Gürcü, Selçuklu ve Osmanlı dönemlerinden kalma kale ve kemer köprüleriyle bilinir.",
+        9: "İyon ve Karya uygarlıklarının kalbi; Efes’in komşusu, Milet ve Afrodisias gibi antik bilim merkezlerine ev sahipliği yapar.",
+        10: "Karesioğulları Beyliği’nin merkezi ve Kuvâ-yi Milliye hareketinin önemli duraklarından biridir.",
+        11: "Osmanlı Devleti’nin kurulduğu Söğüt topraklarını barındıran köklü tarih ve kültür ocağıdır.",
+        12: "Urartular ve Selçuklulardan izler taşıyan yüksek yaylalar kenti; tarihi yolların kavşağındadır.",
+        13: "Urartu ve Ahlat Selçuklu mezar taşlarıyla Anadolu’nun en eski Türk-İslam yerleşimlerinden biridir.",
+        14: "Bitinya ve Osmanlı dönemlerinde orman ve aşçılık kültürüyle öne çıkmış, İpek Yolu üstü bir duraktır.",
+        15: "Pisidya bölgesindeki Sagalassos ve Kibyra antik kentleriyle köklü bir Roma geçmişine sahiptir.",
+        16: "Osmanlı Devleti’nin ilk başkenti; ipek ticareti, çini sanatı ve külliyeleriyle simge şehirdir.",
+        17: "Troya antik kenti ve 1915 Çanakkale Zaferi ile dünya ve Türk tarihinin dönüm noktasıdır.",
+        18: "Hititlerden beri işletilen Tuz Mağarası ve Selçuklu eserleriyle İç Anadolu’nun köklü kentidir.",
+        19: "Hitit İmparatorluğu’nun başkenti Hattuşa ve Alacahöyük ile Anadolu uygarlıklarının beşiğidir.",
+        20: "Frigya ve Roma döneminden Hierapolis ile Laodikya’yı barındıran tarihi dokuma ve termal merkezidir.",
+        21: "Dicle kıyısında 33 medeniyetin izini taşıyan, UNESCO listesindeki surları ve Hevsel Bahçeleri ile ünlüdür.",
+        22: "Osmanlı’ya uzun yıllar başkentlik yapmış, Mimar Sinan’ın ustalık eseri Selimiye Camii’ne ev sahipliği yapan serhat şehridir.",
+        23: "Harput Kalesi ve eski yerleşimleriyle Urartulardan Osmanlı’ya uzanan güçlü bir kültür merkezidir.",
+        24: "Mengücekliler ve Selçuklular döneminden kalan eserlerle Doğu Anadolu’nun tarihi geçiş noktasıdır.",
+        25: "Erzurum Kongresi’nin toplandığı şehir; Çifte Minareli Medrese ve Saltuklu mirasıyla öne çıkar.",
+        26: "Frigya Vadisi, Selçuklu ve Osmanlı mirasını Cumhuriyet dönemi sanayi ve üniversite kültürüyle birleştirir.",
+        27: "Mezopotamya ve Akdeniz kavşağındaki Zeugma antik kenti ve İpek Yolu ticaret geçmişiyle ünlüdür.",
+        28: "Antik çağdan beri fındık ve kirazıyla anılan, Pontus ve Türk-İslam izleri taşıyan Karadeniz kentidir.",
+        29: "Tarihi gümüş madenleri ve İpek Yolu üzerindeki kervan rotasıyla adını almıştır.",
+        30: "Urartular ve Doğu Anadolu beyliklerinin izlerini taşıyan, dağlık coğrafyasıyla korunaklı tarihi bölgedir.",
+        31: "Antik Antakya’nın mirasçısı; yüzyıllar boyunca farklı inanç ve kültürlerin bir arada yaşadığı liman-ticaret kentidir.",
+        32: "Pisidya antik kentleri ve Selçuklu dönemindeki gül-dokuma kültürüyle tanınır.",
+        33: "Kilikya’nın önemli liman kenti; Tarsus ve Soli-Pompeipolis ile binlerce yıllık Akdeniz tarihine sahiptir.",
+        34: "Roma, Bizans ve Osmanlı imparatorluklarına başkentlik yapmış, iki kıtayı birleştiren eşsiz dünya metropolüdür.",
+        35: "Smyrna’dan bugüne Ege’nin en önemli liman ve ticaret merkezi; 9 Eylül 1922 Kurtuluş’un sembolüdür.",
+        36: "Ani Ören Yeri ve Selçuklu-Osmanlı kalesiyle Doğu’nun kültür ve savunma kapısıdır.",
+        37: "Candaroğulları Beyliği’nin başkenti ve Kurtuluş Savaşı’nda İstiklal Yolu’nun kilit şehridir.",
+        38: "Kültepe Kaniş-Karum tabletleriyle Anadolu’daki ilk yazılı ticaretin başladığı kadim kenttir.",
+        39: "Trakya’nın en eski yerleşimlerinden biri olup Osmanlı’nın Rumeli’ye açılan önemli duraklarındandır.",
+        40: "Ahi Evran ve Hacı Bektaş-ı Veli geleneğini yaşatan, Anadolu Türk kültürünün irfan merkezidir.",
+        41: "Antik Nikomedia’nın mirasçısı; tarih boyunca başkentlere yakın stratejik bir liman ve sanayi kentidir.",
+        42: "Çatalhöyük’ten Anadolu Selçuklu Devleti’nin başkentine, Mevlana mirasıyla bezeli büyük tarih kentidir.",
+        43: "Germiyanoğulları Beyliği’nin başkenti; yüzyıllardır çini ve seramik sanatının merkezidir.",
+        44: "Aslantepe Höyüğü ile UNESCO mirası olan, ilk devlet yapılarının izlerini taşıyan Doğu Anadolu şehridir.",
+        45: "Lidya uygarlığının başkenti Sardes’e ve Osmanlı şehzadelerinin sancak merkezine ev sahipliği yapar.",
+        46: "Hititlerden Dulkadiroğulları’na uzanan tarih; İstiklal Madalyalı ilk şehirlerimizdendir.",
+        47: "Mezopotamya ovasına bakan taş mimarisi, Artuklu eserleri ve çok kültürlü yapısıyla açık hava müzesidir.",
+        48: "Karya ve Likya uygarlıklarının Bodrum, Knidos ve Kaunos gibi liman kentlerini barındırır.",
+        49: "Malazgirt Ovası ile 1071’de Anadolu’nun kapılarının açıldığı tarihi toprakları kapsar.",
+        50: "Volkanik tüf kayalara oyulmuş yeraltı şehirleri ve kaya kiliseleriyle Kapadokya’nın kalbidir.",
+        51: "Hititlerden Selçuklulara uzanan ticaret yolu üzerinde; Alaeddin Camii ve Tyana antik kentiyle bilinir.",
+        52: "Karadeniz kıyısındaki antik Kotyora yerleşimi ve Türkmen-Çepni kültürüyle öne çıkar.",
+        53: "Antik çağdan beri Karadeniz ticaretinde yer alan, Osmanlı’dan sonra çay tarımıyla özdeşleşen kıyı kentidir.",
+        54: "Sangarios (Sakarya) Nehri çevresinde Bizans ve Osmanlı dönemlerinden kalan köprü ve yerleşimlere sahiptir.",
+        55: "19 Mayıs 1919’da Mustafa Kemal Atatürk’ün Millî Mücadele’yi başlattığı tarihi liman kentidir.",
+        56: "Dicle havzasında antik dönemden beri ticaret ve ilim geleneğini sürdüren köklü bir yerleşimdir.",
+        57: "Karadeniz’in en önemli antik limanlarından Sinope; Diyojen’in memleketi ve doğal liman kalesidir.",
+        58: "Selçuklu başkentlerinden ve 1919 Sivas Kongresi’ne ev sahipliği yaparak Cumhuriyet’in temellerinin atıldığı ildir.",
+        59: "Trakya ve Marmara kıyısında Roma’dan Osmanlı’ya önemli bir tarım ve liman ticaret noktasıdır.",
+        60: "Danişmendli ve Selçuklu eserleriyle bezenmiş, Yeşilırmak vadisindeki verimli tarih kentidir.",
+        61: "Trapezus antik kenti ve Fatih Sultan Mehmet’in 1461 fethiyle Osmanlı’nın kilit Karadeniz limanı olmuştur.",
+        62: "Urartulardan Osmanlı’ya uzanan Munzur havzasının özgün doğa ve kültür coğrafyasıdır.",
+        63: "Göbeklitepe ile insanlık tarihinin bilinen en eski tapınak merkezine ve peygamberler şehri kimliğine sahiptir.",
+        64: "Lidya paralarının basıldığı coğrafyanın devamı; Blaundus antik kenti ve köklü halıcılık geleneğiyle bilinir.",
+        65: "Urartu Krallığı’nın başkenti Tuşpa’ya ve Akdamar Kilisesi’ne ev sahipliği yapan doğu gölü kentidir.",
+        66: "Bozok Yaylası’nda Roma hamamları ve Osmanlı’nın Çapanoğlu mirasıyla bilinen İç Anadolu şehridir.",
+        67: "19. yüzyılda taş kömürünün keşfiyle Türkiye’nin madencilik ve sanayi tarihini şekillendiren ildir.",
+        68: "Ihlara Vadisi, Sultanhanı Kervansarayı ve Kapadokya giriş kapısı olarak İpek Yolu mirası taşır.",
+        69: "Çoruh kıyısındaki tarihi kalesi ve Dede Korkut kültürüyle anılan köklü Doğu Karadeniz kentidir.",
+        70: "Karamanoğulları Beyliği’nin başkenti; 1277’de Türkçenin resmî dil ilan edildiği şehirdir.",
+        71: "Cumhuriyet döneminin savunma sanayii yatırımlarıyla gelişen genç ve stratejik bir İç Anadolu ilidir.",
+        72: "Dicle kıyısındaki 12 bin yıllık Hasankeyf mirası ve modern petrol sanayii tarihiyle bilinir.",
+        73: "Cudi Dağı eteklerinde Mezopotamya ve Anadolu geçişinde yer alan kadim bir yerleşim bölgesidir.",
+        74: "Amasra (Amastris) antik limanı ve Ceneviz-Osmanlı kaleleriyle denizcilik geçmişi taşır.",
+        75: "Urartulardan Osmanlı’ya uzanan Kafkasya geçiş hattındaki tarihi yayla ve kale kentidir.",
+        76: "Ağrı Dağı eteğinde İpek Yolu kervanlarının konakladığı, üç ülkeye komşu sınır şehridir.",
+        77: "Roma ve Bizans’tan beri şifalı termal kaynaklarıyla bilinen Marmara kıyı kentidir.",
+        78: "UNESCO mirası Safranbolu evleriyle Osmanlı sivil mimarisinin en iyi korunduğu kenttir.",
+        79: "Gaziantep-Halep hattında tarih boyunca ticaret ve zanaat kültürüyle gelişmiş sınır kentidir.",
+        80: "Çukurova’nın doğusunda Karatepe-Aslantaş Hitit yazıtlarıyla ünlü tarihi geçiş noktasıdır.",
+        81: "Prusias ad Hypium antik kenti ve Batı Karadeniz’in verimli ovasıyla Cumhuriyet’in en genç ilidir."
       };
-      document.getElementById('liveTabs')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-tab]');
+
+      const toastEl = document.getElementById("mkToast");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function copySafe(text, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+        showToast(msg || "Kopyalandı.");
+      }
+
+      // Tema
+      const themeBtn = document.getElementById("themeBtn");
+      function syncThemeLabel() {
+        if (themeBtn) themeBtn.textContent = document.body.classList.contains("dark") ? "Açık Mod" : "Koyu Mod";
+      }
+      if (localStorage.getItem("mk_theme") === "dark") document.body.classList.add("dark");
+      syncThemeLabel();
+      themeBtn?.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("mk_theme", document.body.classList.contains("dark") ? "dark" : "light");
+        syncThemeLabel();
+      });
+
+      document.getElementById("printBtn")?.addEventListener("click", () => window.print());
+      document.getElementById("copyPhoneBtn")?.addEventListener("click", () => copySafe("+90 541 642 90 94", "Telefon numarası kopyalandı."));
+
+      // Resmî Kurumlar
+      function renderGovs() {
+        const grid = document.getElementById("govGrid");
+        if (!grid) return;
+        const q = searchQuery.toLowerCase();
+        const list = GOVS.filter((g) => {
+          const catOk = activeGovCat === "all" || g.cat === activeGovCat;
+          const qOk = !q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        grid.innerHTML = list.map((g) => `
+          <a class="gov-link" href="${g.url}" target="_blank" rel="noopener noreferrer">
+            <strong>${g.name}</strong>
+            <span>${g.desc}</span>
+          </a>
+        `).join("") || '<p class="muted">Eşleşen kurum bulunamadı.</p>';
+      }
+
+      document.getElementById("govFilterBar")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
         if (!btn) return;
-        const tab = btn.getAttribute('data-tab');
-        document.querySelectorAll('#liveTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        const box = document.getElementById('liveTabContent');
-        if (box && liveMessages[tab]) box.innerHTML = liveMessages[tab];
+        activeGovCat = btn.getAttribute("data-cat");
+        document.querySelectorAll("#govFilterBar .filter-chip").forEach((b) => b.classList.toggle("active", b === btn));
+        renderGovs();
       });
 
-      // 81 İl tablo seçimi & arama
-      document.getElementById('rTablo')?.addEventListener('click', (e) => {
-        const tr = e.target.closest('tr[data-rehber-idx]');
-        const tbody = document.getElementById('rTablo');
-        if (!tr || !tbody) return;
-        const item = (tbody._filtered || rehberKayitlari)[Number(tr.getAttribute('data-rehber-idx'))];
-        if (!item) return;
-        tbody.querySelectorAll('tr.is-selected').forEach((row) => row.classList.remove('is-selected'));
-        tr.classList.add('is-selected');
-        copySafe(`${item.ad} (${item.kod})`, `${item.ad} alan kodu kopyalandı.`);
-        renderRehberDetay(item);
+      // 81 İl Harita & Tablo
+      function cityCoords(plate) {
+        const idx = plate - 1;
+        const col = idx % 14;
+        const row = Math.floor(idx / 14);
+        const x = 110 + col * 46 + ((row % 2) * 14);
+        const y = 96 + row * 28;
+        return { x: Math.min(725, Math.max(85, x)), y: Math.min(238, Math.max(82, y)) };
+      }
+
+      function renderCities() {
+        const q = searchQuery.toLowerCase();
+        const filtered = CITIES.filter(([p, name, code, famous]) => {
+          if (!q) return true;
+          const pStr = String(p).padStart(2, "0");
+          return name.toLowerCase().includes(q) || pStr.includes(q) || String(p) === q || String(code).includes(q) || famous.toLowerCase().includes(q);
+        });
+
+        const tbody = document.getElementById("cityTableBody");
+        if (tbody) {
+          tbody.innerHTML = filtered.map(([p, name, code, famous]) => `
+            <tr data-plate="${p}" class="${p === selectedPlate ? "selected-row" : ""}" style="cursor:pointer;">
+              <td>${String(p).padStart(2, "0")}</td>
+              <td>${name}</td>
+              <td>${code}</td>
+              <td>${famous}</td>
+            </tr>
+          `).join("") || '<tr><td colspan="4">Eşleşen il bulunamadı.</td></tr>';
+        }
+
+        const mapPoints = document.getElementById("mapPoints");
+        if (mapPoints) {
+          const matchedSet = new Set(filtered.map((c) => c[0]));
+          mapPoints.innerHTML = CITIES.map(([p, name]) => {
+            const { x, y } = cityCoords(p);
+            const isSel = p === selectedPlate;
+            const isMatch = q && matchedSet.has(p);
+            const r = isSel ? 7.5 : (isMatch ? 6 : 4);
+            const fill = isSel ? "#dc2626" : (isMatch ? "#f59e0b" : "#163a5f");
+            return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1.3" data-plate="${p}" style="cursor:pointer;"><title>${String(p).padStart(2, "0")} - ${name}</title></circle>`;
+          }).join("");
+        }
+
+        const sel = CITIES.find((c) => c[0] === selectedPlate) || CITIES[5];
+        const info = document.getElementById("selectedCityInfo");
+        if (info) {
+          info.textContent = `Seçili İl: ${sel[1]} — Plaka: ${String(sel[0]).padStart(2, "0")} | Alan Kodu: ${sel[2]} | Meşhur: ${sel[3]}`;
+        }
+        const historyEl = document.getElementById("selectedCityHistory");
+        if (historyEl) {
+          const hist = CITY_HISTORY[sel[0]] || "Anadolu’nun köklü kültür ve ticaret mirasını taşıyan illerimizdendir.";
+          historyEl.innerHTML = `<strong>Tarihçe (${sel[1]}):</strong> ${hist}`;
+        }
+      }
+
+      function selectCity(plate) {
+        selectedPlate = plate;
+        renderCities();
+      }
+
+      document.getElementById("cityTableBody")?.addEventListener("click", (e) => {
+        const row = e.target.closest("tr[data-plate]");
+        if (row) selectCity(Number(row.getAttribute("data-plate")));
       });
 
-      document.getElementById('rAra')?.addEventListener('input', calcTools);
-      document.getElementById('globalSearch')?.addEventListener('input', (e) => {
-        globalQuery = e.target.value || '';
-        renderServices();
-        calcTools();
+      document.getElementById("mapPoints")?.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-plate]");
+        if (dot) selectCity(Number(dot.getAttribute("data-plate")));
       });
 
-      // Telefon kopyalama, VCF indirme, tema, yazdırma, teklif formu
-      document.getElementById('copyPhoneBtn')?.addEventListener('click', () => {
-        copySafe('+905416429094', 'Telefon numarası kopyalandı.');
+      document.getElementById("globalSearch")?.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        const q = searchQuery.toLowerCase();
+        if (q) {
+          const exact = CITIES.find(([p, name, code]) => {
+            const pStr = String(p).padStart(2, "0");
+            return name.toLowerCase() === q || pStr === q || String(p) === q || String(code) === q;
+          });
+          const partial = exact || CITIES.find(([p, name, code, famous]) =>
+            name.toLowerCase().includes(q) || String(code).includes(q) || famous.toLowerCase().includes(q)
+          );
+          if (partial) selectedPlate = partial[0];
+        }
+        renderGovs();
+        renderCities();
       });
 
-      document.getElementById('downloadVcfBtn')?.addEventListener('click', () => {
-        const vcf = 'BEGIN:VCARD\nVERSION:3.0\nN:KALAYCI;MUSTAFA;;;\nFN:MUSTAFA KALAYCI\nTEL;TYPE=CELL:+905416429094\nEND:VCARD';
-        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      // Ev Çantası Kontrol Listesi
+      const bagChecks = Array.from(document.querySelectorAll('#bagChecklist input[type="checkbox"]'));
+      function updateBagProgress() {
+        const checked = bagChecks.filter((c) => c.checked).length;
+        const el = document.getElementById("bagProgress");
+        if (el) el.textContent = `Hazırlık Durumu: ${checked} / ${bagChecks.length} madde tamamlandı`;
+      }
+      document.getElementById("bagChecklist")?.addEventListener("change", updateBagProgress);
+      document.getElementById("resetBagBtn")?.addEventListener("click", () => {
+        bagChecks.forEach((c) => { c.checked = false; });
+        updateBagProgress();
+        showToast("Çanta listesi sıfırlandı.");
+      });
+      document.getElementById("copyBagBtn")?.addEventListener("click", () => {
+        const items = bagChecks.map((c) => `${c.checked ? "[x]" : "[ ]"} ${c.getAttribute("data-bag")}`).join("\n");
+        copySafe(`EVDE BULUNMASI GEREKEN ACİL ÇANTA LİSTESİ\n${items}`, "Acil çanta listesi kopyalandı.");
+      });
+
+      // Hesaplayıcı
+      function calcTools() {
+        const area = parseFloat(document.getElementById("areaInput")?.value || "0") || 0;
+        const unitPrice = parseFloat(document.getElementById("unitPriceInput")?.value || "0") || 0;
+        const vatRate = parseFloat(document.getElementById("vatInput")?.value || "20") || 0;
+        const subtotal = area * unitPrice;
+        const total = subtotal * (1 + vatRate / 100);
+        const out = document.getElementById("calcOutput");
+        if (out) {
+          out.textContent = `Ara Toplam: ${subtotal.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} TL | KDV Dahil: ${total.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} TL`;
+        }
+      }
+      ["areaInput", "unitPriceInput", "vatInput"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", calcTools);
+        document.getElementById(id)?.addEventListener("change", calcTools);
+      });
+
+      // TR IBAN Mod-97
+      document.getElementById("ibanInput")?.addEventListener("input", (e) => {
+        const raw = e.target.value.replace(/\s+/g, "").toUpperCase();
+        const out = document.getElementById("ibanOutput");
+        if (!out) return;
+        if (!raw) { out.textContent = "26 karakterli TR IBAN giriniz."; return; }
+        if (!/^TR\d{24}$/.test(raw)) { out.textContent = "Geçersiz format (TR + 24 rakam olmalı)."; return; }
+        const rearranged = raw.slice(4) + raw.slice(0, 4);
+        const numeric = rearranged.replace(/[A-Z]/g, (ch) => String(ch.charCodeAt(0) - 55));
+        let rem = 0;
+        for (let i = 0; i < numeric.length; i += 7) {
+          rem = Number(String(rem) + numeric.slice(i, i + 7)) % 97;
+        }
+        out.textContent = rem === 1 ? "Geçerli TR IBAN (Mod-97 onaylı)." : "IBAN kontrol basamağı hatalı.";
+      });
+
+      // Not Defteri
+      const noteInput = document.getElementById("noteInput");
+      if (noteInput) noteInput.value = localStorage.getItem("mk_note") || "";
+      noteInput?.addEventListener("input", () => localStorage.setItem("mk_note", noteInput.value));
+      document.getElementById("copyNoteBtn")?.addEventListener("click", () => copySafe(noteInput?.value || "", "Not kopyalandı."));
+      document.getElementById("clearNoteBtn")?.addEventListener("click", () => {
+        if (noteInput) noteInput.value = "";
+        localStorage.removeItem("mk_note");
+        showToast("Not temizlendi.");
+      });
+
+      // Talep & VCF
+      document.getElementById("copyReqBtn")?.addEventListener("click", () => {
+        const name = document.getElementById("reqName")?.value || "";
+        const topic = document.getElementById("reqTopic")?.value || "";
+        const msg = document.getElementById("reqMsg")?.value || "";
+        copySafe(`Ad Soyad: ${name}\nKonu: ${topic}\nMesaj: ${msg}`, "Talep metni kopyalandı.");
+      });
+
+      document.getElementById("downloadVcfBtn")?.addEventListener("click", () => {
+        const vcf = "BEGIN:VCARD\nVERSION:3.0\nN:KALAYCI;MUSTAFA VATANDAŞ ASİSTANI;;;\nFN:MUSTAFA KALAYCI VATANDAŞ ASİSTANI\nTEL;TYPE=CELL:+905416429094\nEND:VCARD";
+        const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
-        a.download = 'MUSTAFA_KALAYCI.vcf';
+        a.download = "mustafa-kalayci-vatandas-asistani.vcf";
+        document.body.appendChild(a);
         a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Kartvizit (.VCF) indirildi.');
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("İletişim kartı (.vcf) indirildi.");
       });
 
-      document.getElementById('themeBtn')?.addEventListener('click', () => {
-        document.body.classList.toggle('mk-dark');
-        showToast(document.body.classList.contains('mk-dark') ? 'Koyu mod aktif.' : 'Açık mod aktif.');
-      });
-
-      document.getElementById('printBtn')?.addEventListener('click', () => window.print());
-
-      document.getElementById('quoteForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const ad = document.getElementById('qName')?.value.trim() || '';
-        const konu = document.getElementById('qTopic')?.value || '';
-        const not = document.getElementById('qNote')?.value.trim() || '';
-        copySafe(`Talep: ${konu} | Ad: ${ad} | Not: ${not}`, 'Teklif metni panoya kopyalandı.');
-      });
-
+      renderGovs();
+      renderCities();
+      updateBagProgress();
       calcTools();
+
+      // Şehirler Arası Mesafe Robotu (yaklaşık il merkezi koordinatları)
+      const CITY_COORDS = {
+        1:[37.0,35.32], 2:[37.76,38.28], 3:[38.76,30.54], 4:[39.72,43.05], 5:[40.65,35.83], 6:[39.93,32.86],
+        7:[36.9,30.71], 8:[41.18,41.82], 9:[37.85,27.84], 10:[39.65,27.88], 11:[40.14,29.98], 12:[38.88,40.5],
+        13:[38.4,42.11], 14:[40.73,31.61], 15:[37.72,30.29], 16:[40.19,29.06], 17:[40.15,26.41], 18:[40.6,33.62],
+        19:[40.55,34.95], 20:[37.78,29.09], 21:[37.91,40.23], 22:[41.68,26.56], 23:[38.67,39.22], 24:[39.75,39.49],
+        25:[39.9,41.27], 26:[39.77,30.52], 27:[37.07,37.38], 28:[40.91,38.39], 29:[40.46,39.48], 30:[37.58,43.74],
+        31:[36.2,36.16], 32:[37.76,30.55], 33:[36.8,34.64], 34:[41.01,28.98], 35:[38.42,27.14], 36:[40.6,43.09],
+        37:[41.39,33.78], 38:[38.73,35.48], 39:[41.73,27.22], 40:[39.15,34.17], 41:[40.77,29.94], 42:[37.87,32.49],
+        43:[39.42,29.98], 44:[38.35,38.31], 45:[38.62,27.43], 46:[37.58,36.93], 47:[37.32,40.73], 48:[37.21,28.36],
+        49:[38.74,41.5], 50:[38.62,34.71], 51:[37.97,34.68], 52:[40.98,37.88], 53:[41.02,40.52], 54:[40.78,30.4],
+        55:[41.29,36.33], 56:[37.93,41.94], 57:[42.02,35.15], 58:[39.75,37.02], 59:[40.98,27.51], 60:[40.31,36.55],
+        61:[41.0,39.72], 62:[39.11,39.55], 63:[37.17,38.79], 64:[38.68,29.41], 65:[38.49,43.38], 66:[39.82,34.81],
+        67:[41.45,31.79], 68:[38.37,34.03], 69:[40.26,40.23], 70:[37.18,33.22], 71:[39.85,33.51], 72:[37.88,41.13],
+        73:[37.52,42.46], 74:[41.64,32.34], 75:[41.11,42.7], 76:[39.92,44.04], 77:[40.65,29.27], 78:[41.2,32.62],
+        79:[36.72,37.12], 80:[37.07,36.25], 81:[40.84,31.16]
+      };
+
+      const distFrom = document.getElementById("distFrom");
+      const distTo = document.getElementById("distTo");
+      if (distFrom && distTo) {
+        const opts = CITIES.map(([p, name]) => `<option value="${p}">${String(p).padStart(2, "0")} - ${name}</option>`).join("");
+        distFrom.innerHTML = opts;
+        distTo.innerHTML = opts;
+        distFrom.value = "6";
+        distTo.value = "34";
+      }
+
+      function calcDistance() {
+        const p1 = Number(distFrom?.value || 6);
+        const p2 = Number(distTo?.value || 34);
+        const out = document.getElementById("distOutput");
+        if (!out) return;
+        const c1 = CITIES.find((c) => c[0] === p1);
+        const c2 = CITIES.find((c) => c[0] === p2);
+        if (p1 === p2) {
+          out.textContent = `${c1[1]} - ${c2[1]}: Aynı ili seçtiniz (0 km).`;
+          return;
+        }
+        const [lat1, lon1] = CITY_COORDS[p1] || [39.93, 32.86];
+        const [lat2, lon2] = CITY_COORDS[p2] || [41.01, 28.98];
+        const toRad = (v) => (v * Math.PI) / 180;
+        const R = 6371;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        const airKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        const roadKm = Math.round(airKm * 1.28);
+        const hours = Math.floor(roadKm / 85);
+        const mins = Math.round(((roadKm / 85) - hours) * 60);
+        out.textContent = `${c1[1]} ↔ ${c2[1]}: Kuş uçuşu ~${Math.round(airKm)} km | Tahmini karayolu ~${roadKm} km (${hours} sa ${mins} dk)`;
+      }
+      document.getElementById("calcDistBtn")?.addEventListener("click", calcDistance);
+      distFrom?.addEventListener("change", calcDistance);
+      distTo?.addEventListener("change", calcDistance);
+      calcDistance();
+
+      // Yaş, Boy & Kilo Orantı Robotu (VKİ + BMR)
+      function calcBmi() {
+        const age = parseFloat(document.getElementById("bmiAge")?.value || "0") || 0;
+        const hCm = parseFloat(document.getElementById("bmiHeight")?.value || "0") || 0;
+        const wKg = parseFloat(document.getElementById("bmiWeight")?.value || "0") || 0;
+        const gender = document.getElementById("bmiGender")?.value || "m";
+        const out = document.getElementById("bmiOutput");
+        if (!out) return;
+        if (age <= 0 || hCm <= 0 || wKg <= 0) {
+          out.textContent = "Lütfen geçerli yaş, boy ve kilo değerleri giriniz.";
+          return;
+        }
+        const hM = hCm / 100;
+        const bmi = wKg / (hM * hM);
+        let status = "Normal";
+        if (bmi < 18.5) status = "Zayıf";
+        else if (bmi < 25) status = "Normal (İdeal)";
+        else if (bmi < 30) status = "Fazla Kilolu";
+        else status = "Obez";
+        const minIdeal = (18.5 * hM * hM).toFixed(1);
+        const maxIdeal = (24.9 * hM * hM).toFixed(1);
+        const bmr = Math.round(10 * wKg + 6.25 * hCm - 5 * age + (gender === "m" ? 5 : -161));
+        out.textContent = `VKİ: ${bmi.toFixed(1)} (${status}) | İdeal Aralık: ${minIdeal} - ${maxIdeal} kg | Günlük Bazal Kalori: ~${bmr} kcal`;
+      }
+      ["bmiAge", "bmiHeight", "bmiWeight", "bmiGender"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", calcBmi);
+        document.getElementById(id)?.addEventListener("change", calcBmi);
+      });
+      calcBmi();
     })();
   </script>
 </body>
