@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mustafa Kalaycı | Kurumsal Portfolyo & Vatandaş Asistanı</title>
@@ -943,21 +943,37 @@
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       }
     }
-  </style>
+  
+      /* Copilot iyilestirmeleri: erisilebilirlik, mobil ve koyu tema */
+      [hidden] { display:none !important; }
+      :focus-visible { outline: 3px solid #d6a43b; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+      .mk-tools { max-width: 1440px; margin: 0 auto; padding: 14px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+      .mk-tools label { font-weight:700; }
+      .mk-tools input { flex: 1 1 240px; min-width:0; padding:11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+      .mk-tools button { padding:10px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); cursor:pointer; }
+      .mk-tools small { width:100%; color:var(--muted); }
+      body.mk-dark { --bg:#0b1220; --surface:#172338; --surface-alt:#20304a; --text:#f1f5f9; --text-secondary:#d7e2f0; --muted:#bac9dd; --primary:#e2b65d; --primary-light:#f2ca77; --primary-soft:#2c3442; --border:#40516a; }
+      body.mk-dark nav { background:#172338; }
+      body.mk-dark .hero-wrapper { background:linear-gradient(180deg,#182338,#263246); }
+      body.mk-dark .faq-a, body.mk-dark .field input, body.mk-dark .field select, body.mk-dark .field textarea, body.mk-dark .output-box, body.mk-dark .info-table, body.mk-dark .table-scroll, body.mk-dark .tab-btn { background:var(--surface); color:var(--text); }
+      body.mk-dark .disclaimer, body.mk-dark .info-table tr:nth-child(even) { background:var(--surface-alt); }
+      @media(max-width:600px) { .page-layout {padding:18px 12px;} .hero {padding:30px 14px;} .assistant-body {padding:12px;} .assistant-overlay {padding:5px;} .assistant-tabs {gap:5px;padding:10px;} .ticker-label {padding:0 8px;} }
+    </style>
 </head>
 <body>
 
   <div class="ticker-wrap" aria-label="Güncel Piyasa Kurları">
-    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR <span class="market-update-status" id="marketUpdateStatus">Yükleniyor</span></div>
+    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR <span class="market-update-status" id="marketUpdateStatus">Doğrulanmadı</span></div>
     <div class="ticker-track">
       <ul class="ticker-list" id="tickerListA">
-        <li class="ticker-item"><strong>USD/TRY:</strong> <span data-k="USD">50,81 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>EUR/TRY:</strong> <span data-k="EUR">55,44 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>GBP/TRY:</strong> <span data-k="GBP">66,34 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>CHF/TRY:</strong> <span data-k="CHF">57,50 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>GRAM ALTIN:</strong> <span data-k="GA">5.965,00 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>ÇEYREK ALTIN:</strong> <span data-k="CA">9.750,00 ₺</span> <span class="rate-tag">Güncel</span></li>
-        <li class="ticker-item"><strong>GÜMÜŞ (GR):</strong> <span data-k="GUMUS">72,10 ₺</span> <span class="rate-tag">Güncel</span></li>
+        <li class="ticker-item"><strong>USD/TRY:</strong> <span data-k="USD">50,81 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>EUR/TRY:</strong> <span data-k="EUR">55,44 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>GBP/TRY:</strong> <span data-k="GBP">66,34 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>CHF/TRY:</strong> <span data-k="CHF">57,50 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>GRAM ALTIN (TAHMİNİ):</strong> <span data-k="GA">5.965,00 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>ÇEYREK ALTIN (TAHMİNİ):</strong> <span data-k="CA">9.750,00 ₺</span> <span class="rate-tag">Örnek</span></li>
+        <li class="ticker-item"><strong>GÜMÜŞ (GR):</strong> <span data-k="GUMUS">72,10 ₺</span> <span class="rate-tag">Örnek</span></li>
       </ul>
       <ul class="ticker-list" id="tickerListB" aria-hidden="true"></ul>
     </div>
@@ -971,7 +987,8 @@
         <a href="#dogal-urunler">Doğal Ürünler</a>
         <a href="#insaathizmet">İnşaat & Tadilat</a>
         <a href="#tarih-notlari">Tarih & Kültür</a>
-        <a href="#sss">SSS</a>
+        <a href="#gunluk-merkez">Günlük Bilgi</a>
+          <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
         <button type="button" class="nav-assistant-btn" data-open-assistant="baglantilar">Vatandaş Asistanı</button>
         <div class="google-language-switcher" id="google_translate_element" aria-label="Dil seçimi"></div>
@@ -996,7 +1013,14 @@
     </header>
   </div>
 
-  <div class="page-layout">
+  <div class="mk-tools" role="search">
+      <label for="mkSearch">Hizmet ve içerik ara</label>
+      <input id="mkSearch" type="search" placeholder="Örn. metraj, pekmez, kredi, e-Devlet" autocomplete="off">
+      <button id="mkClear" type="button">Temizle</button>
+      <button id="mkTheme" type="button" aria-pressed="false">🌙 Koyu mod</button>
+      <small id="mkSearchStatus" aria-live="polite">Sayfadaki bölümler ve asistan bağlantıları aranabilir.</small>
+    </div>
+    <div class="page-layout">
 
     <aside class="sidebar">
       <div class="side-card">
@@ -1006,7 +1030,8 @@
           <li><a href="#dogal-urunler"><span>Doğal Ürün Kataloğu</span> <span>→</span></a></li>
           <li><a href="#insaathizmet"><span>İnşaat & Tadilat</span> <span>→</span></a></li>
           <li><a href="#tarih-notlari"><span>Yerel Tarih Notları</span> <span>→</span></a></li>
-          <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
+          <li><a href="#gunluk-merkez"><span>Günlük Bilgi Merkezi</span> <span>→</span></a></li>
+            <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
           <li><a href="#iletisim"><span>İletişim & Teklif</span> <span>→</span></a></li>
         </ul>
       </div>
@@ -1206,7 +1231,21 @@
         </div>
       </section>
 
-      <section class="content-block" id="sss">
+      <section class="content-block" id="gunluk-merkez">
+<div class="section-header"><h2 class="section-title">Günlük Yaşam ve Güncel Bilgi Merkezi</h2><p class="section-subtitle">Resmî kaynaklara hızlı erişim ve ücretsiz hesaplama araçları. Güncel bilgiler bağlantı açıldığında ilgili kurumdan alınır.</p></div>
+<div class="grid">
+<article class="card"><div><div class="card-tag">Afet ve güvenlik</div><h3>Deprem ve Meteorolojik Uyarılar</h3><p>Resmî deprem listesi ve hava uyarılarına doğrudan erişin.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">AFAD Son Depremler</a><a class="btn btn-outline" href="https://www.mgm.gov.tr/Meteouyari/turkiye.aspx" target="_blank" rel="noopener">MGM Meteorolojik Uyarılar</a><a class="btn btn-outline" href="https://www.afad.gov.tr/" target="_blank" rel="noopener">AFAD Afet Bilgilendirmeleri</a></div></article>
+<article class="card"><div><div class="card-tag">İş ve eğitim</div><h3>İş İlanları ve Eğitim</h3><p>İŞKUR açık iş ilanları, eğitim ve resmî duyurular.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://iskur.gov.tr/is-arayan/is-arama/" target="_blank" rel="noopener">Güncel İş İlanları</a><a class="btn btn-outline" href="https://www.meb.gov.tr/" target="_blank" rel="noopener">MEB Duyuruları</a><a class="btn btn-outline" href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete</a></div></article>
+<article class="card"><div><div class="card-tag">Sağlık ve vatandaş</div><h3>Sağlık ve Başvurular</h3><p>Resmî hizmetlere yönlendirme; şifrelerinizi bu portalda paylaşmayın.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener">MHRS Randevu</a><a class="btn btn-outline" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">e-Devlet</a><a class="btn btn-outline" href="https://www.enabiz.gov.tr/" target="_blank" rel="noopener">e-Nabız</a></div></article>
+</div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><h3>Maaş Zam Hesaplayıcı</h3><div class="field"><label for="newSalary">Mevcut maaş (₺)</label><input type="number" id="newSalary" min="0" value="30000"></div><div class="field"><label for="newRaise">Zam oranı (%)</label><input type="number" id="newRaise" min="-100" value="20"></div><div class="output-box" id="salaryResult" aria-live="polite"></div></article>
+<article class="card"><h3>Aylık Bütçe Hesaplayıcı</h3><div class="field"><label for="budgetIncome">Aylık gelir (₺)</label><input type="number" id="budgetIncome" min="0" value="40000"></div><div class="field"><label for="budgetFixed">Sabit giderler (₺)</label><input type="number" id="budgetFixed" min="0" value="18000"></div><div class="field"><label for="budgetOther">Diğer giderler (₺)</label><input type="number" id="budgetOther" min="0" value="12000"></div><div class="output-box" id="budgetResult" aria-live="polite"></div></article>
+<article class="card"><h3>Alan ve Dönüm Çevirici</h3><div class="field"><label for="sqmInput">Metrekare (m²)</label><input type="number" id="sqmInput" min="0" value="2500"></div><div class="output-box" id="sqmResult" aria-live="polite"></div><p class="note">1 dönüm = 1.000 m²; 1 hektar = 10.000 m².</p></article>
+</div>
+<div class="note">Kaynaklar: AFAD, MGM, İŞKUR, Resmî Gazete ve ilgili kurumların resmî sayfaları. Portal bağımsızdır. Bağlantılar üçüncü taraf siteleri açar.</div>
+</section>
+<section class="content-block" id="sss">
         <div class="section-header">
           <h2 class="section-title">Sıkça Sorulan Sorular (SSS)</h2>
           <p class="section-subtitle">Hizmetlerimiz, siparişler ve Vatandaş Asistanı hakkında merak edilenler</p>
@@ -1361,7 +1400,7 @@
               <strong>Düziçi Belediyesi</strong>
               <span>duzici.bel.tr — Yerel belediye işlemleri</span>
             </a>
-            <a href="https://www.afad.gov.tr/depremler" target="_blank" rel="noopener" class="link-card">
+            <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener" class="link-card">
               <strong>AFAD Son Depremler</strong>
               <span>afad.gov.tr — Güncel deprem kayıtları</span>
             </a>
@@ -1399,17 +1438,14 @@
           <div class="tool-panel">
             <h3>İller Arası Mesafe, Yol Süresi & Yakıt Maliyeti</h3>
             <div class="tool-inputs">
-              <div class="field">
-                <label for="rotaSec">Hazır Rota Seçin (veya km girin)</label>
-                <select id="rotaSec">
-                  <option value="110|1.5">Osmaniye / Düziçi → Adana (~110 km)</option>
-                  <option value="130|1.8">Osmaniye / Düziçi → Gaziantep (~130 km)</option>
-                  <option value="540|6.2">Osmaniye / Düziçi → Ankara (~540 km)</option>
-                  <option value="990|11.0">Osmaniye / Düziçi → İstanbul (~990 km)</option>
-                  <option value="910|10.2">Osmaniye / Düziçi → İzmir (~910 km)</option>
-                  <option value="1280|14.5">Osmaniye / Düziçi → Susurluk / Balıkesir (~1.280 km)</option>
-                </select>
-              </div>
+                <div class="field"><label for="routeFromProvince">Çıkış ili</label><select id="routeFromProvince"><option>İller yükleniyor...</option></select></div>
+                <div class="field"><label for="routeFromDistrict">Çıkış ilçesi</label><select id="routeFromDistrict"><option>Önce il seçin</option></select></div>
+                <div class="field"><label for="routeToProvince">Varış ili</label><select id="routeToProvince"><option>İller yükleniyor...</option></select></div>
+                <div class="field"><label for="routeToDistrict">Varış ilçesi</label><select id="routeToDistrict"><option>Önce il seçin</option></select></div>
+                <div class="field"><label>Yol tarifi</label><a class="btn btn-outline" id="routeMap" href="https://www.google.com/maps" target="_blank" rel="noopener">Google Haritalar'da rotayı aç</a></div>
+                <div class="field"><button type="button" class="btn btn-primary" id="routeCalculate">Mesafeyi otomatik hesapla</button></div>
+                <div class="field"><output id="routeResult" aria-live="polite">İki ilçe seçin, yol mesafesi otomatik hesaplanacaktır.</output></div>
+                <div class="field"><small id="routeStatus" aria-live="polite">İl ve ilçe listesi internet üzerinden yüklenir. Yol mesafesini haritada görüp km alanına yazın.</small></div>
               <div class="field">
                 <label for="yMesafe">Mesafe (km)</label>
                 <input type="number" id="yMesafe" value="110" min="1" step="1">
@@ -1503,20 +1539,8 @@
         <div class="tab-content" id="panel-vakit">
           <div class="tool-panel">
             <h3>Şehir Bazlı Namaz Vakitleri, Hava Durumu & Nöbetçi Eczane Hızlı Erişim</h3>
-            <div class="tool-inputs">
-              <div class="field">
-                <label for="sehirSec">Şehir Seçiniz</label>
-                <select id="sehirSec">
-                  <option value="OSMANIYE">Osmaniye / Düziçi</option>
-                  <option value="ADANA">Adana</option>
-                  <option value="ANKARA">Ankara</option>
-                  <option value="ISTANBUL">İstanbul</option>
-                  <option value="IZMIR">İzmir</option>
-                  <option value="BALIKESIR">Balıkesir</option>
-                  <option value="CANAKKALE">Çanakkale</option>
-                </select>
-              </div>
-            </div>
+              <div class="tool-inputs"><div class="field"><label for="sehirSec">İl veya ilçe yazın</label><input id="sehirSec" value="Düziçi" placeholder="Örn. Düziçi, Ankara, İskenderun"></div><div class="field"><label for="sehirYenile">Canlı bilgileri getir</label><button class="btn btn-primary" type="button" id="sehirYenile">Vakit ve hava durumunu göster</button></div></div>
+              <div class="output-box" id="sehirCanli" aria-live="polite">Konum yazıp butona basın. Namaz vakitleri ve hava durumu internet bağlantısı gerektirir.</div>
             <div class="links-grid" id="sehirBaglantilari"></div>
           </div>
         </div>
@@ -1887,7 +1911,7 @@
         if (!tutarEl || !oranEl || !tipEl || !sonucEl) return;
 
         const tutar = parseFloat(tutarEl.value) || 0;
-        const oran = parseFloat(oranEl.value) || 0.2;
+        const oran = Number.isFinite(Number(oranEl.value)) ? Number(oranEl.value) : 0.2;
         const tip = tipEl.value;
         let net = 0, kdv = 0, toplam = 0;
 
@@ -1907,29 +1931,7 @@
           '• Genel Toplam: <strong>' + sayiBicimle(toplam) + ' ₺</strong>';
       }
 
-      function sehirBaglantilariniGuncelle() {
-        const secEl = document.getElementById('sehirSec');
-        const wrap = document.getElementById('sehirBaglantilari');
-        if (!secEl || !wrap) return;
-
-        const sehir = secEl.value;
-        const adMetni = secEl.options[secEl.selectedIndex].text;
-
-        wrap.innerHTML =
-          '<a href="https://namazvakitleri.diyanet.gov.tr" target="_blank" rel="noopener" class="link-card">' +
-            '<strong>Namaz Vakitleri — ' + adMetni + '</strong>' +
-            '<span>Diyanet İşleri Başkanlığı resmi vakit ekranı</span>' +
-          '</a>' +
-          '<a href="https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=' + encodeURIComponent(sehir) + '" target="_blank" rel="noopener" class="link-card">' +
-            '<strong>Hava Durumu — ' + adMetni + '</strong>' +
-            '<span>Meteoroloji Genel Müdürlüğü il/ilçe tahmini</span>' +
-          '</a>' +
-          '<a href="https://www.google.com/maps/search/' + encodeURIComponent(adMetni + ' nöbetçi eczane') + '" target="_blank" rel="noopener" class="link-card">' +
-            '<strong>Nöbetçi Eczane — ' + adMetni + '</strong>' +
-            '<span>Haritada güncel nöbetçi eczane araması</span>' +
-          '</a>';
-      }
-
+        function sehirBaglantilariniGuncelle() { /* Canlı panel ayrı modül tarafından yönetilir. */ }
       function ibanKontrolEt() {
         const girisEl = document.getElementById('ibanGiris');
         const sonucEl = document.getElementById('ibanSonuc');
@@ -1941,11 +1943,20 @@
           return;
         }
         const gecerliYapida = /^TR\d{24}$/.test(temiz);
+          let kalan = 0;
+          if (gecerliYapida) {
+            const yeniden = temiz.slice(4) + temiz.slice(0,4);
+            for (const ch of yeniden) {
+              const parca = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0)-55) : ch;
+              for (const digit of parca) kalan = (kalan * 10 + Number(digit)) % 97;
+            }
+          }
+          const gecerli = gecerliYapida && kalan === 1;
         const gruplu = temiz.match(/.{1,4}/g).join(' ');
 
-        sonucEl.innerHTML = gecerliYapida
-          ? '• Biçim: <strong>Geçerli TR IBAN Yapısı (26 Karakter)</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
-          : '• Biçim: <strong>Eksik veya Hatalı Yapı</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
+        sonucEl.innerHTML = gecerli
+          ? '• Biçim: <strong>IBAN biçimi ve kontrol basamakları geçerli</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
+          : '• Biçim: <strong>Geçersiz IBAN (biçim veya kontrol basamakları)</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
       }
 
       function rehberFiltrele() {
@@ -2061,7 +2072,7 @@
       });
 
       document.addEventListener('change', function (e) {
-        if (e.target && e.target.id === 'rotaSec') {
+        if (false && e.target && e.target.id === 'rotaSec') {
           const parca = String(e.target.value || '').split('|');
           const mesafeEl = document.getElementById('yMesafe');
           if (mesafeEl && parca[0]) mesafeEl.value = parca[0];
@@ -2104,7 +2115,7 @@
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (json) {
             if (zamanAsimi) clearTimeout(zamanAsimi);
-            if (!json || !json.rates || typeof json.rates.TRY !== 'number') return;
+            if (!json || !json.rates || typeof json.rates.TRY !== 'number') { if(durum) durum.textContent='Kur alınamadı'; return; }
             const usdTry = json.rates.TRY;
             if (usdTry > 35 && usdTry < 10000) {
               kurDegerleri.USD = usdTry;
@@ -2125,7 +2136,7 @@
                 }
               }
 
-              const guncellemeZamani = new Date();
+              const guncellemeZamani = json.time_last_update_unix ? new Date(json.time_last_update_unix * 1000) : new Date();
               kurBandiniSenkronizeEt();
               cevirHesapla();
               kurGuncellemeDurumunuGoster(guncellemeZamani);
@@ -2153,5 +2164,226 @@
     })();
   </script>
 
+<script>
+    (function(){
+      const input=document.getElementById('mkSearch'), status=document.getElementById('mkSearchStatus');
+      const blocks=[...document.querySelectorAll('main .content-block, main .promo-box, main .box')];
+      const norm=s=>String(s||'').toLocaleLowerCase('tr-TR');
+      function search(){
+        const q=norm(input.value.trim()); let count=0;
+        blocks.forEach(el=>{const show=!q||norm(el.textContent).includes(q);el.hidden=!show;if(show)count++;});
+        status.textContent=q ? count+' bölüm bulundu. Asistan içindeki bağlantılar için Asistanı Aç düğmesini kullanın.' : 'Sayfadaki bölümler ve asistan bağlantıları aranabilir.';
+      }
+      input.addEventListener('input',search);
+      document.getElementById('mkClear').addEventListener('click',()=>{input.value='';search();input.focus();});
+      const theme=document.getElementById('mkTheme');
+      function apply(dark){document.body.classList.toggle('mk-dark',dark);theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'☀️ Açık mod':'🌙 Koyu mod';}
+      try{apply(localStorage.getItem('mk-theme')==='dark');}catch(e){apply(false);}
+      theme.addEventListener('click',()=>{const dark=!document.body.classList.contains('mk-dark');apply(dark);try{localStorage.setItem('mk-theme',dark?'dark':'light');}catch(e){}});
+    })();
+    </script>
+  <script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const clean=s=>String(s||'').trim();
+  const provinces=[];
+  const addOption=(sel,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;sel.append(o);};
+  function districts(prefix){
+    const p=provinces.find(x=>String(x.id)===$(prefix+'Province').value), sel=$(prefix+'District');
+    sel.replaceChildren(); if(!p){addOption(sel,'İl seçin','');return;}
+    addOption(sel,p.name+' merkez',p.name);
+    (p.districts||[]).forEach(d=>addOption(sel,d.name,d.name));
+    if(p.name==='Osmaniye' && prefix==='routeFrom'){sel.value='Düziçi';}
+    routeLink();
+  }
+  function routeLink(){
+    const place=prefix=>{const p=$(prefix+'Province');return clean($(prefix+'District').value)+', '+clean(p.options[p.selectedIndex]?.textContent)+', Türkiye';};
+    const origin=place('routeFrom'), dest=place('routeTo');
+    $('routeMap').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest)+'&travelmode=driving';
+  }
+  async function loadPlaces(){
+    const status=$('routeStatus');
+    try{
+      const r=await fetch('https://api.turkiyeapi.dev/v1/provinces');if(!r.ok)throw Error('HTTP '+r.status);
+      const j=await r.json();if(!Array.isArray(j.data)||j.data.length<80)throw Error('İl listesi eksik');
+      provinces.push(...j.data);
+      for(const prefix of ['routeFrom','routeTo']){
+        const el=$(prefix+'Province');el.replaceChildren();
+        provinces.forEach(p=>addOption(el,p.name,String(p.id)));
+        el.addEventListener('change',()=>districts(prefix));
+        $(prefix+'District').addEventListener('change',routeLink);
+        const preferred=provinces.find(p=>p.name===(prefix==='routeFrom'?'Osmaniye':'Ankara'));
+        if(preferred)el.value=String(preferred.id);
+        districts(prefix);
+      }
+      status.textContent='81 il ve ilçeleri yüklendi. Gerçek yol kilometresi için haritayı açın; km değerini haritadaki mesafeye göre girin.';
+    }catch(e){status.textContent='İl/ilçe listesi alınamadı. İnternet bağlantısını kontrol edip sayfayı yenileyin.';
+      for(const prefix of ['routeFrom','routeTo']){$(prefix+'Province').replaceChildren();addOption($(prefix+'Province'),'Yüklenemedi','');}
+    }
+  }
+  async function getJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
+  async function cityInfo(){
+    const city=clean($('sehirSec').value), box=$('sehirCanli'), links=$('sehirBaglantilari');
+    if(city.length<2){box.textContent='En az 2 harfli il veya ilçe girin.';return;}
+    box.textContent='Konum, hava durumu ve vakit bilgileri alınıyor...';
+    links.replaceChildren();
+    const link=(title,url,description)=>{const a=document.createElement('a');a.className='link-card';a.href=url;a.target='_blank';a.rel='noopener';const b=document.createElement('strong');b.textContent=title;const t=document.createElement('span');t.textContent=description;a.append(b,t);links.append(a);};
+    link('Nöbetçi eczane ara','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(city+' nöbetçi eczane'),'Harita araması; nöbeti eczaneden teyit edin.');
+    link('Resmî namaz vakitleri','https://namazvakitleri.diyanet.gov.tr','Diyanet üzerinden doğrulayın.');
+    link('Resmî meteoroloji','https://www.mgm.gov.tr','MGM hava tahminleri.');
+    try{
+      const geo=await getJSON('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language=tr&countryCode=TR');
+      const place=(geo.results||[]).find(x=>x.country_code==='TR');
+      if(!place)throw Error('Türkiye içinde konum bulunamadı');
+      const lat=place.latitude,lon=place.longitude;
+      const [weather,prayer]=await Promise.allSettled([
+        getJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FIstanbul'),
+        getJSON('https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lon+'&method=13&school=1')
+      ]);
+      const lines=[place.name+' / '+(place.admin1||'Türkiye')];
+      if(weather.status==='fulfilled'&&weather.value.current){const w=weather.value.current;lines.push('Hava: '+w.temperature_2m+' °C | Nem: %'+w.relative_humidity_2m+' | Rüzgâr: '+w.wind_speed_10m+' km/sa');}else lines.push('Hava durumu alınamadı.');
+      if(prayer.status==='fulfilled'&&prayer.value.data?.timings){const t=prayer.value.data.timings;lines.push('Vakitler (hesaplanan): İmsak '+t.Fajr+' | Güneş '+t.Sunrise+' | Öğle '+t.Dhuhr+' | İkindi '+t.Asr+' | Akşam '+t.Maghrib+' | Yatsı '+t.Isha);}
+      else lines.push('Namaz vakitleri alınamadı.');
+      lines.push('Vakitler üçüncü taraf hesaplamasıdır; resmî Diyanet vakitleriyle farklılık gösterebilir.');
+      box.textContent=lines.join(' • ');
+      link('Hava verisi: Open-Meteo','https://open-meteo.com/','Tahmin ve hava verisi kaynağı');
+    }catch(e){box.textContent='Konum veya canlı veri alınamadı: '+e.message+'. Resmî bağlantıları kullanabilirsiniz.';}
+  }
+  $('sehirYenile').addEventListener('click',cityInfo);
+  $('sehirSec').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cityInfo();}});
+  loadPlaces();
+})();
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const result=$('routeResult'),button=$('routeCalculate');
+ let timer=0,request=0;
+ const cache=new Map();
+ async function json(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('Servis yanıtı: '+r.status);return await r.json();}finally{clearTimeout(t);}}
+ function locationText(prefix){const p=$(prefix+'Province'),d=$(prefix+'District');if(!p||!d||!p.value||!d.value)return null;return {district:d.value,province:p.options[p.selectedIndex].textContent};}
+ async function coordinate(loc){
+  const key=loc.district+'|'+loc.province;if(cache.has(key))return cache.get(key);
+  const name=loc.district===loc.province?loc.province:loc.district+', '+loc.province;
+  const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=20&language=tr&countryCode=TR';
+  let data=await json(u);let candidates=data.results||[];
+  if(!candidates.length && loc.district!==loc.province){data=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(loc.district)+'&count=100&language=tr&countryCode=TR');candidates=data.results||[];}
+  const norm=v=>String(v||'').toLocaleLowerCase('tr-TR');
+  const match=candidates.find(x=>norm(x.name)===norm(loc.district)&&norm(x.admin1).includes(norm(loc.province))) || candidates.find(x=>norm(x.name)===norm(loc.district)&&norm(x.admin1)===norm(loc.province));
+  if(!match)throw Error(loc.district+' / '+loc.province+' için doğrulanmış koordinat bulunamadı');
+  const point=[Number(match.longitude),Number(match.latitude)];if(!point.every(Number.isFinite))throw Error('Konum koordinatı geçersiz');
+  cache.set(key,point);return point;
+ }
+ async function calculate(){
+  const from=locationText('routeFrom'),to=locationText('routeTo');if(!from||!to){result.textContent='Önce çıkış ve varış ilçelerini seçin.';return;}
+  const seq=++request;result.textContent='İlçe konumları ve karayolu güzergâhı hesaplanıyor...';button.disabled=true;
+  try{
+   const a=await coordinate(from),b=await coordinate(to);
+   const url='https://router.project-osrm.org/route/v1/driving/'+a.join(',')+';'+b.join(',')+'?overview=false&steps=false';
+   const data=await json(url);if(data.code!=='Ok'||!data.routes?.length)throw Error('Karayolu güzergâhı bulunamadı');
+   const route=data.routes[0],km=route.distance/1000,hours=route.duration/3600;
+   if(!Number.isFinite(km)||km<0||!Number.isFinite(hours))throw Error('Mesafe verisi geçersiz');
+   if(seq!==request)return;
+   $('yMesafe').value=km.toFixed(1);$('yMesafe').dispatchEvent(new Event('input',{bubbles:true}));
+   result.textContent='Tahmini karayolu mesafesi: '+km.toLocaleString('tr-TR',{maximumFractionDigits:1})+' km | Tahmini yol süresi: '+Math.floor(hours)+' sa '+Math.round((hours%1)*60)+' dk. Trafik ve yol koşulları dahil değildir.';
+  }catch(e){if(seq===request)result.textContent='Otomatik mesafe hesaplanamadı: '+e.message+'. Google Haritalar bağlantısından mesafeyi kontrol edebilirsiniz.';}
+  finally{if(seq===request)button.disabled=false;}
+ }
+ button.addEventListener('click',calculate);
+ for(const id of ['routeFromProvince','routeFromDistrict','routeToProvince','routeToDistrict']){
+  $(id).addEventListener('change',()=>{clearTimeout(timer);result.textContent='Seçim değişti; mesafe yeniden hesaplanıyor...';timer=setTimeout(calculate,900);});
+ }
+})();
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function num(id){const el=$(id),v=Number(el.value);return el.value.trim()!==''&&Number.isFinite(v)&&Math.abs(v)<=1e12?v:null;}
+ function calc(){
+  const sal=num('newSalary'),raise=num('newRaise');
+  $('salaryResult').textContent=sal===null||sal<0||raise===null||raise< -100||raise>10000?'Geçerli maaş ve zam oranı girin.':'Yeni maaş: '+fmt(sal*(1+raise/100))+' ₺ | Fark: '+fmt(sal*raise/100)+' ₺';
+  const income=num('budgetIncome'),fixed=num('budgetFixed'),other=num('budgetOther');
+  $('budgetResult').textContent=[income,fixed,other].some(v=>v===null||v<0)?'Geçerli gelir ve gider tutarları girin.':'Kalan bütçe: '+fmt(income-fixed-other)+' ₺ | Gider toplamı: '+fmt(fixed+other)+' ₺';
+  const sqm=num('sqmInput');$('sqmResult').textContent=sqm===null||sqm<0?'Geçerli alan girin.':fmt(sqm/1000)+' dönüm | '+fmt(sqm/10000)+' hektar';
+ }
+ ['newSalary','newRaise','budgetIncome','budgetFixed','budgetOther','sqmInput'].forEach(id=>$(id).addEventListener('input',calc));calc();
+})();
+</script>
+
+<section id="canli-veri-merkezi" aria-label="Canlı veri merkezi" style="max-width:1180px;margin:24px auto;padding:22px;border:1px solid #b89548;border-radius:20px;background:linear-gradient(135deg,#fff9e9,#fff);color:#302714;box-shadow:0 8px 25px #0001;font-family:system-ui,sans-serif">
+ <h2 style="margin:0 0 8px;color:#765512">📡 Canlı Veri Merkezi</h2>
+ <p style="margin:0 0 16px">Bilgiler sayfa açıldığında ve Yenile düğmesiyle internetten alınır. Kaynak ve veri zamanı gösterilir.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px"><label for="liveCity">Hava durumu konumu:</label><input id="liveCity" value="Düziçi, Osmaniye" maxlength="80" style="flex:1;min-width:150px;padding:10px;border:1px solid #a88b52;border-radius:9px;color:#222;background:#fff"><button id="liveRefresh" type="button" style="background:#9b742d;color:#fff;padding:10px 18px;border:0;border-radius:9px;cursor:pointer">🔄 Verileri yenile</button></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px">
+  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>🌦️ Hava durumu</h3><div id="liveWeather" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></small></article>
+  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>💱 Döviz kurları (TRY)</h3><div id="liveFx" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter</a> · Referans kur, banka alış/satış fiyatı değildir.</small></article>
+  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>🚨 Türkiye çevresindeki depremler</h3><div id="liveQuakes" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS</a> · AFAD verisi değildir.</small></article>
+ </div><p id="liveUpdated" style="font-size:.82rem;margin:12px 0 0" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:3}),date=t=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'});
+ async function json(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
+ function fail(id){$(id).textContent='Veri şu anda alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.'}
+ async function weather(){try{const q=$('liveCity').value.trim();if(!q){$('liveWeather').textContent='Lütfen bir il veya ilçe yazın.';return}const g=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q.split(',')[0].trim())+'&count=20&language=tr&format=json');const a=g.results||[];const city=a.find(x=>x.country_code==='TR'&&(!q.includes(',')||q.toLocaleLowerCase('tr-TR').includes((x.admin1||'').toLocaleLowerCase('tr-TR'))))||a.find(x=>x.country_code==='TR');if(!city)throw Error('Konum bulunamadı');const w=await json('https://api.open-meteo.com/v1/forecast?latitude='+city.latitude+'&longitude='+city.longitude+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FIstanbul');const c=w.current;if(!c)throw Error('Veri yok');$('liveWeather').replaceChildren();const lines=[city.name+' / '+(city.admin1||'Türkiye'),fmt(c.temperature_2m)+' °C · Nem %'+fmt(c.relative_humidity_2m), 'Rüzgâr: '+fmt(c.wind_speed_10m)+' km/sa', 'Veri zamanı: '+c.time.replace('T',' ')];for(const line of lines){const p=document.createElement('p');p.textContent=line;$('liveWeather').append(p)}}catch(e){fail('liveWeather')}}
+ async function fx(){try{const data=await json('https://api.frankfurter.app/latest?from=EUR&to=TRY,USD');if(!data.rates||!Number.isFinite(data.rates.TRY)||!Number.isFinite(data.rates.USD))throw Error('Kur yok');const eur=data.rates.TRY,usd=eur/data.rates.USD;$('liveFx').replaceChildren();for(const line of ['1 EUR = '+fmt(eur)+' TRY','1 USD ≈ '+fmt(usd)+' TRY','Veri tarihi: '+data.date]){const p=document.createElement('p');p.textContent=line;$('liveFx').append(p)}}catch(e){fail('liveFx')}}
+ async function quake(){try{const since=new Date(Date.now()-7*86400000).toISOString().slice(0,10);const url='https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime='+since+'&minlatitude=35&maxlatitude=43&minlongitude=25&maxlongitude=46&orderby=time&limit=10';const data=await json(url);$('liveQuakes').replaceChildren();const a=data.features||[];if(!a.length){$('liveQuakes').textContent='Son 7 gün için listelenecek kayıt bulunamadı.';return}for(const f of a.slice(0,7)){const p=document.createElement('p');p.style.borderBottom='1px solid #eee';p.style.paddingBottom='7px';const mag=Number(f.properties.mag);p.textContent=(Number.isFinite(mag)?'M '+fmt(mag):'M ?')+' · '+(f.properties.place||'Konum belirtilmemiş')+' · '+date(f.properties.time);$('liveQuakes').append(p)}}catch(e){fail('liveQuakes')}}
+ async function refresh(){const b=$('liveRefresh');b.disabled=true;b.textContent='Yükleniyor…';await Promise.allSettled([weather(),fx(),quake()]);b.disabled=false;b.textContent='🔄 Verileri yenile';$('liveUpdated').textContent='Son sorgulama: '+date(Date.now())+' (verilerin kaynağa ait zamanları ayrı gösterilir).'}
+ $('liveRefresh').addEventListener('click',refresh);$('liveCity').addEventListener('keydown',e=>{if(e.key==='Enter')refresh()});refresh();
+})();
+</script>
+
+<section id="eczaneCanli" style="max-width:1180px;margin:20px auto;padding:22px;background:#fffaf0;color:#332915;border:1px solid #b89548;border-radius:18px;font-family:system-ui,sans-serif">
+<h2 style="color:#765512">💊 Canlı Nöbetçi Eczaneler</h2>
+<p>İl ve ilçenizi yazın. Eczane adı, adresi, telefonu ve yol tarifini portal içinde görüntüleyin.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><label>İl <input id="eczaneIl" value="Osmaniye" style="padding:9px;border:1px solid #aa945e;border-radius:7px"></label><label>İlçe <input id="eczaneIlce" value="Düziçi" style="padding:9px;border:1px solid #aa945e;border-radius:7px"></label><button type="button" id="eczaneAra" style="background:#94712f;color:white;border:0;border-radius:8px;padding:10px 18px">Nöbetçileri göster</button></div>
+<p id="eczaneDurum" aria-live="polite"></p><div id="eczaneListe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
+<p style="font-size:.85em">Veri: Bağımsız nöbetçi eczane API hizmeti. <strong>Gitmeden önce mutlaka telefonla nöbeti doğrulayın.</strong> Kaynak erişilemezse resmî listeye ulaşmak için <a href="https://www.titck.gov.tr/" target="_blank" rel="noopener noreferrer">TİTCK</a> veya ilgili Eczacı Odası sayfasını kullanın.</p>
+</section>
+<script>
+(()=>{const $=x=>document.getElementById(x);async function run(){const il=$('eczaneIl').value.trim(),ilce=$('eczaneIlce').value.trim(),box=$('eczaneListe');box.replaceChildren();if(!il||!ilce){$('eczaneDurum').textContent='İl ve ilçe zorunludur.';return}const btn=$('eczaneAra');btn.disabled=true;$('eczaneDurum').textContent='Güncel liste sorgulanıyor…';const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),26000);try{const url='https://nobetci-eczane-api.netlify.app/.netlify/functions/lookup?sehir='+encodeURIComponent(il)+'&ilce='+encodeURIComponent(ilce);const r=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error('Servis hatası');const j=await r.json();if(!j.success||!Array.isArray(j.pharmacies))throw Error('Liste bulunamadı');$('eczaneDurum').textContent=j.pharmacies.length+' kayıt bulundu. Sorgu zamanı: '+new Date().toLocaleString('tr-TR')+' (verinin nöbet tarihi API tarafından doğrulanmamıştır).';for(const x of j.pharmacies.slice(0,60)){const card=document.createElement('article');card.style='background:white;border:1px solid #e4d4aa;border-radius:12px;padding:13px';const h=document.createElement('h3');h.textContent=x.name||'Eczane';card.append(h);const p=document.createElement('p');p.textContent=x.address||'Adres belirtilmemiş';card.append(p);if(x.phone){const a=document.createElement('a');a.href='tel:'+String(x.phone).replace(/[^0-9+]/g,'');a.textContent='📞 '+x.phone;card.append(a)}const map=document.createElement('a');map.style='display:block;margin-top:10px';const coord=x.coordinates;const dest=coord&&Number.isFinite(Number(coord.latitude))&&Number.isFinite(Number(coord.longitude))?coord.latitude+','+coord.longitude:(x.name||'Eczane')+' '+ilce+' '+il;map.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);map.target='_blank';map.rel='noopener noreferrer';map.textContent='🗺️ Yol tarifi';card.append(map);box.append(card)}if(!j.pharmacies.length)$('eczaneDurum').textContent='Bu konum için kayıt bulunamadı. Eczacı odası listesini kontrol edin.'}catch(e){$('eczaneDurum').textContent='Canlı eczane servisine erişilemedi veya tarayıcı erişimi engellendi. Yanlış bilgi göstermemek için liste boş bırakıldı.'}finally{clearTimeout(timer);btn.disabled=false}}$('eczaneAra').addEventListener('click',run);run()})();
+</script>
+
+<section id="yolDurumMerkezi" style="max-width:1180px;margin:20px auto;padding:22px;background:#fffaf0;color:#332915;border:1px solid #b89548;border-radius:18px;font-family:system-ui,sans-serif">
+<h2 style="color:#765512">🚧 Karayolları Yol Durumu ve Uyarılar</h2>
+<p>KGM'nin resmî yol çalışması, kapalı yol ve güzergâh bilgilerini tek noktadan kontrol edin. Kaza bildirimleri için ayrı canlı olay servisi gereklidir.</p>
+<div style="display:flex;flex-wrap:wrap;gap:9px;margin:12px 0"><button id="yolBulten" type="button" style="padding:10px;border:0;border-radius:8px;background:#926b26;color:#fff">📋 Günlük bülten</button><button id="yolKapali" type="button" style="padding:10px;border:1px solid #aa8a4e;border-radius:8px;background:#fff">⛔ Kapalı yollar</button><button id="yolCalisma" type="button" style="padding:10px;border:1px solid #aa8a4e;border-radius:8px;background:#fff">🚧 Çalışmalar</button></div>
+<p id="yolKaynak" aria-live="polite">Kaynak: Karayolları Genel Müdürlüğü. İçerik kaynağın güncelleme sıklığına bağlıdır.</p>
+<iframe id="yolCer" title="Karayolları Genel Müdürlüğü yol bilgileri" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:480px;border:1px solid #d7c7a2;border-radius:10px;background:white" src="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"></iframe>
+<p><a id="yolAc" href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">↗ Resmî yol bilgilerini yeni sekmede aç</a> · <a href="https://yol.kgm.gov.tr/guzergahanalizi/" target="_blank" rel="noopener noreferrer">🗺️ Güzergâh analizi</a></p>
+<p style="font-size:.86em">Not: KGM sayfası başka sitelerde gösterilmeyi engelliyorsa yukarıdaki bağlantıdan açın. Bu panel tüm trafik kazalarını anlık olarak kapsadığını iddia etmez. Acil durumlarda 112'yi arayın.</p>
+</section>
+<script>
+(()=>{const urls={yolBulten:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx',yolKapali:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/TrafigeKapaliYollar.aspx',yolCalisma:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollar.aspx'};for(const [id,url] of Object.entries(urls))document.getElementById(id).addEventListener('click',()=>{document.getElementById('yolCer').src=url;document.getElementById('yolAc').href=url;document.getElementById('yolKaynak').textContent='KGM kaynağı açılıyor. Sayfa gömülmeye izin vermiyorsa yeni sekme bağlantısını kullanın.'})})();
+</script>
+
+<section id="vatandasUyariMerkezi" style="max-width:1180px;margin:24px auto;padding:24px;border:2px solid #bd9342;border-radius:20px;background:linear-gradient(135deg,#fff7e5,#fff);color:#322818;font-family:system-ui,sans-serif">
+<h2 style="color:#765512;margin:0 0 8px">🔔 VATANDAŞ CANLI UYARI MERKEZİ</h2>
+<p>Rota, hava koşulları, yol durumu ve yerel hizmetleri bir arada kontrol edin. <b>Resmî uyarı</b> ile <b>hava tahmininden türetilen bilgi</b> ayrı gösterilir.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:15px 0"><label>Çıkış <input id="uyariBaslangic" value="Düziçi, Osmaniye" style="padding:10px;border:1px solid #aa8b51;border-radius:8px;max-width:100%"></label><label>Varış <input id="uyariVaris" value="Ankara" style="padding:10px;border:1px solid #aa8b51;border-radius:8px;max-width:100%"></label><button id="uyariKontrol" type="button" style="background:#906b27;color:#fff;padding:10px 16px;border:0;border-radius:8px">Rotayı kontrol et</button></div>
+<p id="uyariRotaDurum" aria-live="polite"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px">
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🗺️ Rota ve KGM</h3><p>Seçtiğiniz rota için harita ve KGM resmî kontrollerini açın.</p><div id="uyariRotaLinks"></div></article>
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🌦️ Yolculuk hava görünümü</h3><div id="uyariHava" aria-live="polite">Henüz sorgulanmadı.</div><p style="font-size:.82em">Tahmine dayalı göstergeler resmî MGM uyarısı değildir.</p><a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">MGM resmî uyarılar ↗</a></article>
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🚨 Acil durum ve afet</h3><p><a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD son depremler ↗</a></p><p><a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">Meteorolojik uyarılar ↗</a></p><p>Hayati acil durum: <a href="tel:112">112</a></p></article>
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>⚡ Yerel hizmetler</h3><p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Osmaniye elektrik kesintileri ↗</a></p><p><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener noreferrer">e-Devlet belediye hizmetleri ↗</a></p><p>Su kesintisi: ilgili belediye/su idaresi duyurularını kontrol edin.</p></article>
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🚗 Trafik veri kaynakları</h3><p><b>KGM:</b> Resmî kapanma ve yol çalışması kayıtları.</p><p><b>Azure Maps:</b> Türkiye'de trafik akışı ve olay kapsamı; entegrasyon için kimlik doğrulama gerekir.</p><p><b>TomTom:</b> Trafik olayları ve akış API'leri; API anahtarı gerekir.</p><p><b>Bu sürüm:</b> İki ticari servisten canlı kaza verisi çekmiyor.</p></article>
+<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>📍 Yerel hızlı erişim</h3><p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Elektrik arıza/kesinti ↗</a></p><p><a href="https://www.iskur.gov.tr/" target="_blank" rel="noopener noreferrer">İŞKUR ilanları ↗</a></p><p><a href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer">MHRS ↗</a></p><p><a href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">KGM günlük bülten ↗</a></p></article>
+</div>
+<p style="font-size:.84em;margin-top:14px">⚠️ Yolun açık olduğunu yalnızca bu panelden varsaymayın. KGM bültenini ve navigasyon uygulamasını yolculuktan hemen önce kontrol edin. Bu sürümde KGM duyuruları rota geometrisine göre otomatik eşleştirilmemektedir.</p>
+</section>
+<script>
+(()=>{const $=id=>document.getElementById(id);function link(text,url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;a.style='display:block;margin:9px 0';$('uyariRotaLinks').append(a)}async function run(){const a=$('uyariBaslangic').value.trim(),b=$('uyariVaris').value.trim();if(!a||!b){$('uyariRotaDurum').textContent='Çıkış ve varış konumlarını girin.';return}$('uyariRotaLinks').replaceChildren();link('🚗 Google Haritalar rotası ↗','https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode=driving');link('🛣️ KGM güzergâh analizi ↗','https://yol.kgm.gov.tr/guzergahanalizi/');link('⛔ KGM kapalı yollar ↗','https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/TrafigeKapaliYollar.aspx');link('🚧 KGM yol çalışmaları ↗','https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollar.aspx');$('uyariRotaDurum').textContent=a+' → '+b+' | Kontrol bağlantıları hazır. KGM kayıtlarının bu rotayla otomatik eşleştiği doğrulanmadı.';$('uyariHava').textContent='Konumlar için tahmin sorgulanıyor…';try{const q=encodeURIComponent(b.split(',')[0].trim());const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+q+'&count=10&language=tr&format=json');if(!g.ok)throw Error('Konum');const x=(await g.json()).results||[];const city=x.find(y=>y.country_code==='TR');if(!city)throw Error('Konum');const u='https://api.open-meteo.com/v1/forecast?latitude='+city.latitude+'&longitude='+city.longitude+'&daily=precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=1&timezone=Europe%2FIstanbul';const r=await fetch(u);if(!r.ok)throw Error('Tahmin');const d=(await r.json()).daily;if(!d||!d.time||!d.time.length)throw Error('Tahmin');const rain=Number(d.precipitation_sum[0]),wind=Number(d.wind_speed_10m_max[0]),min=Number(d.temperature_2m_min[0]),max=Number(d.temperature_2m_max[0]);$('uyariHava').textContent=city.name+' · '+d.time[0]+' | '+min+'–'+max+' °C | Yağış: '+rain+' mm | En yüksek rüzgâr: '+wind+' km/sa. Bu bir hava tahminidir, yol kapanma veya resmî alarm değildir.'}catch(e){$('uyariHava').textContent='Hava tahmini alınamadı. MGM resmî uyarılar sayfasını kontrol edin.'}}$('uyariKontrol').addEventListener('click',run);run()})();
+</script>
+
+<section id="entegrasyonPaneli" style="max-width:1180px;margin:20px auto;padding:22px;border:2px solid #a78238;border-radius:18px;background:#fff9eb;color:#302719;font-family:system-ui,sans-serif">
+<h2>🛰️ Entegrasyon ve Trafik Olayları</h2><p>Bu panel, yayımlanmış güvenli API sunucusundan trafik olaylarını sorgular. API yapılandırılmamışsa sonuç uydurulmaz.</p>
+<label>API sunucu adresi <input id="vpApi" placeholder="https://...workers.dev" style="width:min(100%,420px);padding:9px;border:1px solid #ad9359;border-radius:8px"></label><button id="vpSave" type="button" style="padding:10px;border:0;border-radius:8px;background:#92702b;color:white">Kaydet ve sorgula</button>
+<p id="vpStatus" aria-live="polite">API adresi ayarlanmadı.</p><div id="vpIncidents"></div>
+<p style="font-size:.85em">API anahtarını bu alana yazmayın. Anahtarlar yalnızca sunucu tarafında saklanmalıdır. Bildirimler sayfa açıkken yenilemeyle sorgulanır, arka planda push bildirim değildir.</p>
+</section><script>
+(()=>{const $=x=>document.getElementById(x),b=$('vpApi');b.value=localStorage.getItem('vp_api_url')||'';async function run(){const host=b.value.trim().replace(/\/$/,'');$('vpIncidents').replaceChildren();if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(host)){$('vpStatus').textContent='Geçerli HTTPS API adresi girin.';return}localStorage.setItem('vp_api_url',host);$('vpStatus').textContent='Trafik kaynakları sorgulanıyor…';try{const res=await fetch(host+'/api/traffic?lat=37.35&lon=36.46&radius=15');if(!res.ok)throw Error('API erişimi');const d=await res.json();$('vpStatus').textContent='Kaynak durumu: '+(d.status||'bilinmiyor')+' · '+(d.checkedAt||'');for(const item of (d.incidents||[]).slice(0,25)){const p=document.createElement('p');p.textContent=(item.source||'Kaynak')+' · '+(item.type||'Olay')+' · '+(item.description||'Açıklama yok');$('vpIncidents').append(p)}if(!(d.incidents||[]).length)$('vpIncidents').textContent='Doğrulanmış olay listelenmedi. Bu, yolun açık olduğunu garanti etmez.'}catch(e){$('vpStatus').textContent='API bağlantısı kurulamadı. Sunucu yayını ve CORS ayarlarını kontrol edin.'}}$('vpSave').addEventListener('click',run);if(b.value)run()})();
+</script>
 </body>
 </html>
