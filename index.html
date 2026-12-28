@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mustafa Kalaycı | Kurumsal Portfolyo & Vatandaş Asistanı</title>
+  <title>Mustafa Kalaycı | Kurumsal Portfolyo &amp; Vatandaş Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -13,14 +16,37 @@
       --text-secondary: #334155;
       --muted: #64748b;
       --primary: #1e3a8a;
+      --primary-dark: #0f172a;
       --primary-light: #2563eb;
       --primary-soft: #eff6ff;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
       --green: #16a34a;
       --green-hover: #15803d;
+      --danger: #dc2626;
       --border: #e2e8f0;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      --radius: 12px;
+    }
+
+    body.mk-dark {
+      --bg: #0b1220;
+      --surface: #131f35;
+      --surface-alt: #1b2a44;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #e2b65d;
+      --primary-dark: #0f172a;
+      --primary-light: #f2ca77;
+      --primary-soft: #223049;
+      --accent: #f2ca77;
+      --accent-soft: rgba(242, 202, 119, 0.14);
+      --border: #2c3e5a;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -29,17 +55,38 @@
       padding: 0;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     html {
       scroll-behavior: smooth;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      top: 0 !important;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Üst Piyasa Kurları Bandı */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -49,14 +96,15 @@
       display: flex;
       align-items: center;
       border-bottom: 2px solid var(--primary-light);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
 
     .ticker-label {
-      background-color: var(--primary);
+      background-color: #1e3a8a;
       color: #ffffff;
       font-weight: 700;
-      padding: 0 16px;
+      padding: 0 14px;
       height: 100%;
       display: flex;
       align-items: center;
@@ -72,19 +120,19 @@
       background-color: #4ade80;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .market-update-status {
-      color: #dbeafe;
+      color: #bfdbfe;
       font-size: 0.68rem;
       font-weight: 600;
-      text-transform: none;
     }
 
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: ticker-scroll 35s linear infinite;
+      animation: ticker-scroll 38s linear infinite;
     }
 
     .ticker-wrap:hover .ticker-track {
@@ -101,7 +149,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 0 22px;
+      padding: 0 20px;
       white-space: nowrap;
       border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -113,8 +161,8 @@
 
     .rate-tag {
       color: #cbd5e1;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 500;
     }
 
     @keyframes ticker-scroll {
@@ -122,6 +170,7 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* Sticky Kurumsal Navigasyon */
     nav {
       position: sticky;
       top: 0;
@@ -132,10 +181,14 @@
       box-shadow: var(--shadow-sm);
     }
 
+    body.mk-dark nav {
+      background: rgba(19, 31, 53, 0.96);
+    }
+
     .nav-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -145,10 +198,11 @@
 
     .brand {
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--primary);
       text-decoration: none;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .brand span {
@@ -157,7 +211,7 @@
 
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -165,8 +219,9 @@
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
@@ -176,17 +231,166 @@
     .nav-assistant-btn {
       background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid #bfdbfe;
-      padding: 7px 15px;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .nav-assistant-btn:hover {
-      background: var(--primary);
+      background: #1e3a8a;
       color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    /* Sürekli Görünür Üst Komut Docku (Son Dakika + Vatandaş Asistanı + Hızlı Sipariş & Teklif) */
+    .top-command-dock {
+      position: sticky;
+      top: 58px;
+      z-index: 85;
+      background: rgba(248, 250, 252, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    body.mk-dark .top-command-dock {
+      background: rgba(15, 23, 42, 0.97);
+      border-bottom-color: var(--accent);
+    }
+
+    .top-dock-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: grid;
+      grid-template-columns: minmax(250px, 1.35fr) minmax(260px, 1.35fr) minmax(230px, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .dock-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .dock-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+    }
+
+    .dock-ticker-wrap {
+      height: 44px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0 8px;
+    }
+
+    .dock-ticker-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      animation: dock-vertical-scroll 18s linear infinite;
+    }
+
+    .dock-ticker-wrap:hover .dock-ticker-list,
+    .dock-ticker-wrap.paused .dock-ticker-list {
+      animation-play-state: paused;
+    }
+
+    .dock-ticker-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-ticker-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-ticker-item a:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+
+    @keyframes dock-vertical-scroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .dock-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dock-tool-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .dock-tool-btn:hover {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    body.mk-dark .dock-tool-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .dock-quote-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dock-quote-row .btn {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      box-shadow: none;
     }
 
     .google-language-switcher {
@@ -195,15 +399,15 @@
     }
 
     #google_translate_element select {
-      min-height: 34px;
-      max-width: 150px;
-      border: 1px solid #bfdbfe;
+      min-height: 32px;
+      max-width: 145px;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--surface);
       color: var(--primary);
-      padding: 6px 30px 6px 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -219,19 +423,21 @@
       display: none !important;
     }
 
-    body {
-      top: 0 !important;
+    /* Hero Alanı */
+    .hero-wrapper {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1e40af 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent);
     }
 
-    .hero-wrapper {
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      border-bottom: 1px solid #cbd5e1;
+    body.mk-dark .hero-wrapper {
+      background: linear-gradient(135deg, #0b1220 0%, #172540 100%);
     }
 
     .hero {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 48px 24px 42px;
+      padding: 44px 24px 38px;
       text-align: center;
     }
 
@@ -239,27 +445,28 @@
       display: inline-block;
       padding: 6px 16px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fef3c7;
+      font-size: 0.8rem;
       font-weight: 700;
       margin-bottom: 14px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.3px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
       font-weight: 800;
-      color: var(--text);
+      color: #ffffff;
       line-height: 1.2;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero p {
       max-width: 780px;
       margin: 0 auto 24px;
-      color: var(--text-secondary);
-      font-size: 1.03rem;
+      color: #e2e8f0;
+      font-size: 1rem;
     }
 
     .hero-actions {
@@ -269,18 +476,21 @@
       flex-wrap: wrap;
     }
 
+    /* Butonlar */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
+      gap: 6px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.15s ease;
+      font-family: inherit;
       box-shadow: var(--shadow-sm);
     }
 
@@ -289,47 +499,113 @@
       box-shadow: var(--shadow-md);
     }
 
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-light); }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary { background: #1e3a8a; color: #ffffff; }
+    .btn-primary:hover { background: #2563eb; }
+    .hero .btn-primary { background: #d97706; color: #ffffff; }
+    .hero .btn-primary:hover { background: #b45309; }
     .btn-whatsapp { background: var(--green); color: #ffffff; }
     .btn-whatsapp:hover { background: var(--green-hover); }
-    .btn-outline { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: var(--primary-light); }
+    .hero .btn-outline { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+    .hero .btn-outline:hover { background: rgba(255, 255, 255, 0.2); }
 
+    /* Arama ve Tema Çubuğu */
+    .mk-tools {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mk-tools label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .mk-tools input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .mk-tools button {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .mk-tools button:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mk-tools small {
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* 3 Sütunlu Ana Düzen */
     .page-layout {
       max-width: 1440px;
+      width: 100%;
       margin: 0 auto;
-      padding: 32px 24px 56px;
+      padding: 24px 24px 48px;
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr) 285px;
+      grid-template-columns: 260px minmax(0, 1fr) 280px;
       gap: 24px;
       align-items: start;
+      flex: 1 0 auto;
     }
 
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       position: sticky;
-      top: 76px;
+      top: 74px;
     }
 
     .side-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: var(--radius);
+      padding: 18px;
       box-shadow: var(--shadow-sm);
     }
 
     .side-title {
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
       border-bottom: 2px solid var(--primary-soft);
     }
 
@@ -337,7 +613,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .side-menu a,
@@ -346,14 +622,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       background: var(--surface-alt);
       color: var(--text-secondary);
       text-decoration: none;
       border: none;
       font-family: inherit;
-      font-size: 0.89rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -370,7 +646,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
@@ -396,22 +672,22 @@
     }
 
     .assistant-box p {
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       color: #e2e8f0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .assistant-box .btn {
       width: 100%;
       background: #ffffff;
-      color: var(--primary);
+      color: #0f172a;
       font-weight: 700;
     }
 
     .market-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .market-table tr {
@@ -423,7 +699,7 @@
     }
 
     .market-table td {
-      padding: 8px 2px;
+      padding: 7px 2px;
     }
 
     .market-table td:first-child {
@@ -440,29 +716,30 @@
     .quick-contact-btns {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .quick-contact-btns .btn {
       width: 100%;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
+    /* Ana İçerik */
     .main-content {
       min-width: 0;
     }
 
     .content-block {
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .section-header {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
-      font-size: 1.48rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 4px;
@@ -470,21 +747,21 @@
 
     .section-subtitle {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: var(--radius);
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -492,100 +769,257 @@
     }
 
     .card-tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: var(--primary-light);
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       font-weight: 700;
       margin-bottom: 8px;
+      color: var(--text);
     }
 
     .card p {
       color: var(--text-secondary);
-      font-size: 0.91rem;
-      margin-bottom: 10px;
+      font-size: 0.89rem;
+      margin-bottom: 8px;
     }
 
     .card ul {
       padding-left: 18px;
       color: var(--text-secondary);
-      font-size: 0.89rem;
+      font-size: 0.87rem;
     }
 
     .card ul li {
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .inline-btn {
       background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 5px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .inline-btn:hover {
-      background: var(--primary);
+      background: #1e3a8a;
       color: #ffffff;
     }
 
     .note {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       background: var(--surface-alt);
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       border-left: 3px solid var(--primary-light);
     }
 
     .promo-box {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 34px;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 32px;
       box-shadow: var(--shadow-md);
+      border-left: 5px solid var(--accent);
     }
 
     .promo-badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.18);
-      font-size: 0.74rem;
+      color: #fef3c7;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-transform: uppercase;
     }
 
     .promo-box h2 {
-      font-size: 1.24rem;
-      margin-bottom: 8px;
+      font-size: 1.18rem;
+      margin-bottom: 6px;
     }
 
     .promo-box p {
       color: #dbeafe;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
     }
 
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: var(--radius);
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
 
+    /* Sekmeli Canlı Bilgi & Uyarı Merkezi */
+    .live-hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* Sayfa açılışında dikkat çeken öncelikli merkez şeridi */
+    .priority-spotlight {
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.05) 0%, rgba(217, 119, 6, 0.04) 100%);
+      border: 2px solid var(--primary);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 20px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    body.mk-dark .priority-spotlight {
+      background: linear-gradient(180deg, rgba(226, 182, 93, 0.08) 0%, rgba(19, 31, 53, 0.9) 100%);
+      border-color: var(--accent);
+    }
+
+    .priority-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e3a8a;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    body.mk-dark .priority-pill {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .live-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .live-tab-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .live-tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .live-tab-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    body.mk-dark .live-tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .live-tab-body {
+      padding: 20px;
+    }
+
+    .live-tab-panel {
+      display: none;
+    }
+
+    .live-tab-panel.active {
+      display: block;
+    }
+
+    .live-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .live-controls .field {
+      flex: 1 1 180px;
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .live-subcard {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 0.86rem;
+    }
+
+    .live-subcard h3 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .live-subcard p {
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .live-subcard a {
+      color: var(--primary-light);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .live-subcard a:hover {
+      text-decoration: underline;
+    }
+
+    .kgm-frame {
+      width: 100%;
+      height: 440px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 12px 0;
+    }
+
+    /* SSS Akordeon */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -604,9 +1038,9 @@
       text-align: left;
       background: var(--surface-alt);
       border: none;
-      padding: 14px 18px;
+      padding: 13px 16px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -622,34 +1056,35 @@
 
     .faq-a {
       display: none;
-      padding: 14px 18px;
-      font-size: 0.91rem;
+      padding: 13px 16px;
+      font-size: 0.88rem;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--surface);
     }
 
     .faq-item.open .faq-a {
       display: block;
     }
 
+    /* İletişim */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .contact-item {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 15px 18px;
+      padding: 14px 16px;
     }
 
     .contact-item span {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
@@ -660,18 +1095,19 @@
     .contact-item strong {
       color: var(--primary);
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
 
+    /* Vatandaş Asistanı Modal */
     .assistant-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       backdrop-filter: blur(5px);
       z-index: 9999;
-      padding: 20px;
+      padding: 16px;
       overflow-y: auto;
       align-items: flex-start;
       justify-content: center;
@@ -685,7 +1121,7 @@
       background: var(--surface);
       width: 100%;
       max-width: 1120px;
-      margin: 20px auto;
+      margin: 16px auto;
       border-radius: 14px;
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
@@ -695,7 +1131,7 @@
     .assistant-header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
-      padding: 18px 24px;
+      padding: 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -703,12 +1139,12 @@
     }
 
     .assistant-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
     }
 
     .assistant-header p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #93c5fd;
     }
 
@@ -719,19 +1155,20 @@
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .assistant-close:hover {
-      background: #dc2626;
+      background: var(--danger);
     }
 
     .assistant-tabs {
       display: flex;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 12px 18px;
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
@@ -741,21 +1178,28 @@
       padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--surface);
       color: var(--text-secondary);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: #1e3a8a;
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: #1e3a8a;
+    }
+
+    body.mk-dark .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
     }
 
     .assistant-body {
-      padding: 20px;
+      padding: 18px;
     }
 
     .tab-content {
@@ -790,19 +1234,19 @@
 
     .link-card strong {
       color: var(--primary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .link-card span {
       color: var(--muted);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
     }
 
     .tool-panel {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
     }
 
@@ -811,7 +1255,7 @@
     }
 
     .tool-panel h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 12px;
@@ -820,18 +1264,18 @@
     .tool-inputs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -839,38 +1283,39 @@
     .field input,
     .field select,
     .field textarea {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       font-family: inherit;
-      font-size: 0.93rem;
-      background: #ffffff;
+      font-size: 0.9rem;
+      background: var(--surface);
       color: var(--text);
     }
 
     .output-box {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+      color: var(--text);
     }
 
     .table-scroll {
-      max-height: 440px;
+      max-height: 420px;
       overflow-y: auto;
       margin-top: 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #ffffff;
+      background: var(--surface);
     }
 
     .info-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.87rem;
-      background: #ffffff;
+      font-size: 0.85rem;
+      background: var(--surface);
     }
 
     .info-table th,
@@ -879,6 +1324,7 @@
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      color: var(--text-secondary);
     }
 
     .info-table th {
@@ -890,81 +1336,214 @@
       font-weight: 700;
     }
 
-    .info-table tr:nth-child(even) {
-      background-color: #f8fafc;
+    .info-table tr:nth-child(even) td {
+      background-color: var(--surface-alt);
     }
 
     .badge-plaka {
       display: inline-block;
       min-width: 42px;
       text-align: center;
-      background: var(--primary);
+      background: #1e3a8a;
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 2px 7px;
       border-radius: 5px;
     }
 
     .badge-acil {
-      background: #dc2626;
+      background: var(--danger);
     }
 
     .disclaimer {
-      margin-top: 16px;
-      font-size: 0.8rem;
+      margin-top: 14px;
+      font-size: 0.78rem;
       color: var(--muted);
-      background: #f8fafc;
+      background: var(--surface-alt);
       padding: 10px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
     }
 
+    /* En Alt Telif Hakkı Footer */
     .site-footer {
-      display: block;
       width: 100%;
+      margin-top: auto;
       background-color: #0f172a;
       color: #ffffff;
-      border-top: 4px solid var(--primary-light);
+      border-top: 4px solid var(--accent);
       text-align: center;
       padding: 26px 20px;
       font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: 0.6px;
+      flex-shrink: 0;
     }
 
+    .site-footer small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    /* Mobil ve Tablet Uyum */
     @media (max-width: 1180px) {
+      .top-dock-inner {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 8px 14px;
+      }
+      .top-command-dock {
+        top: 54px;
+      }
       .page-layout {
         grid-template-columns: 1fr;
       }
       .sidebar {
         position: static;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       }
     }
-  
-      /* Copilot iyilestirmeleri: erisilebilirlik, mobil ve koyu tema */
-      [hidden] { display:none !important; }
-      :focus-visible { outline: 3px solid #d6a43b; outline-offset: 3px; }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
-      .mk-tools { max-width: 1440px; margin: 0 auto; padding: 14px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
-      .mk-tools label { font-weight:700; }
-      .mk-tools input { flex: 1 1 240px; min-width:0; padding:11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
-      .mk-tools button { padding:10px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); cursor:pointer; }
-      .mk-tools small { width:100%; color:var(--muted); }
-      body.mk-dark { --bg:#0b1220; --surface:#172338; --surface-alt:#20304a; --text:#f1f5f9; --text-secondary:#d7e2f0; --muted:#bac9dd; --primary:#e2b65d; --primary-light:#f2ca77; --primary-soft:#2c3442; --border:#40516a; }
-      body.mk-dark nav { background:#172338; }
-      body.mk-dark .hero-wrapper { background:linear-gradient(180deg,#182338,#263246); }
-      body.mk-dark .faq-a, body.mk-dark .field input, body.mk-dark .field select, body.mk-dark .field textarea, body.mk-dark .output-box, body.mk-dark .info-table, body.mk-dark .table-scroll, body.mk-dark .tab-btn { background:var(--surface); color:var(--text); }
-      body.mk-dark .disclaimer, body.mk-dark .info-table tr:nth-child(even) { background:var(--surface-alt); }
-      @media(max-width:600px) { .page-layout {padding:18px 12px;} .hero {padding:30px 14px;} .assistant-body {padding:12px;} .assistant-overlay {padding:5px;} .assistant-tabs {gap:5px;padding:10px;} .ticker-label {padding:0 8px;} }
-    </style>
+
+    @media (max-width: 640px) {
+      .nav-inner { padding: 10px 14px; }
+      .hero { padding: 32px 14px 28px; }
+      .mk-tools { padding: 12px 14px 0; }
+      .page-layout { padding: 16px 14px 36px; gap: 16px; }
+      .live-tab-body { padding: 14px; }
+      .assistant-overlay { padding: 6px; }
+      .assistant-body { padding: 12px; }
+      .ticker-label { padding: 0 10px; font-size: 0.76rem; }
+      .kgm-frame { height: 340px; }
+    }
+
+    /* Dikey Kayan Haber & Duyuru Bandı (Sağ Panel) */
+    .vertical-ticker-wrap {
+      height: 225px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 8px;
+    }
+
+    .vertical-ticker-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: vertical-scroll 24s linear infinite;
+    }
+
+    .vertical-ticker-wrap:hover .vertical-ticker-list,
+    .vertical-ticker-wrap.paused .vertical-ticker-list {
+      animation-play-state: paused;
+    }
+
+    .news-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .news-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .news-item a:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+
+    .news-badge {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .badge-resmi { background: #1e3a8a; }
+    .badge-acil  { background: #dc2626; }
+    .badge-uyari { background: #d97706; }
+    .badge-is    { background: #16a34a; }
+
+    @keyframes vertical-scroll {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    /* Tek Yerden İş Hallet Kontrol Listesi & Sepet */
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .checklist-items label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .checklist-items input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .cart-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+      font-size: 0.84rem;
+    }
+    .cart-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Üst Kayan Piyasa Kurları Bandı -->
   <div class="ticker-wrap" aria-label="Güncel Piyasa Kurları">
-    <div class="ticker-label"><span class="live-dot"></span> PİYASALAR <span class="market-update-status" id="marketUpdateStatus">Doğrulanmadı</span></div>
+    <div class="ticker-label">
+      <span class="live-dot"></span> PİYASALAR
+      <span class="market-update-status" id="marketUpdateStatus">Hazır</span>
+    </div>
     <div class="ticker-track">
       <ul class="ticker-list" id="tickerListA">
         <li class="ticker-item"><strong>USD/TRY:</strong> <span data-k="USD">50,81 ₺</span> <span class="rate-tag">Örnek</span></li>
@@ -979,16 +1558,18 @@
     </div>
   </div>
 
+  <!-- Sticky Navigasyon -->
   <nav>
     <div class="nav-inner">
       <a href="#" class="brand">Mustafa <span>Kalaycı</span></a>
       <div class="nav-links">
         <a href="#projeler">Faaliyet Alanları</a>
         <a href="#dogal-urunler">Doğal Ürünler</a>
-        <a href="#insaathizmet">İnşaat & Tadilat</a>
-        <a href="#tarih-notlari">Tarih & Kültür</a>
+        <a href="#insaathizmet">İnşaat &amp; Tadilat</a>
+        <a href="#tarih-notlari">Tarih &amp; Kültür</a>
         <a href="#gunluk-merkez">Günlük Bilgi</a>
-          <a href="#sss">SSS</a>
+        <a href="#canli-bilgi-merkezi">Canlı Merkez</a>
+        <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
         <button type="button" class="nav-assistant-btn" data-open-assistant="baglantilar">Vatandaş Asistanı</button>
         <div class="google-language-switcher" id="google_translate_element" aria-label="Dil seçimi"></div>
@@ -996,9 +1577,61 @@
     </div>
   </nav>
 
+  <!-- Sürekli Görünür Üst Komut Docku -->
+  <section class="top-command-dock" aria-label="Hızlı Erişim Komut Çubuğu">
+    <div class="top-dock-inner">
+      <!-- 1. Son Dakika & Resmî Duyurular -->
+      <div class="dock-panel">
+        <div class="dock-panel-head">
+          <span><span class="live-dot" style="margin-right:5px;"></span>Son Dakika &amp; Resmî Duyurular</span>
+          <button type="button" id="dockNewsToggleBtn" class="inline-btn" style="font-size:0.68rem; padding:1px 7px;">Durdur</button>
+        </div>
+        <div class="dock-ticker-wrap" id="dockNewsWrap">
+          <ul class="dock-ticker-list" id="dockNewsList">
+            <li class="dock-ticker-item"><span class="news-badge badge-resmi">Resmî</span> <a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener noreferrer">Resmî Gazete günlük kararlar ve yönetmelikler yayımlandı.</a></li>
+            <li class="dock-ticker-item"><span class="news-badge badge-acil">AFAD</span> <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD son depremler ve afet uyarıları anlık takipte.</a></li>
+            <li class="dock-ticker-item"><span class="news-badge badge-uyari">MGM</span> <a href="https://www.mgm.gov.tr/Meteouyari/turkiye.aspx" target="_blank" rel="noopener noreferrer">MGM meteorolojik uyarılar ve il bazlı hava raporları.</a></li>
+            <li class="dock-ticker-item"><span class="news-badge badge-is">İŞKUR</span> <a href="https://iskur.gov.tr/is-arayan/is-arama/" target="_blank" rel="noopener noreferrer">İŞKUR açık iş ilanları ve kamu/özel duyurular.</a></li>
+            <li class="dock-ticker-item"><span class="news-badge badge-resmi">KGM</span> <a href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">KGM günlük yol durumu bülteni ve kapalı güzergâhlar.</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Vatandaş Asistanı Araçları -->
+      <div class="dock-panel">
+        <div class="dock-panel-head">
+          <span>Vatandaş Asistanı Araçları</span>
+          <button type="button" class="inline-btn" style="font-size:0.68rem; padding:1px 7px;" data-open-assistant="baglantilar">Tümü</button>
+        </div>
+        <div class="dock-tools-row">
+          <button type="button" class="dock-tool-btn" data-open-assistant="baglantilar">Hızlı Erişim</button>
+          <button type="button" class="dock-tool-btn" data-open-assistant="doviz">Döviz/Altın</button>
+          <button type="button" class="dock-tool-btn" data-open-assistant="mesafe">Mesafe/Kredi</button>
+          <button type="button" class="dock-tool-btn" data-open-assistant="metraj">Metraj/KDV</button>
+          <button type="button" class="dock-tool-btn" data-open-assistant="vakit">Vakit/Eczane</button>
+          <button type="button" class="dock-tool-btn" data-open-assistant="araclar">81 İl/IBAN/Not</button>
+        </div>
+      </div>
+
+      <!-- 3. Hızlı Sipariş & Teklif -->
+      <div class="dock-panel">
+        <div class="dock-panel-head">
+          <span>Hızlı Sipariş &amp; Teklif</span>
+          <span class="notranslate" style="color:var(--muted); font-weight:600;">0541 642 90 94</span>
+        </div>
+        <div class="dock-quote-row">
+          <a href="tel:+905416429094" class="btn btn-primary notranslate">Ara</a>
+          <a href="https://wa.me/905416429094" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+          <button type="button" id="openQuickQuoteBtn" class="btn btn-outline">Teklif Formu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Alanı -->
   <div class="hero-wrapper">
     <header class="hero">
-      <div class="badge">Dijital Araçlar • Doğal Üretim • İnşaat & Saha Çözümleri</div>
+      <div class="badge">Dijital Araçlar • Doğal Üretim • İnşaat &amp; Saha Çözümleri</div>
       <h1>Mustafa Kalaycı</h1>
       <p>
         Teknoloji, geleneksel doğal üretim ve anahtar teslim saha uygulamalarını kurumsal bir anlayışla bir araya getiriyoruz.
@@ -1013,26 +1646,31 @@
     </header>
   </div>
 
+  <!-- Arama ve Koyu Mod Çubuğu -->
   <div class="mk-tools" role="search">
-      <label for="mkSearch">Hizmet ve içerik ara</label>
-      <input id="mkSearch" type="search" placeholder="Örn. metraj, pekmez, kredi, e-Devlet" autocomplete="off">
-      <button id="mkClear" type="button">Temizle</button>
-      <button id="mkTheme" type="button" aria-pressed="false">🌙 Koyu mod</button>
-      <small id="mkSearchStatus" aria-live="polite">Sayfadaki bölümler ve asistan bağlantıları aranabilir.</small>
-    </div>
-    <div class="page-layout">
+    <label for="mkSearch">Hizmet ve içerik ara</label>
+    <input id="mkSearch" type="search" placeholder="Örn. metraj, pekmez, kredi, e-Devlet, eczane, yol durumu" autocomplete="off" />
+    <button id="mkClear" type="button">Temizle</button>
+    <button id="mkTheme" type="button" aria-pressed="false">🌙 Koyu mod</button>
+    <small id="mkSearchStatus" aria-live="polite">Sayfadaki bölümler ve asistan bağlantıları aranabilir.</small>
+  </div>
 
+  <!-- 3 Sütunlu Ana Yerleşim -->
+  <div class="page-layout">
+
+    <!-- Sol Kenar Çubuğu -->
     <aside class="sidebar">
       <div class="side-card">
         <h3 class="side-title">Hızlı Erişim</h3>
         <ul class="side-menu">
           <li><a href="#projeler"><span>Faaliyet Alanları</span> <span>→</span></a></li>
           <li><a href="#dogal-urunler"><span>Doğal Ürün Kataloğu</span> <span>→</span></a></li>
-          <li><a href="#insaathizmet"><span>İnşaat & Tadilat</span> <span>→</span></a></li>
+          <li><a href="#insaathizmet"><span>İnşaat &amp; Tadilat</span> <span>→</span></a></li>
           <li><a href="#tarih-notlari"><span>Yerel Tarih Notları</span> <span>→</span></a></li>
           <li><a href="#gunluk-merkez"><span>Günlük Bilgi Merkezi</span> <span>→</span></a></li>
-            <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
-          <li><a href="#iletisim"><span>İletişim & Teklif</span> <span>→</span></a></li>
+          <li><a href="#canli-bilgi-merkezi"><span>Canlı Bilgi &amp; Uyarı</span> <span>→</span></a></li>
+          <li><a href="#sss"><span>Sık Sorulan Sorular</span> <span>→</span></a></li>
+          <li><a href="#iletisim"><span>İletişim &amp; Teklif</span> <span>→</span></a></li>
         </ul>
       </div>
 
@@ -1047,13 +1685,255 @@
 
       <div class="side-card assistant-box">
         <h3 class="side-title">Vatandaş Asistanı</h3>
-        <p>81 il alan kodları & meşhur ürünleri, mesafe/yol, kredi/taksit, metraj ve IBAN/not araçları tek pencerede.</p>
+        <p>81 il alan kodları &amp; meşhur ürünleri, mesafe/yol, kredi/taksit, metraj ve IBAN/not araçları tek pencerede.</p>
         <button type="button" class="btn" data-open-assistant="baglantilar">Asistanı Aç →</button>
       </div>
     </aside>
 
+    <!-- Orta Ana İçerik -->
     <main class="main-content">
 
+      <!-- ÖNCELİKLİ AÇILIŞ BÖLÜMÜ: Tüm İşlerini Bir Yerden Hallet + Canlı Bilgi & Uyarı Merkezi -->
+      <div class="priority-spotlight" aria-label="Hızlı İşlem ve Canlı Bilgi Merkezi">
+        <!-- Tüm İşlerini Bir Yerden Hallet: Pratik Modüller -->
+        <section class="content-block" id="tek-yerden" style="margin-bottom: 24px;">
+          <div class="section-header">
+            <div class="priority-pill">⚡ Hızlı Başlangıç Merkezi</div>
+            <h2 class="section-title">Tüm İşlerini Bir Yerden Hallet — Pratik Modüller</h2>
+            <p class="section-subtitle">Evrak kontrol listesi, 2/3 peşinatlı ödeme planı simülatörü ve WhatsApp'a kopyalanabilir metraj sepeti</p>
+          </div>
+
+          <div class="grid">
+            <!-- Modül 1: Evrak & Başvuru Kontrol Listesi -->
+            <article class="card">
+              <div>
+                <div class="card-tag">Resmî İşler</div>
+                <h3>Evrak &amp; Başvuru Kontrol Listesi</h3>
+                <p>İşlemleriniz öncesi eksik evrak kalmaması için işaretleyin; seçimleriniz bu cihazda saklanır.</p>
+                <ul class="checklist-items" id="mkChecklist">
+                  <li><label><input type="checkbox" data-check="kimlik" /> <span>T.C. Kimlik Kartı (Aslı + Fotokopi)</span></label></li>
+                  <li><label><input type="checkbox" data-check="ikamet" /> <span>İkametgâh Belgesi (e-Devlet PDF)</span></label></li>
+                  <li><label><input type="checkbox" data-check="gelir" /> <span>Gelir Belgesi / Maaş Bordrosu</span></label></li>
+                  <li><label><input type="checkbox" data-check="randevu" /> <span>MHRS / Kurum Randevu Kodu</span></label></li>
+                  <li><label><input type="checkbox" data-check="iban" /> <span>Doğrulanmış TR IBAN Bilgisi</span></label></li>
+                </ul>
+              </div>
+              <div style="margin-top:12px;">
+                <button type="button" class="btn btn-outline" id="mkChecklistReset" style="width:100%;">Listeyi Sıfırla</button>
+              </div>
+            </article>
+
+            <!-- Modül 2: 2/3 Peşinatlı Taksit Simülatörü -->
+            <article class="card">
+              <div>
+                <div class="card-tag">İnşaat &amp; Tadilat Finans</div>
+                <h3>2/3 Peşinatlı Ödeme Planı</h3>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="pesToplam">Toplam Proje Tutarı (₺)</label>
+                  <input type="number" id="pesToplam" min="0" value="150000" step="1000" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="pesOran">Peşinat Oranı</label>
+                  <select id="pesOran">
+                    <option value="0.6667" selected>2/3 Peşinat (%66,7)</option>
+                    <option value="0.50">1/2 Peşinat (%50)</option>
+                    <option value="0.40">%40 Peşinat</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="pesAy">Kalan Tutar Taksit Sayısı (Ay)</label>
+                  <input type="number" id="pesAy" min="1" max="36" value="6" />
+                </div>
+                <div class="output-box notranslate" id="pesSonuc" aria-live="polite"></div>
+              </div>
+            </article>
+
+            <!-- Modül 3: Metraj Sepeti & Özet Kopyalama -->
+            <article class="card">
+              <div>
+                <div class="card-tag">Hızlı Teklif Hazırlama</div>
+                <h3>Metraj Sepeti &amp; Özet Kopyalama</h3>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="cartItemName">Kalem (Örn: Salon Parke)</label>
+                  <input type="text" id="cartItemName" placeholder="Balkon Briket Duvar" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="cartItemArea">Ölçü / Miktar</label>
+                  <input type="text" id="cartItemArea" placeholder="Örn: 24 m²" />
+                </div>
+                <button type="button" class="btn btn-primary" id="cartAddBtn" style="width:100%;">+ Sepete Ekle</button>
+                <ul class="cart-list" id="cartList"></ul>
+              </div>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-whatsapp" id="cartCopyBtn" style="width:100%;">Özeti Kopyala (WhatsApp)</button>
+                <span class="copy-feedback" id="cartCopyFeedback" aria-live="polite"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Sekmeli Canlı Bilgi & Uyarı Merkezi (Tüm 5 Canlı Panel Tek Yerde) -->
+        <section class="content-block" id="canli-bilgi-merkezi" aria-label="Canlı Bilgi ve Uyarı Merkezi" style="margin-bottom: 0;">
+          <div class="section-header">
+            <h2 class="section-title">Canlı Bilgi &amp; Uyarı Merkezi</h2>
+            <p class="section-subtitle">Hava durumu, döviz, depremler, nöbetçi eczaneler, KGM yol durumu ve uyarılar tek bir sekmeli panelde</p>
+          </div>
+
+          <div class="live-hub-card">
+            <div class="live-tabs" role="tablist" aria-label="Canlı Bilgi Sekmeleri">
+              <button type="button" class="live-tab-btn active" role="tab" aria-selected="true" data-live-tab="canli-veri">📡 Canlı Veri</button>
+              <button type="button" class="live-tab-btn" role="tab" aria-selected="false" data-live-tab="eczane">💊 Nöbetçi Eczaneler</button>
+              <button type="button" class="live-tab-btn" role="tab" aria-selected="false" data-live-tab="kgm">🚧 KGM Yol Durumu</button>
+              <button type="button" class="live-tab-btn" role="tab" aria-selected="false" data-live-tab="uyari">🔔 Canlı Uyarı Merkezi</button>
+              <button type="button" class="live-tab-btn" role="tab" aria-selected="false" data-live-tab="entegrasyon">🛰️ Entegrasyon &amp; Trafik</button>
+            </div>
+
+            <div class="live-tab-body">
+              <!-- Sekme 1: Canlı Veri -->
+              <div class="live-tab-panel active" id="live-panel-canli-veri" role="tabpanel">
+                <div class="live-controls">
+                  <div class="field">
+                    <label for="liveCity">Hava durumu konumu</label>
+                    <input id="liveCity" value="Düziçi, Osmaniye" maxlength="80" />
+                  </div>
+                  <button id="liveRefresh" type="button" class="btn btn-primary">🔄 Verileri Yenile</button>
+                </div>
+                <div class="live-grid">
+                  <article class="live-subcard">
+                    <h3>🌦️ Hava Durumu</h3>
+                    <div id="liveWeather" aria-live="polite">Yükleniyor…</div>
+                    <small style="color:var(--muted);">Kaynak: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></small>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>💱 Döviz Kurları (TRY)</h3>
+                    <div id="liveFx" aria-live="polite">Yükleniyor…</div>
+                    <small style="color:var(--muted);">Kaynak: <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter</a> · Referans kur.</small>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>🚨 Türkiye Çevresi Depremler</h3>
+                    <div id="liveQuakes" aria-live="polite">Yükleniyor…</div>
+                    <small style="color:var(--muted);">Kaynak: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS</a> · AFAD verisi değildir.</small>
+                  </article>
+                </div>
+                <p id="liveUpdated" class="note" aria-live="polite">Son sorgulama bekleniyor…</p>
+              </div>
+
+              <!-- Sekme 2: Canlı Nöbetçi Eczaneler -->
+              <div class="live-tab-panel" id="live-panel-eczane" role="tabpanel">
+                <div class="live-controls">
+                  <div class="field">
+                    <label for="eczaneIl">İl</label>
+                    <input id="eczaneIl" value="Osmaniye" />
+                  </div>
+                  <div class="field">
+                    <label for="eczaneIlce">İlçe</label>
+                    <input id="eczaneIlce" value="Düziçi" />
+                  </div>
+                  <button type="button" id="eczaneAra" class="btn btn-primary">Nöbetçileri Göster</button>
+                </div>
+                <p id="eczaneDurum" class="note" aria-live="polite">Sorgulama için "Nöbetçileri Göster" düğmesine basın.</p>
+                <div id="eczaneListe" class="live-grid" style="margin-top: 12px;"></div>
+                <p class="note">
+                  Veri: Bağımsız nöbetçi eczane API hizmeti. <strong>Gitmeden önce mutlaka telefonla nöbeti doğrulayın.</strong>
+                  Kaynak erişilemezse <a href="https://www.titck.gov.tr/" target="_blank" rel="noopener noreferrer">TİTCK</a> veya ilgili Eczacı Odası sayfasını kullanın.
+                </p>
+              </div>
+
+              <!-- Sekme 3: KGM Karayolları Yol Durumu -->
+              <div class="live-tab-panel" id="live-panel-kgm" role="tabpanel">
+                <div class="hero-actions" style="justify-content: flex-start; margin-bottom: 10px;">
+                  <button id="yolBulten" type="button" class="btn btn-primary">📋 Günlük Bülten</button>
+                  <button id="yolKapali" type="button" class="btn btn-outline">⛔ Kapalı Yollar</button>
+                  <button id="yolCalisma" type="button" class="btn btn-outline">🚧 Çalışmalar</button>
+                </div>
+                <p id="yolKaynak" class="note" aria-live="polite">Kaynak: Karayolları Genel Müdürlüğü. İçerik kaynağın güncelleme sıklığına bağlıdır.</p>
+                <iframe id="yolCer" class="kgm-frame" title="Karayolları Genel Müdürlüğü yol bilgileri" loading="lazy" referrerpolicy="no-referrer" src="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"></iframe>
+                <p style="font-size: 0.86rem;">
+                  <a id="yolAc" href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">↗ Resmî yol bilgilerini yeni sekmede aç</a>
+                  &nbsp;·&nbsp;
+                  <a href="https://yol.kgm.gov.tr/guzergahanalizi/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">🗺️ Güzergâh analizi</a>
+                </p>
+                <p class="note">Not: KGM sayfası başka sitelerde gösterilmeyi engelliyorsa yukarıdaki bağlantıdan yeni sekmede açın. Acil durumlarda 112'yi arayın.</p>
+              </div>
+
+              <!-- Sekme 4: Vatandaş Canlı Uyarı Merkezi -->
+              <div class="live-tab-panel" id="live-panel-uyari" role="tabpanel">
+                <div class="live-controls">
+                  <div class="field">
+                    <label for="uyariBaslangic">Çıkış</label>
+                    <input id="uyariBaslangic" value="Düziçi, Osmaniye" />
+                  </div>
+                  <div class="field">
+                    <label for="uyariVaris">Varış</label>
+                    <input id="uyariVaris" value="Ankara" />
+                  </div>
+                  <button id="uyariKontrol" type="button" class="btn btn-primary">Rotayı Kontrol Et</button>
+                </div>
+                <p id="uyariRotaDurum" class="note" aria-live="polite" style="margin-bottom: 14px;">Rota seçip "Rotayı Kontrol Et" düğmesine basın.</p>
+
+                <div class="live-grid">
+                  <article class="live-subcard">
+                    <h3>🗺️ Rota ve KGM</h3>
+                    <p>Seçtiğiniz rota için harita ve KGM resmî kontrollerini açın.</p>
+                    <div id="uyariRotaLinks"></div>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>🌦️ Yolculuk Hava Görünümü</h3>
+                    <div id="uyariHava" aria-live="polite">Henüz sorgulanmadı.</div>
+                    <p style="font-size:0.78rem; color:var(--muted);">Tahmine dayalı göstergeler resmî MGM uyarısı değildir.</p>
+                    <a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">MGM resmî uyarılar ↗</a>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>🚨 Acil Durum ve Afet</h3>
+                    <p><a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD son depremler ↗</a></p>
+                    <p><a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">Meteorolojik uyarılar ↗</a></p>
+                    <p>Hayati acil durum: <a href="tel:112"><strong>112</strong></a></p>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>⚡ Yerel Hizmetler</h3>
+                    <p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Osmaniye elektrik kesintileri ↗</a></p>
+                    <p><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener noreferrer">e-Devlet belediye hizmetleri ↗</a></p>
+                    <p>Su kesintisi: ilgili belediye/su idaresi duyurularını kontrol edin.</p>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>🚗 Trafik Veri Kaynakları</h3>
+                    <p><strong>KGM:</strong> Resmî kapanma ve yol çalışması kayıtları.</p>
+                    <p><strong>Azure Maps / TomTom:</strong> Trafik olayları için API anahtarı gerekir.</p>
+                    <p><strong>Bu sürüm:</strong> Ticari servislerden canlı kaza verisi çekmiyor.</p>
+                  </article>
+                  <article class="live-subcard">
+                    <h3>📍 Yerel Hızlı Erişim</h3>
+                    <p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Elektrik arıza/kesinti ↗</a></p>
+                    <p><a href="https://www.iskur.gov.tr/" target="_blank" rel="noopener noreferrer">İŞKUR ilanları ↗</a></p>
+                    <p><a href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer">MHRS ↗</a></p>
+                    <p><a href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">KGM günlük bülten ↗</a></p>
+                  </article>
+                </div>
+                <p class="note">⚠️ Yolun açık olduğunu yalnızca bu panelden varsaymayın. KGM bültenini ve navigasyon uygulamasını yolculuktan hemen önce kontrol edin.</p>
+              </div>
+
+              <!-- Sekme 5: Entegrasyon ve Trafik Olayları -->
+              <div class="live-tab-panel" id="live-panel-entegrasyon" role="tabpanel">
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+                  Bu panel, yayımlanmış güvenli API sunucusundan trafik olaylarını sorgular. API yapılandırılmamışsa sonuç uydurulmaz.
+                </p>
+                <div class="live-controls">
+                  <div class="field">
+                    <label for="vpApi">API sunucu adresi (HTTPS)</label>
+                    <input id="vpApi" placeholder="https://...workers.dev" />
+                  </div>
+                  <button id="vpSave" type="button" class="btn btn-primary">Kaydet ve Sorgula</button>
+                </div>
+                <p id="vpStatus" class="note" aria-live="polite">API adresi ayarlanmadı.</p>
+                <div id="vpIncidents" style="margin-top: 10px; font-size: 0.88rem;"></div>
+                <p class="note">API anahtarını bu alana yazmayın. Anahtarlar yalnızca sunucu tarafında saklanmalıdır.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Faaliyet Alanları -->
       <section class="content-block" id="projeler">
         <div class="section-header">
           <h2 class="section-title">Faaliyet Alanları ve Projeler</h2>
@@ -1063,7 +1943,7 @@
         <div class="grid">
           <article class="card">
             <div>
-              <div class="card-tag">Dijital & Yazılım Çözümleri</div>
+              <div class="card-tag">Dijital &amp; Yazılım Çözümleri</div>
               <h3>Dijital Projeler ve Web Araçları</h3>
               <p>Günlük ihtiyaçlara yönelik pratik araçları ve hızlı erişim bağlantılarını sade, güvenli ve mobil uyumlu arayüzlerde sunuyoruz.</p>
               <ul>
@@ -1081,7 +1961,7 @@
 
           <article class="card">
             <div>
-              <div class="card-tag">Geleneksel & Doğal Gıda</div>
+              <div class="card-tag">Geleneksel &amp; Doğal Gıda</div>
               <h3>Doğal ve Geleneksel Üretim</h3>
               <p>Katkı maddesi kullanmadan, geleneksel yöntemlerle hazırlanan doğal ve yöresel ürünleri doğrudan tüketiciyle buluşturuyoruz.</p>
               <ul>
@@ -1096,12 +1976,12 @@
 
           <article class="card">
             <div>
-              <div class="card-tag">Yapı, Tadilat & Araştırma</div>
+              <div class="card-tag">Yapı, Tadilat &amp; Araştırma</div>
               <h3>İnşaat, Tarih, Kültür ve Saha Çalışmaları</h3>
               <p>Bölgesel tarih araştırmaları ile profesyonel yapı ve uygulama işlerini saha tecrübesiyle birleştiriyoruz.</p>
               <ul>
                 <li><strong>Yerel Tarih İncelemeleri:</strong> Düziçi ve çevresindeki tarihi yapılar, hatlar ve coğrafi güzergâhlar üzerine incelemeler.</li>
-                <li><strong>Uygulamalı İnşaat & Tadilat:</strong> Anahtar teslim inşaat, 2/3 peşinat ile taksitli ödeme avantajları, metraj ve malzeme hesaplamaları, bakım, onarım ve dekorasyon işleri.</li>
+                <li><strong>Uygulamalı İnşaat &amp; Tadilat:</strong> Anahtar teslim inşaat, 2/3 peşinat ile taksitli ödeme avantajları, metraj ve malzeme hesaplamaları, bakım, onarım ve dekorasyon işleri.</li>
               </ul>
             </div>
             <div class="note">
@@ -1111,9 +1991,10 @@
         </div>
       </section>
 
+      <!-- Doğal Ürünler Kataloğu -->
       <section class="content-block" id="dogal-urunler">
         <div class="section-header">
-          <h2 class="section-title">Doğal Ürünler Kataloğu & Fayda Rehberi</h2>
+          <h2 class="section-title">Doğal Ürünler Kataloğu &amp; Fayda Rehberi</h2>
           <p class="section-subtitle">Katkısız yöresel üretim ürünlerimizin özellikleri ve saklama önerileri</p>
         </div>
 
@@ -1145,7 +2026,7 @@
           <article class="card">
             <div>
               <div class="card-tag">Kovan Bereketi</div>
-              <h3>Karakovan & Süzme Bal</h3>
+              <h3>Karakovan &amp; Süzme Bal</h3>
               <p>Doğal flora şartlarında üretilen petek karakovan balı ve özenle süzülmüş bal çeşitleri.</p>
               <ul>
                 <li><strong>Kullanım:</strong> Günlük doğal beslenmede doğrudan veya ılık içeceklerle tüketilebilir.</li>
@@ -1156,6 +2037,7 @@
         </div>
       </section>
 
+      <!-- Toptan Alım Banner -->
       <section class="promo-box" id="hakkimda">
         <span class="promo-badge">Özel Toptan Alım Avantajı</span>
         <h2>Geleneksel Gıda Alanındaki Ürünlerimizde 100 kg ve Üzeri Peşin Alımlarda Sürpriz İndirim Fırsatı Sizleri Bekliyor</h2>
@@ -1164,20 +2046,21 @@
         </p>
       </section>
 
+      <!-- İnşaat & Tadilat -->
       <section class="content-block" id="insaathizmet">
         <div class="section-header">
-          <h2 class="section-title">İnşaat & Tadilat Hizmet Kapsamı</h2>
+          <h2 class="section-title">İnşaat &amp; Tadilat Hizmet Kapsamı</h2>
           <p class="section-subtitle">Keşiften teslimata tek muhatap, net metraj ve esnek ödeme planı yaklaşımı</p>
         </div>
 
         <div class="grid">
           <article class="card">
             <div>
-              <div class="card-tag">Kaba & İnce Yapı</div>
-              <h3>Anahtar Teslim & Duvar / Balkon İşleri</h3>
+              <div class="card-tag">Kaba &amp; İnce Yapı</div>
+              <h3>Anahtar Teslim &amp; Duvar / Balkon İşleri</h3>
               <ul>
-                <li><strong>Briket & Tuğla Örme:</strong> Balkon duvarı, bölme duvar ve tadilat uygulamaları.</li>
-                <li><strong>Cam Balkon & Kapama:</strong> Mevcut alanlara uygun ölçülendirme ve düzenli montaj.</li>
+                <li><strong>Briket &amp; Tuğla Örme:</strong> Balkon duvarı, bölme duvar ve tadilat uygulamaları.</li>
+                <li><strong>Cam Balkon &amp; Kapama:</strong> Mevcut alanlara uygun ölçülendirme ve düzenli montaj.</li>
                 <li><strong>Esnek Ödeme Yaklaşımı:</strong> Uygun projelerde 2/3 peşinat + taksitli ödeme kolaylıkları.</li>
               </ul>
             </div>
@@ -1185,12 +2068,12 @@
 
           <article class="card">
             <div>
-              <div class="card-tag">İç Mekan & Dekorasyon</div>
-              <h3>Zemin, Lambri & Akustik Uygulamalar</h3>
+              <div class="card-tag">İç Mekan &amp; Dekorasyon</div>
+              <h3>Zemin, Lambri &amp; Akustik Uygulamalar</h3>
               <ul>
-                <li><strong>Laminat Parke & Seramik:</strong> Fire payı hesaplanmış zemin kaplama ve fayans işleri.</li>
-                <li><strong>Duvar Paneli & Lambri:</strong> Akustik panel, PVC/ahşap lambri ve duvar dekorasyonu.</li>
-                <li><strong>Boya, Sıva & Onarım:</strong> İç cephe boya, tamirat ve yenileme uygulamaları.</li>
+                <li><strong>Laminat Parke &amp; Seramik:</strong> Fire payı hesaplanmış zemin kaplama ve fayans işleri.</li>
+                <li><strong>Duvar Paneli &amp; Lambri:</strong> Akustik panel, PVC/ahşap lambri ve duvar dekorasyonu.</li>
+                <li><strong>Boya, Sıva &amp; Onarım:</strong> İç cephe boya, tamirat ve yenileme uygulamaları.</li>
               </ul>
             </div>
             <div class="note">
@@ -1200,16 +2083,17 @@
         </div>
       </section>
 
+      <!-- Tarih ve Kültür Notları -->
       <section class="content-block" id="tarih-notlari">
         <div class="section-header">
-          <h2 class="section-title">Düziçi & Çevresi Yerel Tarih ve Kültür Notları</h2>
+          <h2 class="section-title">Düziçi &amp; Çevresi Yerel Tarih ve Kültür Notları</h2>
           <p class="section-subtitle">Çukurova ile İç Anadolu/Doğu bağlantısındaki tarihi hatlar, yapılar ve coğrafi hafıza</p>
         </div>
 
         <div class="grid">
           <article class="card">
             <div>
-              <div class="card-tag">Güzergâh & Ulaşım Hafızası</div>
+              <div class="card-tag">Güzergâh &amp; Ulaşım Hafızası</div>
               <h3>Amanos Geçitleri ve Tarihi Yollar</h3>
               <p>
                 Düziçi ve çevresi, tarih boyunca ticaret, göç ve askeri güzergâhların kesiştiği stratejik bir eşikte yer alır.
@@ -1231,21 +2115,101 @@
         </div>
       </section>
 
+      <!-- Günlük Yaşam ve Güncel Bilgi Merkezi -->
       <section class="content-block" id="gunluk-merkez">
-<div class="section-header"><h2 class="section-title">Günlük Yaşam ve Güncel Bilgi Merkezi</h2><p class="section-subtitle">Resmî kaynaklara hızlı erişim ve ücretsiz hesaplama araçları. Güncel bilgiler bağlantı açıldığında ilgili kurumdan alınır.</p></div>
-<div class="grid">
-<article class="card"><div><div class="card-tag">Afet ve güvenlik</div><h3>Deprem ve Meteorolojik Uyarılar</h3><p>Resmî deprem listesi ve hava uyarılarına doğrudan erişin.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">AFAD Son Depremler</a><a class="btn btn-outline" href="https://www.mgm.gov.tr/Meteouyari/turkiye.aspx" target="_blank" rel="noopener">MGM Meteorolojik Uyarılar</a><a class="btn btn-outline" href="https://www.afad.gov.tr/" target="_blank" rel="noopener">AFAD Afet Bilgilendirmeleri</a></div></article>
-<article class="card"><div><div class="card-tag">İş ve eğitim</div><h3>İş İlanları ve Eğitim</h3><p>İŞKUR açık iş ilanları, eğitim ve resmî duyurular.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://iskur.gov.tr/is-arayan/is-arama/" target="_blank" rel="noopener">Güncel İş İlanları</a><a class="btn btn-outline" href="https://www.meb.gov.tr/" target="_blank" rel="noopener">MEB Duyuruları</a><a class="btn btn-outline" href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete</a></div></article>
-<article class="card"><div><div class="card-tag">Sağlık ve vatandaş</div><h3>Sağlık ve Başvurular</h3><p>Resmî hizmetlere yönlendirme; şifrelerinizi bu portalda paylaşmayın.</p></div><div class="quick-contact-btns"><a class="btn btn-outline" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener">MHRS Randevu</a><a class="btn btn-outline" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">e-Devlet</a><a class="btn btn-outline" href="https://www.enabiz.gov.tr/" target="_blank" rel="noopener">e-Nabız</a></div></article>
-</div>
-<div class="grid" style="margin-top:18px">
-<article class="card"><h3>Maaş Zam Hesaplayıcı</h3><div class="field"><label for="newSalary">Mevcut maaş (₺)</label><input type="number" id="newSalary" min="0" value="30000"></div><div class="field"><label for="newRaise">Zam oranı (%)</label><input type="number" id="newRaise" min="-100" value="20"></div><div class="output-box" id="salaryResult" aria-live="polite"></div></article>
-<article class="card"><h3>Aylık Bütçe Hesaplayıcı</h3><div class="field"><label for="budgetIncome">Aylık gelir (₺)</label><input type="number" id="budgetIncome" min="0" value="40000"></div><div class="field"><label for="budgetFixed">Sabit giderler (₺)</label><input type="number" id="budgetFixed" min="0" value="18000"></div><div class="field"><label for="budgetOther">Diğer giderler (₺)</label><input type="number" id="budgetOther" min="0" value="12000"></div><div class="output-box" id="budgetResult" aria-live="polite"></div></article>
-<article class="card"><h3>Alan ve Dönüm Çevirici</h3><div class="field"><label for="sqmInput">Metrekare (m²)</label><input type="number" id="sqmInput" min="0" value="2500"></div><div class="output-box" id="sqmResult" aria-live="polite"></div><p class="note">1 dönüm = 1.000 m²; 1 hektar = 10.000 m².</p></article>
-</div>
-<div class="note">Kaynaklar: AFAD, MGM, İŞKUR, Resmî Gazete ve ilgili kurumların resmî sayfaları. Portal bağımsızdır. Bağlantılar üçüncü taraf siteleri açar.</div>
-</section>
-<section class="content-block" id="sss">
+        <div class="section-header">
+          <h2 class="section-title">Günlük Yaşam ve Güncel Bilgi Merkezi</h2>
+          <p class="section-subtitle">Resmî kaynaklara hızlı erişim ve ücretsiz hesaplama araçları. Güncel bilgiler ilgili kurumdan alınır.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-tag">Afet ve Güvenlik</div>
+              <h3>Deprem ve Meteorolojik Uyarılar</h3>
+              <p>Resmî deprem listesi ve hava uyarılarına doğrudan erişin.</p>
+            </div>
+            <div class="quick-contact-btns">
+              <a class="btn btn-outline" href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">AFAD Son Depremler</a>
+              <a class="btn btn-outline" href="https://www.mgm.gov.tr/Meteouyari/turkiye.aspx" target="_blank" rel="noopener">MGM Meteorolojik Uyarılar</a>
+              <a class="btn btn-outline" href="https://www.afad.gov.tr/" target="_blank" rel="noopener">AFAD Afet Bilgilendirmeleri</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">İş ve Eğitim</div>
+              <h3>İş İlanları ve Eğitim</h3>
+              <p>İŞKUR açık iş ilanları, eğitim ve resmî duyurular.</p>
+            </div>
+            <div class="quick-contact-btns">
+              <a class="btn btn-outline" href="https://iskur.gov.tr/is-arayan/is-arama/" target="_blank" rel="noopener">Güncel İş İlanları</a>
+              <a class="btn btn-outline" href="https://www.meb.gov.tr/" target="_blank" rel="noopener">MEB Duyuruları</a>
+              <a class="btn btn-outline" href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-tag">Sağlık ve Vatandaş</div>
+              <h3>Sağlık ve Başvurular</h3>
+              <p>Resmî hizmetlere yönlendirme; şifrelerinizi bu portalda paylaşmayın.</p>
+            </div>
+            <div class="quick-contact-btns">
+              <a class="btn btn-outline" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener">MHRS Randevu</a>
+              <a class="btn btn-outline" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">e-Devlet</a>
+              <a class="btn btn-outline" href="https://www.enabiz.gov.tr/" target="_blank" rel="noopener">e-Nabız</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid" style="margin-top: 16px;">
+          <article class="card">
+            <h3>Maaş Zam Hesaplayıcı</h3>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="newSalary">Mevcut maaş (₺)</label>
+              <input type="number" id="newSalary" min="0" value="30000" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="newRaise">Zam oranı (%)</label>
+              <input type="number" id="newRaise" min="-100" value="20" />
+            </div>
+            <div class="output-box" id="salaryResult" aria-live="polite"></div>
+          </article>
+
+          <article class="card">
+            <h3>Aylık Bütçe Hesaplayıcı</h3>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="budgetIncome">Aylık gelir (₺)</label>
+              <input type="number" id="budgetIncome" min="0" value="40000" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="budgetFixed">Sabit giderler (₺)</label>
+              <input type="number" id="budgetFixed" min="0" value="18000" />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="budgetOther">Diğer giderler (₺)</label>
+              <input type="number" id="budgetOther" min="0" value="12000" />
+            </div>
+            <div class="output-box" id="budgetResult" aria-live="polite"></div>
+          </article>
+
+          <article class="card">
+            <h3>Alan ve Dönüm Çevirici</h3>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="sqmInput">Metrekare (m²)</label>
+              <input type="number" id="sqmInput" min="0" value="2500" />
+            </div>
+            <div class="output-box" id="sqmResult" aria-live="polite"></div>
+            <p class="note">1 dönüm = 1.000 m²; 1 hektar = 10.000 m².</p>
+          </article>
+        </div>
+
+        <div class="note">Kaynaklar: AFAD, MGM, İŞKUR, Resmî Gazete ve ilgili kurumların resmî sayfaları. Portal bağımsızdır. Bağlantılar üçüncü taraf siteleri açar.</div>
+      </section>
+
+      <!-- Sıkça Sorulan Sorular -->
+      <section class="content-block" id="sss">
         <div class="section-header">
           <h2 class="section-title">Sıkça Sorulan Sorular (SSS)</h2>
           <p class="section-subtitle">Hizmetlerimiz, siparişler ve Vatandaş Asistanı hakkında merak edilenler</p>
@@ -1284,9 +2248,10 @@
         </div>
       </section>
 
+      <!-- İletişim ve Teklif Talebi -->
       <section class="box" id="iletisim">
         <h2 class="section-title">İletişim ve Teklif Talebi</h2>
-        <p>
+        <p style="font-size: 0.92rem; color: var(--text-secondary);">
           Projelerimiz, doğal ürün siparişleriniz veya anahtar teslim inşaat-tadilat talepleriniz için aşağıdaki kanallardan doğrudan ulaşabilirsiniz.
         </p>
 
@@ -1305,13 +2270,50 @@
           </div>
           <div class="contact-item">
             <span>Hizmet Bölgesi</span>
-            <strong>Düziçi / Osmaniye & Türkiye Geneli</strong>
+            <strong>Düziçi / Osmaniye &amp; Türkiye Geneli</strong>
           </div>
         </div>
       </section>
+
     </main>
 
+    <!-- Sağ Kenar Çubuğu -->
     <aside class="sidebar">
+      <!-- YENİ: Yukarı Doğru Akan Son Dakika & Duyurular Bandı -->
+      <div class="side-card news-ticker-card">
+        <h3 class="side-title" style="display:flex; justify-content:space-between; align-items:center;">
+          <span><span class="live-dot" style="margin-right:6px;"></span>Son Dakika &amp; Duyurular</span>
+          <button type="button" id="newsToggleBtn" class="inline-btn" style="font-size:0.72rem; padding:2px 8px;">Durdur</button>
+        </h3>
+        <div class="vertical-ticker-wrap" id="newsTickerWrap" aria-label="Son dakika haber ve duyuruları">
+          <ul class="vertical-ticker-list" id="newsTickerList">
+            <li class="news-item">
+              <span class="news-badge badge-resmi">Resmî</span>
+              <a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener noreferrer">Günün Resmî Gazete kararları ve yeni yönetmelikler yayımlandı.</a>
+            </li>
+            <li class="news-item">
+              <span class="news-badge badge-acil">AFAD</span>
+              <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">Son depremler ve bölgesel afet bilgilendirmeleri anlık güncelleniyor.</a>
+            </li>
+            <li class="news-item">
+              <span class="news-badge badge-uyari">MGM</span>
+              <a href="https://www.mgm.gov.tr/Meteouyari/turkiye.aspx" target="_blank" rel="noopener noreferrer">Güncel meteorolojik uyarılar ve hava durumu raporlarını kontrol edin.</a>
+            </li>
+            <li class="news-item">
+              <span class="news-badge badge-is">İŞKUR</span>
+              <a href="https://iskur.gov.tr/is-arayan/is-arama/" target="_blank" rel="noopener noreferrer">Kamu ve özel sektör güncel iş ilanları yenilendi.</a>
+            </li>
+            <li class="news-item">
+              <span class="news-badge badge-resmi">KGM</span>
+              <a href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">Günlük karayolları yol durumu bülteni ve kapalı yollar listesi.</a>
+            </li>
+          </ul>
+        </div>
+        <div style="margin-top:8px; font-size:0.72rem; color:var(--muted);">
+          * Üzerine gelince durur. Resmî kaynaklara doğrudan yönlendirir.
+        </div>
+      </div>
+
       <div class="side-card">
         <h3 class="side-title">Piyasa Özeti</h3>
         <table class="market-table">
@@ -1326,8 +2328,8 @@
       </div>
 
       <div class="side-card">
-        <h3 class="side-title">Hızlı Sipariş & Teklif</h3>
-        <p style="font-size: 0.87rem; color: var(--text-secondary);">
+        <h3 class="side-title">Hızlı Sipariş &amp; Teklif</h3>
+        <p style="font-size: 0.84rem; color: var(--text-secondary);">
           Doğal gıda siparişleri veya inşaat-tadilat keşif talepleri için hemen ulaşın:
         </p>
         <div class="quick-contact-btns">
@@ -1339,17 +2341,18 @@
       <div class="side-card">
         <h3 class="side-title">Vatandaş Asistanı Araçları</h3>
         <ul class="side-menu">
-          <li><button type="button" data-open-assistant="doviz"><span>Döviz & Altın Çevirici</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="mesafe"><span>Mesafe, Yol & Kredi</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="metraj"><span>Detaylı Metraj & KDV</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="vakit"><span>Vakit, Hava & Eczane</span> <span>→</span></button></li>
-          <li><button type="button" data-open-assistant="araclar"><span>81 İl Alan Kodu, IBAN & Not</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="doviz"><span>Döviz &amp; Altın Çevirici</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="mesafe"><span>Mesafe, Yol &amp; Kredi</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="metraj"><span>Detaylı Metraj &amp; KDV</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="vakit"><span>Vakit, Hava &amp; Eczane</span> <span>→</span></button></li>
+          <li><button type="button" data-open-assistant="araclar"><span>81 İl Alan Kodu, IBAN &amp; Not</span> <span>→</span></button></li>
         </ul>
       </div>
     </aside>
 
   </div>
 
+  <!-- Vatandaş Asistanı Modal Penceresi -->
   <div class="assistant-overlay" id="assistantModal" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
     <div class="assistant-modal">
       <div class="assistant-header">
@@ -1362,11 +2365,11 @@
 
       <div class="assistant-tabs">
         <button type="button" class="tab-btn active" data-tab-target="baglantilar">Hızlı Erişim</button>
-        <button type="button" class="tab-btn" data-tab-target="doviz">Döviz & Altın</button>
-        <button type="button" class="tab-btn" data-tab-target="mesafe">Mesafe, Yol & Kredi</button>
-        <button type="button" class="tab-btn" data-tab-target="metraj">Detaylı Metraj & KDV</button>
-        <button type="button" class="tab-btn" data-tab-target="vakit">Vakit, Hava & Eczane</button>
-        <button type="button" class="tab-btn" data-tab-target="araclar">81 İl Alan Kodu, IBAN & Not</button>
+        <button type="button" class="tab-btn" data-tab-target="doviz">Döviz &amp; Altın</button>
+        <button type="button" class="tab-btn" data-tab-target="mesafe">Mesafe, Yol &amp; Kredi</button>
+        <button type="button" class="tab-btn" data-tab-target="metraj">Detaylı Metraj &amp; KDV</button>
+        <button type="button" class="tab-btn" data-tab-target="vakit">Vakit, Hava &amp; Eczane</button>
+        <button type="button" class="tab-btn" data-tab-target="araclar">81 İl Alan Kodu, IBAN &amp; Not</button>
       </div>
 
       <div class="assistant-body">
@@ -1406,17 +2409,17 @@
             </a>
           </div>
           <div class="disclaimer">
-            <strong>Yasal Bilgilendirme:</strong> Vatandaş Asistanı, Mustafa Kalaycı tarafından hazırlanan bağımsız ve ücretsiz bir kişisel yardımcı araçtır. Hiçbir resmi devlet kurumuyla kurumsal bağı veya temsil yetkisi yoktur; yalnızca ilgili kurumların halka açık resmi web sitelerine hızlı yönlendirme sağlar.
+            <strong>Yasal Bilgilendirme:</strong> Vatandaş Asistanı, Mustafa Kalaycı tarafından hazırlanan bağımsız ve ücretsiz bir kişisel yardımcı araçtır. Hiçbir resmi devlet kurumuyla kurumsal bağı veya temsil yetkisi yoktur.
           </div>
         </div>
 
         <div class="tab-content" id="panel-doviz">
           <div class="tool-panel">
-            <h3>Döviz & Altın Çevirici</h3>
+            <h3>Döviz &amp; Altın Çevirici</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="cMiktar">Tutar Giriniz</label>
-                <input type="number" id="cMiktar" value="100" min="0" step="any">
+                <input type="number" id="cMiktar" value="100" min="0" step="any" />
               </div>
               <div class="field">
                 <label for="cBirim">Birim Seçiniz</label>
@@ -1436,46 +2439,49 @@
 
         <div class="tab-content" id="panel-mesafe">
           <div class="tool-panel">
-            <h3>İller Arası Mesafe, Yol Süresi & Yakıt Maliyeti</h3>
+            <h3>İller Arası Mesafe, Yol Süresi &amp; Yakıt Maliyeti</h3>
             <div class="tool-inputs">
-                <div class="field"><label for="routeFromProvince">Çıkış ili</label><select id="routeFromProvince"><option>İller yükleniyor...</option></select></div>
-                <div class="field"><label for="routeFromDistrict">Çıkış ilçesi</label><select id="routeFromDistrict"><option>Önce il seçin</option></select></div>
-                <div class="field"><label for="routeToProvince">Varış ili</label><select id="routeToProvince"><option>İller yükleniyor...</option></select></div>
-                <div class="field"><label for="routeToDistrict">Varış ilçesi</label><select id="routeToDistrict"><option>Önce il seçin</option></select></div>
-                <div class="field"><label>Yol tarifi</label><a class="btn btn-outline" id="routeMap" href="https://www.google.com/maps" target="_blank" rel="noopener">Google Haritalar'da rotayı aç</a></div>
-                <div class="field"><button type="button" class="btn btn-primary" id="routeCalculate">Mesafeyi otomatik hesapla</button></div>
-                <div class="field"><output id="routeResult" aria-live="polite">İki ilçe seçin, yol mesafesi otomatik hesaplanacaktır.</output></div>
-                <div class="field"><small id="routeStatus" aria-live="polite">İl ve ilçe listesi internet üzerinden yüklenir. Yol mesafesini haritada görüp km alanına yazın.</small></div>
+              <div class="field"><label for="routeFromProvince">Çıkış ili</label><select id="routeFromProvince"><option>İller yükleniyor...</option></select></div>
+              <div class="field"><label for="routeFromDistrict">Çıkış ilçesi</label><select id="routeFromDistrict"><option>Önce il seçin</option></select></div>
+              <div class="field"><label for="routeToProvince">Varış ili</label><select id="routeToProvince"><option>İller yükleniyor...</option></select></div>
+              <div class="field"><label for="routeToDistrict">Varış ilçesi</label><select id="routeToDistrict"><option>Önce il seçin</option></select></div>
+              <div class="field"><label>Yol tarifi</label><a class="btn btn-outline" id="routeMap" href="https://www.google.com/maps" target="_blank" rel="noopener">Google Haritalar'da aç</a></div>
+              <div class="field"><label>Otomatik Rota</label><button type="button" class="btn btn-primary" id="routeCalculate">Mesafeyi hesapla</button></div>
+            </div>
+            <div class="output-box" id="routeResult" aria-live="polite" style="margin-bottom:10px;">İki ilçe seçin, yol mesafesi otomatik hesaplanacaktır.</div>
+            <small id="routeStatus" style="display:block; color:var(--muted); margin-bottom:12px;" aria-live="polite">İl ve ilçe listesi internet üzerinden yüklenir.</small>
+
+            <div class="tool-inputs">
               <div class="field">
                 <label for="yMesafe">Mesafe (km)</label>
-                <input type="number" id="yMesafe" value="110" min="1" step="1">
+                <input type="number" id="yMesafe" value="110" min="1" step="1" />
               </div>
               <div class="field">
                 <label for="yTuketim">100 km Ort. Tüketim (lt)</label>
-                <input type="number" id="yTuketim" value="7.5" min="0.5" step="0.1">
+                <input type="number" id="yTuketim" value="7.5" min="0.5" step="0.1" />
               </div>
               <div class="field">
                 <label for="yFiyat">Yakıt Litre Fiyatı (₺)</label>
-                <input type="number" id="yFiyat" value="44.50" min="1" step="0.1">
+                <input type="number" id="yFiyat" value="44.50" min="1" step="0.1" />
               </div>
             </div>
             <div class="output-box" id="ySonuc"></div>
           </div>
 
           <div class="tool-panel">
-            <h3>Kredi & Taksit Hesaplayıcı</h3>
+            <h3>Kredi &amp; Taksit Hesaplayıcı</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="krTutar">Ana Tutar (₺)</label>
-                <input type="number" id="krTutar" value="100000" min="100" step="500">
+                <input type="number" id="krTutar" value="100000" min="100" step="500" />
               </div>
               <div class="field">
                 <label for="krVade">Vade (Ay)</label>
-                <input type="number" id="krVade" value="12" min="1" max="120" step="1">
+                <input type="number" id="krVade" value="12" min="1" max="120" step="1" />
               </div>
               <div class="field">
                 <label for="krOran">Aylık Faiz / Vade Farkı (%)</label>
-                <input type="number" id="krOran" value="3.5" min="0" max="50" step="0.1">
+                <input type="number" id="krOran" value="3.5" min="0" max="50" step="0.1" />
               </div>
             </div>
             <div class="output-box" id="krSonuc"></div>
@@ -1484,15 +2490,15 @@
 
         <div class="tab-content" id="panel-metraj">
           <div class="tool-panel">
-            <h3>Detaylı İnşaat & Tadilat Metraj Hesaplayıcı</h3>
+            <h3>Detaylı İnşaat &amp; Tadilat Metraj Hesaplayıcı</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="mEn">En / Uzunluk (m)</label>
-                <input type="number" id="mEn" value="5" min="0.1" step="0.1">
+                <input type="number" id="mEn" value="5" min="0.1" step="0.1" />
               </div>
               <div class="field">
                 <label for="mBoy">Boy / Yükseklik (m)</label>
-                <input type="number" id="mBoy" value="3" min="0.1" step="0.1">
+                <input type="number" id="mBoy" value="3" min="0.1" step="0.1" />
               </div>
               <div class="field">
                 <label for="mTur">Uygulama Türü</label>
@@ -1514,7 +2520,7 @@
             <div class="tool-inputs">
               <div class="field">
                 <label for="kTutar">Tutar (₺)</label>
-                <input type="number" id="kTutar" value="1000" min="0" step="any">
+                <input type="number" id="kTutar" value="1000" min="0" step="any" />
               </div>
               <div class="field">
                 <label for="kOran">KDV Oranı</label>
@@ -1538,19 +2544,28 @@
 
         <div class="tab-content" id="panel-vakit">
           <div class="tool-panel">
-            <h3>Şehir Bazlı Namaz Vakitleri, Hava Durumu & Nöbetçi Eczane Hızlı Erişim</h3>
-              <div class="tool-inputs"><div class="field"><label for="sehirSec">İl veya ilçe yazın</label><input id="sehirSec" value="Düziçi" placeholder="Örn. Düziçi, Ankara, İskenderun"></div><div class="field"><label for="sehirYenile">Canlı bilgileri getir</label><button class="btn btn-primary" type="button" id="sehirYenile">Vakit ve hava durumunu göster</button></div></div>
-              <div class="output-box" id="sehirCanli" aria-live="polite">Konum yazıp butona basın. Namaz vakitleri ve hava durumu internet bağlantısı gerektirir.</div>
+            <h3>Şehir Bazlı Namaz Vakitleri, Hava Durumu &amp; Nöbetçi Eczane Hızlı Erişim</h3>
+            <div class="tool-inputs">
+              <div class="field">
+                <label for="sehirSec">İl veya ilçe yazın</label>
+                <input id="sehirSec" value="Düziçi" placeholder="Örn. Düziçi, Ankara, İskenderun" />
+              </div>
+              <div class="field">
+                <label>Canlı bilgileri getir</label>
+                <button class="btn btn-primary" type="button" id="sehirYenile">Vakit ve hava durumunu göster</button>
+              </div>
+            </div>
+            <div class="output-box" id="sehirCanli" aria-live="polite" style="margin-bottom:12px;">Konum yazıp butona basın. Namaz vakitleri ve hava durumu internet bağlantısı gerektirir.</div>
             <div class="links-grid" id="sehirBaglantilari"></div>
           </div>
         </div>
 
         <div class="tab-content" id="panel-araclar">
           <div class="tool-panel">
-            <h3>81 İl Alan Kodları, Acil Hatlar & Meşhur Ürünler Rehberi (01 Adana – 81 Düzce)</h3>
+            <h3>81 İl Alan Kodları, Acil Hatlar &amp; Meşhur Ürünler Rehberi (01 Adana – 81 Düzce)</h3>
             <div class="field">
               <label for="rAra">İl Adı, İlçe, Plaka, Alan Kodu veya Meşhur Ürün Ara (Örn: Osmaniye, Düziçi, 328, 80, Kebap, Kayısı)</label>
-              <input type="text" id="rAra" placeholder="İl adı, ilçe, plaka (01-81), alan kodu veya meşhur ürün yazınız...">
+              <input type="text" id="rAra" placeholder="İl adı, ilçe, plaka (01-81), alan kodu veya meşhur ürün yazınız..." />
             </div>
             <div class="table-scroll">
               <table class="info-table">
@@ -1559,7 +2574,7 @@
                     <th style="width: 72px;">Plaka</th>
                     <th style="width: 170px;">İl / Kurum</th>
                     <th style="width: 145px;">Alan Kodu / No</th>
-                    <th>Kapsam (İl & İlçeler) & Meşhur Özellikleri</th>
+                    <th>Kapsam (İl &amp; İlçeler) &amp; Meşhur Özellikleri</th>
                   </tr>
                 </thead>
                 <tbody id="rTablo"></tbody>
@@ -1568,11 +2583,11 @@
           </div>
 
           <div class="tool-panel">
-            <h3>IBAN Format Kontrolü</h3>
+            <h3>IBAN Format Kontrolü (Mod-97 Doğrulamalı)</h3>
             <div class="tool-inputs">
               <div class="field">
                 <label for="ibanGiris">TR IBAN Numarası</label>
-                <input type="text" id="ibanGiris" placeholder="TR00 0000 0000 0000 0000 0000 00">
+                <input type="text" id="ibanGiris" placeholder="TR00 0000 0000 0000 0000 0000 00" />
               </div>
             </div>
             <div class="output-box" id="ibanSonuc"></div>
@@ -1590,21 +2605,70 @@
     </div>
   </div>
 
+  <!-- En Alt Telif Hakkı Footer -->
   <footer class="site-footer" id="telif-alani">
-    © Copyright 2026 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR
+    <span class="notranslate">© Copyright 2027 MUSTAFA KALAYCI TÜM HAKKI SAKLIDIR</span>
+    <small>Düziçi / Osmaniye &amp; Türkiye Geneli • Kurumsal Portfolyo &amp; Bağımsız Vatandaş Asistanı</small>
   </footer>
 
+  <!-- Hızlı Sipariş & Teklif Modalı -->
+  <div class="assistant-overlay" id="quickQuoteModal" role="dialog" aria-modal="true" aria-labelledby="quickQuoteTitle">
+    <div class="assistant-modal" style="max-width:560px;">
+      <div class="assistant-header">
+        <div>
+          <h2 id="quickQuoteTitle">Hızlı Sipariş &amp; Teklif Talebi</h2>
+          <p>Doğal gıda siparişi veya inşaat-tadilat keşif özetini WhatsApp'a aktarın</p>
+        </div>
+        <button type="button" class="assistant-close" id="closeQuickQuoteBtn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="assistant-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="qqName">Ad Soyad</label>
+            <input type="text" id="qqName" placeholder="Adınız Soyadınız" />
+          </div>
+          <div class="field">
+            <label for="qqTopic">Konu</label>
+            <select id="qqTopic">
+              <option value="Doğal Gıda Siparişi (Pekmez / Tahin / Bal)">Doğal Gıda Siparişi</option>
+              <option value="100 kg+ Toptan Peşin Teklif">100 kg+ Toptan Peşin Teklif</option>
+              <option value="Anahtar Teslim İnşaat & Tadilat">İnşaat &amp; Tadilat Keşfi</option>
+              <option value="Dijital Araç / Proje Talebi">Dijital Araç Talebi</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="qqNote">Detay / Miktar / Konum</label>
+          <textarea id="qqNote" rows="3" placeholder="Örn: Düziçi merkez için 25 m² laminat parke veya 10 kg doğal pekmez..."></textarea>
+        </div>
+        <div class="hero-actions" style="justify-content:flex-start;">
+          <button type="button" id="qqSendWhatsapp" class="btn btn-whatsapp">WhatsApp ile Gönder</button>
+          <button type="button" id="qqCopyText" class="btn btn-outline">Metni Kopyala</button>
+          <span class="copy-feedback" id="qqFeedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Translate Güvenli Başlatma -->
   <script>
     function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: "tr",
-        autoDisplay: false,
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, "google_translate_element");
+      try {
+        if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+          new window.google.translate.TranslateElement({
+            pageLanguage: "tr",
+            autoDisplay: false,
+            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+          }, "google_translate_element");
+        }
+      } catch (e) {
+        console.warn("Google Translate yüklenemedi:", e);
+      }
     }
   </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
+  <!-- Ana Uygulama Scriptleri -->
   <script>
     (function () {
       const kurDegerleri = {
@@ -1623,17 +2687,15 @@
         try {
           const kayit = JSON.parse(localStorage.getItem(KUR_CACHE_KEY));
           if (!kayit || !kayit.rates) return;
-
           Object.keys(kurDegerleri).forEach(function (kod) {
             if (typeof kayit.rates[kod] === 'number' && kayit.rates[kod] > 0) {
               kurDegerleri[kod] = kayit.rates[kod];
             }
           });
-
           if (kayit.updatedAt) {
             kurGuncellemeDurumunuGoster(new Date(kayit.updatedAt));
           }
-        } catch (error) {}
+        } catch (e) {}
       }
 
       function kurDegerleriniKaydet(updatedAt) {
@@ -1642,16 +2704,13 @@
             updatedAt: updatedAt.toISOString(),
             rates: Object.assign({}, kurDegerleri)
           }));
-        } catch (error) {}
+        } catch (e) {}
       }
 
       function kurGuncellemeDurumunuGoster(tarih) {
         const durum = document.getElementById('marketUpdateStatus');
         if (!durum || !(tarih instanceof Date) || Number.isNaN(tarih.getTime())) return;
-        durum.textContent = tarih.toLocaleTimeString('tr-TR', {
-          hour: '2-digit',
-          minute: '2-digit'
-        });
+        durum.textContent = tarih.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
         durum.title = 'Son güncelleme: ' + tarih.toLocaleString('tr-TR');
       }
 
@@ -1744,10 +2803,7 @@
       ];
 
       function sayiBicimle(sayi) {
-        return Number(sayi || 0).toLocaleString('tr-TR', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
+        return Number(sayi || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function turkceKucult(metin) {
@@ -1758,17 +2814,11 @@
         const a = document.getElementById('tickerListA');
         const b = document.getElementById('tickerListB');
         if (!a || !b) return;
-
         Object.keys(kurDegerleri).forEach(function (kod) {
           const tekst = sayiBicimle(kurDegerleri[kod]) + ' ₺';
-          a.querySelectorAll('[data-k="' + kod + '"]').forEach(function (el) {
-            el.textContent = tekst;
-          });
-          document.querySelectorAll('[data-side="' + kod + '"]').forEach(function (el) {
-            el.textContent = tekst;
-          });
+          a.querySelectorAll('[data-k="' + kod + '"]').forEach(function (el) { el.textContent = tekst; });
+          document.querySelectorAll('[data-side="' + kod + '"]').forEach(function (el) { el.textContent = tekst; });
         });
-
         b.innerHTML = a.innerHTML;
       }
 
@@ -1776,11 +2826,9 @@
         const hedef = sekmeAdi || 'baglantilar';
         const modal = document.getElementById('assistantModal');
         if (!modal) return;
-
         modal.querySelectorAll('.tab-btn').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-tab-target') === hedef);
         });
-
         modal.querySelectorAll('.tab-content').forEach(function (panel) {
           panel.classList.toggle('active', panel.id === 'panel-' + hedef);
         });
@@ -1791,11 +2839,9 @@
         const birimEl = document.getElementById('cBirim');
         const sonucEl = document.getElementById('cSonuc');
         if (!miktarEl || !birimEl || !sonucEl) return;
-
         const miktar = parseFloat(miktarEl.value) || 0;
         const birim = birimEl.value;
         const tlTutar = birim === 'TRY' ? miktar : miktar * (kurDegerleri[birim] || 1);
-
         sonucEl.innerHTML =
           '<strong>' + sayiBicimle(miktar) + ' ' + birim + '</strong> Karşılığı:<br>' +
           '• Türk Lirası: <strong>' + sayiBicimle(tlTutar) + ' ₺</strong> &nbsp;|&nbsp; ' +
@@ -1810,16 +2856,13 @@
         const fiyatEl = document.getElementById('yFiyat');
         const sonucEl = document.getElementById('ySonuc');
         if (!mesafeEl || !tuketimEl || !fiyatEl || !sonucEl) return;
-
         const mesafe = parseFloat(mesafeEl.value) || 0;
         const tuketim = parseFloat(tuketimEl.value) || 0;
         const fiyat = parseFloat(fiyatEl.value) || 0;
-
         const toplamLitre = (mesafe / 100) * tuketim;
         const toplamTutar = toplamLitre * fiyat;
         const kmBasi = mesafe > 0 ? toplamTutar / mesafe : 0;
         const tahminiSaat = (mesafe / 80).toFixed(1);
-
         sonucEl.innerHTML =
           '• Mesafe: <strong>' + mesafe + ' km</strong> &nbsp;|&nbsp; Tahmini Sürüş: <strong>~' + tahminiSaat + ' saat</strong> (80 km/s ort.)<br>' +
           '• Tahmini Yakıt: <strong>' + sayiBicimle(toplamLitre) + ' Litre</strong> &nbsp;|&nbsp; ' +
@@ -1832,20 +2875,11 @@
         const oranEl = document.getElementById('krOran');
         const sonucEl = document.getElementById('krSonuc');
         if (!tutarEl || !vadeEl || !oranEl || !sonucEl) return;
-
         const tutar = parseFloat(tutarEl.value) || 0;
         const vade = Math.max(1, parseInt(vadeEl.value, 10) || 1);
         const r = (parseFloat(oranEl.value) || 0) / 100;
-
-        let aylikTaksit = 0;
-        if (r === 0) {
-          aylikTaksit = tutar / vade;
-        } else {
-          const carpan = Math.pow(1 + r, vade);
-          aylikTaksit = (tutar * r * carpan) / (carpan - 1);
-        }
+        const aylikTaksit = r === 0 ? tutar / vade : (tutar * r * Math.pow(1 + r, vade)) / (Math.pow(1 + r, vade) - 1);
         const toplamOdeme = aylikTaksit * vade;
-
         sonucEl.innerHTML =
           '• Aylık Taksit Tutarı: <strong>' + sayiBicimle(aylikTaksit) + ' ₺</strong> (' + vade + ' ay)<br>' +
           '• Toplam Geri Ödeme: <strong>' + sayiBicimle(toplamOdeme) + ' ₺</strong> &nbsp;|&nbsp; ' +
@@ -1858,48 +2892,24 @@
         const turEl = document.getElementById('mTur');
         const sonucEl = document.getElementById('mSonuc');
         if (!enEl || !boyEl || !turEl || !sonucEl) return;
-
         const en = parseFloat(enEl.value) || 0;
         const boy = parseFloat(boyEl.value) || 0;
         const tur = turEl.value;
         const alan = en * boy;
-
         if (tur === 'duvar') {
-          const briket = Math.ceil(alan * 12.5);
-          const cimento = Math.ceil(alan * 0.35);
-          const kum = (alan * 0.04).toFixed(2);
-          sonucEl.innerHTML =
-            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
-            '• Tahmini Briket: <strong>~' + briket + ' Adet</strong> &nbsp;|&nbsp; ' +
-            '• Çimento: <strong>~' + cimento + ' Torba (50 kg)</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
+          sonucEl.innerHTML = '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>• Tahmini Briket: <strong>~' + Math.ceil(alan * 12.5) + ' Adet</strong> &nbsp;|&nbsp; Çimento: <strong>~' + Math.ceil(alan * 0.35) + ' Torba (50 kg)</strong> &nbsp;|&nbsp; Kum: <strong>~' + (alan * 0.04).toFixed(2) + ' m³</strong>';
         } else if (tur === 'parke') {
           const fireli = alan * 1.05;
-          const paket = Math.ceil(fireli / 2.22);
-          sonucEl.innerHTML =
-            '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
-            '• Tahmini Laminat Parke: <strong>' + paket + ' Paket</strong> (2,22 m²/paket)';
+          sonucEl.innerHTML = '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>• Tahmini Laminat Parke: <strong>' + Math.ceil(fireli / 2.22) + ' Paket</strong> (2,22 m²/paket)';
         } else if (tur === 'seramik') {
           const fireli = alan * 1.08;
-          const kutu = Math.ceil(fireli / 1.44);
-          sonucEl.innerHTML =
-            '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%8 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>' +
-            '• Tahmini Seramik/Fayans: <strong>' + kutu + ' Kutu</strong> (1,44 m²/kutu baz alınmıştır)';
+          sonucEl.innerHTML = '<strong>Net Alan: ' + alan.toFixed(2) + ' m²</strong> (%8 Fireli: <strong>' + fireli.toFixed(2) + ' m²</strong>)<br>• Tahmini Seramik/Fayans: <strong>' + Math.ceil(fireli / 1.44) + ' Kutu</strong> (1,44 m²/kutu baz alınmıştır)';
         } else if (tur === 'sap') {
-          const cimento = Math.ceil(alan * 0.45);
-          const kum = (alan * 0.06).toFixed(2);
-          sonucEl.innerHTML =
-            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>' +
-            '• Tahmini Çimento: <strong>~' + cimento + ' Torba</strong> &nbsp;|&nbsp; Kum: <strong>~' + kum + ' m³</strong>';
+          sonucEl.innerHTML = '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong><br>• Tahmini Çimento: <strong>~' + Math.ceil(alan * 0.45) + ' Torba</strong> &nbsp;|&nbsp; Kum: <strong>~' + (alan * 0.06).toFixed(2) + ' m³</strong>';
         } else if (tur === 'panel') {
-          const adet = Math.ceil((alan * 1.05) / 1.65);
-          sonucEl.innerHTML =
-            '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fire Dahil)<br>' +
-            '• Tahmini Panel / Lambri: <strong>~' + adet + ' Adet</strong> (60×275 cm ≈ 1,65 m²/adet)';
+          sonucEl.innerHTML = '<strong>Toplam Alan: ' + alan.toFixed(2) + ' m²</strong> (%5 Fire Dahil)<br>• Tahmini Panel / Lambri: <strong>~' + Math.ceil((alan * 1.05) / 1.65) + ' Adet</strong> (60×275 cm ≈ 1,65 m²/adet)';
         } else {
-          const litre = (alan / 7.5).toFixed(1);
-          sonucEl.innerHTML =
-            '<strong>Toplam Yüzey: ' + alan.toFixed(2) + ' m²</strong><br>' +
-            '• 2 Kat İçin Tahmini Boya: <strong>~' + litre + ' Litre</strong>';
+          sonucEl.innerHTML = '<strong>Toplam Yüzey: ' + alan.toFixed(2) + ' m²</strong><br>• 2 Kat İçin Tahmini Boya: <strong>~' + (alan / 7.5).toFixed(1) + ' Litre</strong>';
         }
       }
 
@@ -1909,81 +2919,59 @@
         const tipEl = document.getElementById('kTip');
         const sonucEl = document.getElementById('kSonuc');
         if (!tutarEl || !oranEl || !tipEl || !sonucEl) return;
-
         const tutar = parseFloat(tutarEl.value) || 0;
         const oran = Number.isFinite(Number(oranEl.value)) ? Number(oranEl.value) : 0.2;
         const tip = tipEl.value;
         let net = 0, kdv = 0, toplam = 0;
-
         if (tip === 'haric') {
-          net = tutar;
-          kdv = tutar * oran;
-          toplam = net + kdv;
+          net = tutar; kdv = tutar * oran; toplam = net + kdv;
         } else {
-          toplam = tutar;
-          net = tutar / (1 + oran);
-          kdv = toplam - net;
+          toplam = tutar; net = tutar / (1 + oran); kdv = toplam - net;
         }
-
         sonucEl.innerHTML =
           '• KDV Hariç Net: <strong>' + sayiBicimle(net) + ' ₺</strong> &nbsp;|&nbsp; ' +
           '• KDV (%' + Math.round(oran * 100) + '): <strong>' + sayiBicimle(kdv) + ' ₺</strong> &nbsp;|&nbsp; ' +
           '• Genel Toplam: <strong>' + sayiBicimle(toplam) + ' ₺</strong>';
       }
 
-        function sehirBaglantilariniGuncelle() { /* Canlı panel ayrı modül tarafından yönetilir. */ }
       function ibanKontrolEt() {
         const girisEl = document.getElementById('ibanGiris');
         const sonucEl = document.getElementById('ibanSonuc');
         if (!girisEl || !sonucEl) return;
-
         const temiz = (girisEl.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
         if (!temiz) {
           sonucEl.innerHTML = 'Kontrol için <strong>TR</strong> ile başlayan 26 haneli IBAN giriniz.';
           return;
         }
         const gecerliYapida = /^TR\d{24}$/.test(temiz);
-          let kalan = 0;
-          if (gecerliYapida) {
-            const yeniden = temiz.slice(4) + temiz.slice(0,4);
-            for (const ch of yeniden) {
-              const parca = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0)-55) : ch;
-              for (const digit of parca) kalan = (kalan * 10 + Number(digit)) % 97;
-            }
+        let kalan = 0;
+        if (gecerliYapida) {
+          const yeniden = temiz.slice(4) + temiz.slice(0, 4);
+          for (const ch of yeniden) {
+            const parca = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch;
+            for (const digit of parca) kalan = (kalan * 10 + Number(digit)) % 97;
           }
-          const gecerli = gecerliYapida && kalan === 1;
+        }
+        const gecerli = gecerliYapida && kalan === 1;
         const gruplu = temiz.match(/.{1,4}/g).join(' ');
-
         sonucEl.innerHTML = gecerli
-          ? '• Biçim: <strong>IBAN biçimi ve kontrol basamakları geçerli</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
-          : '• Biçim: <strong>Geçersiz IBAN (biçim veya kontrol basamakları)</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
+          ? '• Biçim: <strong>IBAN biçimi ve Mod-97 kontrol basamakları geçerli</strong><br>• Düzenli Görünüm: <strong>' + gruplu + '</strong>'
+          : '• Biçim: <strong>Geçersiz IBAN</strong> (TR + 24 rakam olmalıdır; mevcut uzunluk: ' + temiz.length + ')';
       }
 
       function rehberFiltrele() {
         const inputEl = document.getElementById('rAra');
         const tbody = document.getElementById('rTablo');
         if (!inputEl || !tbody) return;
-
         const q = turkceKucult(inputEl.value);
         const liste = rehberKayitlari.filter(function (x) {
           if (!q) return true;
-          const birlesik = turkceKucult(x.plaka + ' ' + x.ad + ' ' + x.kod + ' ' + x.detay);
-          return birlesik.indexOf(q) !== -1;
+          return turkceKucult(x.plaka + ' ' + x.ad + ' ' + x.kod + ' ' + x.detay).indexOf(q) !== -1;
         });
-
-        tbody.innerHTML = liste
-          .map(function (x) {
-            const badgeSinif = x.acil ? 'badge-plaka badge-acil' : 'badge-plaka';
-            return (
-              '<tr>' +
-                '<td><span class="' + badgeSinif + '">' + x.plaka + '</span></td>' +
-                '<td><strong>' + x.ad + '</strong></td>' +
-                '<td><strong>' + x.kod + '</strong></td>' +
-                '<td>' + x.detay + '</td>' +
-              '</tr>'
-            );
-          })
-          .join('');
+        tbody.innerHTML = liste.map(function (x) {
+          const badgeSinif = x.acil ? 'badge-plaka badge-acil' : 'badge-plaka';
+          return '<tr><td><span class="' + badgeSinif + '">' + x.plaka + '</span></td><td><strong>' + x.ad + '</strong></td><td><strong>' + x.kod + '</strong></td><td>' + x.detay + '</td></tr>';
+        }).join('');
       }
 
       function notDefteriYukle() {
@@ -1998,9 +2986,7 @@
       function notDefteriKaydet() {
         const el = document.getElementById('notDefteri');
         if (!el) return;
-        try {
-          localStorage.setItem('mk_vatandas_notlar', el.value);
-        } catch (e) {}
+        try { localStorage.setItem('mk_vatandas_notlar', el.value); } catch (e) {}
       }
 
       function tumHesaplariYenile() {
@@ -2009,7 +2995,6 @@
         krediHesapla();
         metrajHesapla();
         kdvHesapla();
-        sehirBaglantilariniGuncelle();
         ibanKontrolEt();
         rehberFiltrele();
       }
@@ -2044,6 +3029,20 @@
           return;
         }
 
+        const liveTabBtn = target.closest ? target.closest('.live-tab-btn[data-live-tab]') : null;
+        if (liveTabBtn) {
+          const hedef = liveTabBtn.getAttribute('data-live-tab');
+          document.querySelectorAll('.live-tab-btn').forEach(function (b) {
+            const aktif = b === liveTabBtn;
+            b.classList.toggle('active', aktif);
+            b.setAttribute('aria-selected', String(aktif));
+          });
+          document.querySelectorAll('.live-tab-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === 'live-panel-' + hedef);
+          });
+          return;
+        }
+
         const openTrigger = target.closest ? target.closest('[data-open-assistant]') : null;
         if (openTrigger) {
           e.preventDefault();
@@ -2066,31 +3065,16 @@
         }
 
         const modal = document.getElementById('assistantModal');
-        if (modal && e.target === modal) {
-          asistaniKapat();
-        }
+        if (modal && e.target === modal) asistaniKapat();
       });
 
-      document.addEventListener('change', function (e) {
-        if (false && e.target && e.target.id === 'rotaSec') {
-          const parca = String(e.target.value || '').split('|');
-          const mesafeEl = document.getElementById('yMesafe');
-          if (mesafeEl && parca[0]) mesafeEl.value = parca[0];
-        }
-        tumHesaplariYenile();
-      });
-
+      document.addEventListener('change', tumHesaplariYenile);
       document.addEventListener('input', function (e) {
-        if (e.target && e.target.id === 'notDefteri') {
-          notDefteriKaydet();
-        }
+        if (e.target && e.target.id === 'notDefteri') notDefteriKaydet();
         tumHesaplariYenile();
       });
-
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          asistaniKapat();
-        }
+        if (e.key === 'Escape') asistaniKapat();
       });
 
       notDefteriYukle();
@@ -2100,11 +3084,7 @@
 
       function kurlariGuncelle() {
         const durum = document.getElementById('marketUpdateStatus');
-        if (durum) {
-          durum.textContent = 'Güncelleniyor';
-          durum.title = 'Piyasa kurları güncelleniyor';
-        }
-
+        if (durum) durum.textContent = 'Güncelleniyor';
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const zamanAsimi = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
 
@@ -2115,7 +3095,10 @@
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (json) {
             if (zamanAsimi) clearTimeout(zamanAsimi);
-            if (!json || !json.rates || typeof json.rates.TRY !== 'number') { if(durum) durum.textContent='Kur alınamadı'; return; }
+            if (!json || !json.rates || typeof json.rates.TRY !== 'number') {
+              if (durum) durum.textContent = 'Örnek veri';
+              return;
+            }
             const usdTry = json.rates.TRY;
             if (usdTry > 35 && usdTry < 10000) {
               kurDegerleri.USD = usdTry;
@@ -2123,267 +3106,527 @@
               if (json.rates.GBP > 0) kurDegerleri.GBP = usdTry / json.rates.GBP;
               if (json.rates.CHF > 0) kurDegerleri.CHF = usdTry / json.rates.CHF;
               if (json.rates.XAU > 0) {
-                const gramAltin = (usdTry / json.rates.XAU) / 31.1034768;
-                if (gramAltin > 1000) {
-                  kurDegerleri.GA = gramAltin;
-                  kurDegerleri.CA = gramAltin * 1.635;
-                }
+                const ga = (usdTry / json.rates.XAU) / 31.1034768;
+                if (ga > 1000) { kurDegerleri.GA = ga; kurDegerleri.CA = ga * 1.635; }
               }
               if (json.rates.XAG > 0) {
-                const gramGumus = (usdTry / json.rates.XAG) / 31.1034768;
-                if (gramGumus > 10) {
-                  kurDegerleri.GUMUS = gramGumus;
-                }
+                const gg = (usdTry / json.rates.XAG) / 31.1034768;
+                if (gg > 10) kurDegerleri.GUMUS = gg;
               }
-
-              const guncellemeZamani = json.time_last_update_unix ? new Date(json.time_last_update_unix * 1000) : new Date();
+              const gz = json.time_last_update_unix ? new Date(json.time_last_update_unix * 1000) : new Date();
               kurBandiniSenkronizeEt();
               cevirHesapla();
-              kurGuncellemeDurumunuGoster(guncellemeZamani);
-              kurDegerleriniKaydet(guncellemeZamani);
+              kurGuncellemeDurumunuGoster(gz);
+              kurDegerleriniKaydet(gz);
             }
           })
           .catch(function () {
             if (zamanAsimi) clearTimeout(zamanAsimi);
-            if (durum) {
-              durum.textContent = 'Eski veri';
-              durum.title = 'Canlı kur alınamadı; kayıtlı son değerler gösteriliyor';
-            }
+            if (durum) durum.textContent = 'Eski veri';
           });
       }
 
       kurlariGuncelle();
       setInterval(kurlariGuncelle, KUR_YENILEME_MS);
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) kurlariGuncelle();
-      });
-
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        navigator.serviceWorker.register('./service-worker.js').catch(function () {});
-      }
     })();
   </script>
 
-<script>
-    (function(){
-      const input=document.getElementById('mkSearch'), status=document.getElementById('mkSearchStatus');
-      const blocks=[...document.querySelectorAll('main .content-block, main .promo-box, main .box')];
-      const norm=s=>String(s||'').toLocaleLowerCase('tr-TR');
-      function search(){
-        const q=norm(input.value.trim()); let count=0;
-        blocks.forEach(el=>{const show=!q||norm(el.textContent).includes(q);el.hidden=!show;if(show)count++;});
-        status.textContent=q ? count+' bölüm bulundu. Asistan içindeki bağlantılar için Asistanı Aç düğmesini kullanın.' : 'Sayfadaki bölümler ve asistan bağlantıları aranabilir.';
-      }
-      input.addEventListener('input',search);
-      document.getElementById('mkClear').addEventListener('click',()=>{input.value='';search();input.focus();});
-      const theme=document.getElementById('mkTheme');
-      function apply(dark){document.body.classList.toggle('mk-dark',dark);theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'☀️ Açık mod':'🌙 Koyu mod';}
-      try{apply(localStorage.getItem('mk-theme')==='dark');}catch(e){apply(false);}
-      theme.addEventListener('click',()=>{const dark=!document.body.classList.contains('mk-dark');apply(dark);try{localStorage.setItem('mk-theme',dark?'dark':'light');}catch(e){}});
-    })();
-    </script>
+  <!-- Arama & Koyu Mod -->
   <script>
-(function(){
-  const $=id=>document.getElementById(id);
-  const clean=s=>String(s||'').trim();
-  const provinces=[];
-  const addOption=(sel,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;sel.append(o);};
-  function districts(prefix){
-    const p=provinces.find(x=>String(x.id)===$(prefix+'Province').value), sel=$(prefix+'District');
-    sel.replaceChildren(); if(!p){addOption(sel,'İl seçin','');return;}
-    addOption(sel,p.name+' merkez',p.name);
-    (p.districts||[]).forEach(d=>addOption(sel,d.name,d.name));
-    if(p.name==='Osmaniye' && prefix==='routeFrom'){sel.value='Düziçi';}
-    routeLink();
-  }
-  function routeLink(){
-    const place=prefix=>{const p=$(prefix+'Province');return clean($(prefix+'District').value)+', '+clean(p.options[p.selectedIndex]?.textContent)+', Türkiye';};
-    const origin=place('routeFrom'), dest=place('routeTo');
-    $('routeMap').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest)+'&travelmode=driving';
-  }
-  async function loadPlaces(){
-    const status=$('routeStatus');
-    try{
-      const r=await fetch('https://api.turkiyeapi.dev/v1/provinces');if(!r.ok)throw Error('HTTP '+r.status);
-      const j=await r.json();if(!Array.isArray(j.data)||j.data.length<80)throw Error('İl listesi eksik');
-      provinces.push(...j.data);
-      for(const prefix of ['routeFrom','routeTo']){
-        const el=$(prefix+'Province');el.replaceChildren();
-        provinces.forEach(p=>addOption(el,p.name,String(p.id)));
-        el.addEventListener('change',()=>districts(prefix));
-        $(prefix+'District').addEventListener('change',routeLink);
-        const preferred=provinces.find(p=>p.name===(prefix==='routeFrom'?'Osmaniye':'Ankara'));
-        if(preferred)el.value=String(preferred.id);
-        districts(prefix);
+    (function () {
+      const input = document.getElementById('mkSearch');
+      const status = document.getElementById('mkSearchStatus');
+      const blocks = Array.from(document.querySelectorAll('main .content-block, main .promo-box, main .box'));
+      const norm = function (s) { return String(s || '').toLocaleLowerCase('tr-TR'); };
+      function search() {
+        const q = norm(input.value.trim());
+        let count = 0;
+        blocks.forEach(function (el) {
+          const show = !q || norm(el.textContent).includes(q);
+          el.hidden = !show;
+          if (show) count++;
+        });
+        status.textContent = q ? count + ' bölüm bulundu.' : 'Sayfadaki bölümler ve asistan bağlantıları aranabilir.';
       }
-      status.textContent='81 il ve ilçeleri yüklendi. Gerçek yol kilometresi için haritayı açın; km değerini haritadaki mesafeye göre girin.';
-    }catch(e){status.textContent='İl/ilçe listesi alınamadı. İnternet bağlantısını kontrol edip sayfayı yenileyin.';
-      for(const prefix of ['routeFrom','routeTo']){$(prefix+'Province').replaceChildren();addOption($(prefix+'Province'),'Yüklenemedi','');}
-    }
-  }
-  async function getJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
-  async function cityInfo(){
-    const city=clean($('sehirSec').value), box=$('sehirCanli'), links=$('sehirBaglantilari');
-    if(city.length<2){box.textContent='En az 2 harfli il veya ilçe girin.';return;}
-    box.textContent='Konum, hava durumu ve vakit bilgileri alınıyor...';
-    links.replaceChildren();
-    const link=(title,url,description)=>{const a=document.createElement('a');a.className='link-card';a.href=url;a.target='_blank';a.rel='noopener';const b=document.createElement('strong');b.textContent=title;const t=document.createElement('span');t.textContent=description;a.append(b,t);links.append(a);};
-    link('Nöbetçi eczane ara','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(city+' nöbetçi eczane'),'Harita araması; nöbeti eczaneden teyit edin.');
-    link('Resmî namaz vakitleri','https://namazvakitleri.diyanet.gov.tr','Diyanet üzerinden doğrulayın.');
-    link('Resmî meteoroloji','https://www.mgm.gov.tr','MGM hava tahminleri.');
-    try{
-      const geo=await getJSON('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language=tr&countryCode=TR');
-      const place=(geo.results||[]).find(x=>x.country_code==='TR');
-      if(!place)throw Error('Türkiye içinde konum bulunamadı');
-      const lat=place.latitude,lon=place.longitude;
-      const [weather,prayer]=await Promise.allSettled([
-        getJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FIstanbul'),
-        getJSON('https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lon+'&method=13&school=1')
-      ]);
-      const lines=[place.name+' / '+(place.admin1||'Türkiye')];
-      if(weather.status==='fulfilled'&&weather.value.current){const w=weather.value.current;lines.push('Hava: '+w.temperature_2m+' °C | Nem: %'+w.relative_humidity_2m+' | Rüzgâr: '+w.wind_speed_10m+' km/sa');}else lines.push('Hava durumu alınamadı.');
-      if(prayer.status==='fulfilled'&&prayer.value.data?.timings){const t=prayer.value.data.timings;lines.push('Vakitler (hesaplanan): İmsak '+t.Fajr+' | Güneş '+t.Sunrise+' | Öğle '+t.Dhuhr+' | İkindi '+t.Asr+' | Akşam '+t.Maghrib+' | Yatsı '+t.Isha);}
-      else lines.push('Namaz vakitleri alınamadı.');
-      lines.push('Vakitler üçüncü taraf hesaplamasıdır; resmî Diyanet vakitleriyle farklılık gösterebilir.');
-      box.textContent=lines.join(' • ');
-      link('Hava verisi: Open-Meteo','https://open-meteo.com/','Tahmin ve hava verisi kaynağı');
-    }catch(e){box.textContent='Konum veya canlı veri alınamadı: '+e.message+'. Resmî bağlantıları kullanabilirsiniz.';}
-  }
-  $('sehirYenile').addEventListener('click',cityInfo);
-  $('sehirSec').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cityInfo();}});
-  loadPlaces();
-})();
-</script>
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const result=$('routeResult'),button=$('routeCalculate');
- let timer=0,request=0;
- const cache=new Map();
- async function json(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('Servis yanıtı: '+r.status);return await r.json();}finally{clearTimeout(t);}}
- function locationText(prefix){const p=$(prefix+'Province'),d=$(prefix+'District');if(!p||!d||!p.value||!d.value)return null;return {district:d.value,province:p.options[p.selectedIndex].textContent};}
- async function coordinate(loc){
-  const key=loc.district+'|'+loc.province;if(cache.has(key))return cache.get(key);
-  const name=loc.district===loc.province?loc.province:loc.district+', '+loc.province;
-  const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=20&language=tr&countryCode=TR';
-  let data=await json(u);let candidates=data.results||[];
-  if(!candidates.length && loc.district!==loc.province){data=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(loc.district)+'&count=100&language=tr&countryCode=TR');candidates=data.results||[];}
-  const norm=v=>String(v||'').toLocaleLowerCase('tr-TR');
-  const match=candidates.find(x=>norm(x.name)===norm(loc.district)&&norm(x.admin1).includes(norm(loc.province))) || candidates.find(x=>norm(x.name)===norm(loc.district)&&norm(x.admin1)===norm(loc.province));
-  if(!match)throw Error(loc.district+' / '+loc.province+' için doğrulanmış koordinat bulunamadı');
-  const point=[Number(match.longitude),Number(match.latitude)];if(!point.every(Number.isFinite))throw Error('Konum koordinatı geçersiz');
-  cache.set(key,point);return point;
- }
- async function calculate(){
-  const from=locationText('routeFrom'),to=locationText('routeTo');if(!from||!to){result.textContent='Önce çıkış ve varış ilçelerini seçin.';return;}
-  const seq=++request;result.textContent='İlçe konumları ve karayolu güzergâhı hesaplanıyor...';button.disabled=true;
-  try{
-   const a=await coordinate(from),b=await coordinate(to);
-   const url='https://router.project-osrm.org/route/v1/driving/'+a.join(',')+';'+b.join(',')+'?overview=false&steps=false';
-   const data=await json(url);if(data.code!=='Ok'||!data.routes?.length)throw Error('Karayolu güzergâhı bulunamadı');
-   const route=data.routes[0],km=route.distance/1000,hours=route.duration/3600;
-   if(!Number.isFinite(km)||km<0||!Number.isFinite(hours))throw Error('Mesafe verisi geçersiz');
-   if(seq!==request)return;
-   $('yMesafe').value=km.toFixed(1);$('yMesafe').dispatchEvent(new Event('input',{bubbles:true}));
-   result.textContent='Tahmini karayolu mesafesi: '+km.toLocaleString('tr-TR',{maximumFractionDigits:1})+' km | Tahmini yol süresi: '+Math.floor(hours)+' sa '+Math.round((hours%1)*60)+' dk. Trafik ve yol koşulları dahil değildir.';
-  }catch(e){if(seq===request)result.textContent='Otomatik mesafe hesaplanamadı: '+e.message+'. Google Haritalar bağlantısından mesafeyi kontrol edebilirsiniz.';}
-  finally{if(seq===request)button.disabled=false;}
- }
- button.addEventListener('click',calculate);
- for(const id of ['routeFromProvince','routeFromDistrict','routeToProvince','routeToDistrict']){
-  $(id).addEventListener('change',()=>{clearTimeout(timer);result.textContent='Seçim değişti; mesafe yeniden hesaplanıyor...';timer=setTimeout(calculate,900);});
- }
-})();
-</script>
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
- function num(id){const el=$(id),v=Number(el.value);return el.value.trim()!==''&&Number.isFinite(v)&&Math.abs(v)<=1e12?v:null;}
- function calc(){
-  const sal=num('newSalary'),raise=num('newRaise');
-  $('salaryResult').textContent=sal===null||sal<0||raise===null||raise< -100||raise>10000?'Geçerli maaş ve zam oranı girin.':'Yeni maaş: '+fmt(sal*(1+raise/100))+' ₺ | Fark: '+fmt(sal*raise/100)+' ₺';
-  const income=num('budgetIncome'),fixed=num('budgetFixed'),other=num('budgetOther');
-  $('budgetResult').textContent=[income,fixed,other].some(v=>v===null||v<0)?'Geçerli gelir ve gider tutarları girin.':'Kalan bütçe: '+fmt(income-fixed-other)+' ₺ | Gider toplamı: '+fmt(fixed+other)+' ₺';
-  const sqm=num('sqmInput');$('sqmResult').textContent=sqm===null||sqm<0?'Geçerli alan girin.':fmt(sqm/1000)+' dönüm | '+fmt(sqm/10000)+' hektar';
- }
- ['newSalary','newRaise','budgetIncome','budgetFixed','budgetOther','sqmInput'].forEach(id=>$(id).addEventListener('input',calc));calc();
-})();
-</script>
+      input.addEventListener('input', search);
+      document.getElementById('mkClear').addEventListener('click', function () {
+        input.value = ''; search(); input.focus();
+      });
+      const theme = document.getElementById('mkTheme');
+      function apply(dark) {
+        document.body.classList.toggle('mk-dark', dark);
+        theme.setAttribute('aria-pressed', String(dark));
+        theme.textContent = dark ? '☀️ Açık mod' : '🌙 Koyu mod';
+      }
+      try { apply(localStorage.getItem('mk-theme') === 'dark'); } catch (e) { apply(false); }
+      theme.addEventListener('click', function () {
+        const dark = !document.body.classList.contains('mk-dark');
+        apply(dark);
+        try { localStorage.setItem('mk-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+    })();
+  </script>
 
-<section id="canli-veri-merkezi" aria-label="Canlı veri merkezi" style="max-width:1180px;margin:24px auto;padding:22px;border:1px solid #b89548;border-radius:20px;background:linear-gradient(135deg,#fff9e9,#fff);color:#302714;box-shadow:0 8px 25px #0001;font-family:system-ui,sans-serif">
- <h2 style="margin:0 0 8px;color:#765512">📡 Canlı Veri Merkezi</h2>
- <p style="margin:0 0 16px">Bilgiler sayfa açıldığında ve Yenile düğmesiyle internetten alınır. Kaynak ve veri zamanı gösterilir.</p>
- <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px"><label for="liveCity">Hava durumu konumu:</label><input id="liveCity" value="Düziçi, Osmaniye" maxlength="80" style="flex:1;min-width:150px;padding:10px;border:1px solid #a88b52;border-radius:9px;color:#222;background:#fff"><button id="liveRefresh" type="button" style="background:#9b742d;color:#fff;padding:10px 18px;border:0;border-radius:9px;cursor:pointer">🔄 Verileri yenile</button></div>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px">
-  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>🌦️ Hava durumu</h3><div id="liveWeather" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></small></article>
-  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>💱 Döviz kurları (TRY)</h3><div id="liveFx" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter</a> · Referans kur, banka alış/satış fiyatı değildir.</small></article>
-  <article style="border:1px solid #e4d4aa;border-radius:14px;padding:16px;background:#fff"><h3>🚨 Türkiye çevresindeki depremler</h3><div id="liveQuakes" aria-live="polite">Yükleniyor…</div><small>Kaynak: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS</a> · AFAD verisi değildir.</small></article>
- </div><p id="liveUpdated" style="font-size:.82rem;margin:12px 0 0" aria-live="polite"></p>
-</section>
-<script>
-(function(){
- const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:3}),date=t=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'});
- async function json(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
- function fail(id){$(id).textContent='Veri şu anda alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.'}
- async function weather(){try{const q=$('liveCity').value.trim();if(!q){$('liveWeather').textContent='Lütfen bir il veya ilçe yazın.';return}const g=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q.split(',')[0].trim())+'&count=20&language=tr&format=json');const a=g.results||[];const city=a.find(x=>x.country_code==='TR'&&(!q.includes(',')||q.toLocaleLowerCase('tr-TR').includes((x.admin1||'').toLocaleLowerCase('tr-TR'))))||a.find(x=>x.country_code==='TR');if(!city)throw Error('Konum bulunamadı');const w=await json('https://api.open-meteo.com/v1/forecast?latitude='+city.latitude+'&longitude='+city.longitude+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FIstanbul');const c=w.current;if(!c)throw Error('Veri yok');$('liveWeather').replaceChildren();const lines=[city.name+' / '+(city.admin1||'Türkiye'),fmt(c.temperature_2m)+' °C · Nem %'+fmt(c.relative_humidity_2m), 'Rüzgâr: '+fmt(c.wind_speed_10m)+' km/sa', 'Veri zamanı: '+c.time.replace('T',' ')];for(const line of lines){const p=document.createElement('p');p.textContent=line;$('liveWeather').append(p)}}catch(e){fail('liveWeather')}}
- async function fx(){try{const data=await json('https://api.frankfurter.app/latest?from=EUR&to=TRY,USD');if(!data.rates||!Number.isFinite(data.rates.TRY)||!Number.isFinite(data.rates.USD))throw Error('Kur yok');const eur=data.rates.TRY,usd=eur/data.rates.USD;$('liveFx').replaceChildren();for(const line of ['1 EUR = '+fmt(eur)+' TRY','1 USD ≈ '+fmt(usd)+' TRY','Veri tarihi: '+data.date]){const p=document.createElement('p');p.textContent=line;$('liveFx').append(p)}}catch(e){fail('liveFx')}}
- async function quake(){try{const since=new Date(Date.now()-7*86400000).toISOString().slice(0,10);const url='https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime='+since+'&minlatitude=35&maxlatitude=43&minlongitude=25&maxlongitude=46&orderby=time&limit=10';const data=await json(url);$('liveQuakes').replaceChildren();const a=data.features||[];if(!a.length){$('liveQuakes').textContent='Son 7 gün için listelenecek kayıt bulunamadı.';return}for(const f of a.slice(0,7)){const p=document.createElement('p');p.style.borderBottom='1px solid #eee';p.style.paddingBottom='7px';const mag=Number(f.properties.mag);p.textContent=(Number.isFinite(mag)?'M '+fmt(mag):'M ?')+' · '+(f.properties.place||'Konum belirtilmemiş')+' · '+date(f.properties.time);$('liveQuakes').append(p)}}catch(e){fail('liveQuakes')}}
- async function refresh(){const b=$('liveRefresh');b.disabled=true;b.textContent='Yükleniyor…';await Promise.allSettled([weather(),fx(),quake()]);b.disabled=false;b.textContent='🔄 Verileri yenile';$('liveUpdated').textContent='Son sorgulama: '+date(Date.now())+' (verilerin kaynağa ait zamanları ayrı gösterilir).'}
- $('liveRefresh').addEventListener('click',refresh);$('liveCity').addEventListener('keydown',e=>{if(e.key==='Enter')refresh()});refresh();
-})();
-</script>
+  <!-- İl/İlçe Rota, Otomatik Mesafe & Günlük Hesaplayıcılar -->
+  <script>
+    (function () {
+      const $ = function (id) { return document.getElementById(id); };
+      const clean = function (s) { return String(s || '').trim(); };
+      const provinces = [];
+      const addOption = function (sel, text, value) {
+        const o = document.createElement('option');
+        o.textContent = text; o.value = value; sel.append(o);
+      };
 
-<section id="eczaneCanli" style="max-width:1180px;margin:20px auto;padding:22px;background:#fffaf0;color:#332915;border:1px solid #b89548;border-radius:18px;font-family:system-ui,sans-serif">
-<h2 style="color:#765512">💊 Canlı Nöbetçi Eczaneler</h2>
-<p>İl ve ilçenizi yazın. Eczane adı, adresi, telefonu ve yol tarifini portal içinde görüntüleyin.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><label>İl <input id="eczaneIl" value="Osmaniye" style="padding:9px;border:1px solid #aa945e;border-radius:7px"></label><label>İlçe <input id="eczaneIlce" value="Düziçi" style="padding:9px;border:1px solid #aa945e;border-radius:7px"></label><button type="button" id="eczaneAra" style="background:#94712f;color:white;border:0;border-radius:8px;padding:10px 18px">Nöbetçileri göster</button></div>
-<p id="eczaneDurum" aria-live="polite"></p><div id="eczaneListe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
-<p style="font-size:.85em">Veri: Bağımsız nöbetçi eczane API hizmeti. <strong>Gitmeden önce mutlaka telefonla nöbeti doğrulayın.</strong> Kaynak erişilemezse resmî listeye ulaşmak için <a href="https://www.titck.gov.tr/" target="_blank" rel="noopener noreferrer">TİTCK</a> veya ilgili Eczacı Odası sayfasını kullanın.</p>
-</section>
-<script>
-(()=>{const $=x=>document.getElementById(x);async function run(){const il=$('eczaneIl').value.trim(),ilce=$('eczaneIlce').value.trim(),box=$('eczaneListe');box.replaceChildren();if(!il||!ilce){$('eczaneDurum').textContent='İl ve ilçe zorunludur.';return}const btn=$('eczaneAra');btn.disabled=true;$('eczaneDurum').textContent='Güncel liste sorgulanıyor…';const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),26000);try{const url='https://nobetci-eczane-api.netlify.app/.netlify/functions/lookup?sehir='+encodeURIComponent(il)+'&ilce='+encodeURIComponent(ilce);const r=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error('Servis hatası');const j=await r.json();if(!j.success||!Array.isArray(j.pharmacies))throw Error('Liste bulunamadı');$('eczaneDurum').textContent=j.pharmacies.length+' kayıt bulundu. Sorgu zamanı: '+new Date().toLocaleString('tr-TR')+' (verinin nöbet tarihi API tarafından doğrulanmamıştır).';for(const x of j.pharmacies.slice(0,60)){const card=document.createElement('article');card.style='background:white;border:1px solid #e4d4aa;border-radius:12px;padding:13px';const h=document.createElement('h3');h.textContent=x.name||'Eczane';card.append(h);const p=document.createElement('p');p.textContent=x.address||'Adres belirtilmemiş';card.append(p);if(x.phone){const a=document.createElement('a');a.href='tel:'+String(x.phone).replace(/[^0-9+]/g,'');a.textContent='📞 '+x.phone;card.append(a)}const map=document.createElement('a');map.style='display:block;margin-top:10px';const coord=x.coordinates;const dest=coord&&Number.isFinite(Number(coord.latitude))&&Number.isFinite(Number(coord.longitude))?coord.latitude+','+coord.longitude:(x.name||'Eczane')+' '+ilce+' '+il;map.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);map.target='_blank';map.rel='noopener noreferrer';map.textContent='🗺️ Yol tarifi';card.append(map);box.append(card)}if(!j.pharmacies.length)$('eczaneDurum').textContent='Bu konum için kayıt bulunamadı. Eczacı odası listesini kontrol edin.'}catch(e){$('eczaneDurum').textContent='Canlı eczane servisine erişilemedi veya tarayıcı erişimi engellendi. Yanlış bilgi göstermemek için liste boş bırakıldı.'}finally{clearTimeout(timer);btn.disabled=false}}$('eczaneAra').addEventListener('click',run);run()})();
-</script>
+      function districts(prefix) {
+        const p = provinces.find(function (x) { return String(x.id) === $(prefix + 'Province').value; });
+        const sel = $(prefix + 'District');
+        sel.replaceChildren();
+        if (!p) { addOption(sel, 'İl seçin', ''); return; }
+        addOption(sel, p.name + ' merkez', p.name);
+        (p.districts || []).forEach(function (d) { addOption(sel, d.name, d.name); });
+        if (p.name === 'Osmaniye' && prefix === 'routeFrom') sel.value = 'Düziçi';
+        routeLink();
+      }
 
-<section id="yolDurumMerkezi" style="max-width:1180px;margin:20px auto;padding:22px;background:#fffaf0;color:#332915;border:1px solid #b89548;border-radius:18px;font-family:system-ui,sans-serif">
-<h2 style="color:#765512">🚧 Karayolları Yol Durumu ve Uyarılar</h2>
-<p>KGM'nin resmî yol çalışması, kapalı yol ve güzergâh bilgilerini tek noktadan kontrol edin. Kaza bildirimleri için ayrı canlı olay servisi gereklidir.</p>
-<div style="display:flex;flex-wrap:wrap;gap:9px;margin:12px 0"><button id="yolBulten" type="button" style="padding:10px;border:0;border-radius:8px;background:#926b26;color:#fff">📋 Günlük bülten</button><button id="yolKapali" type="button" style="padding:10px;border:1px solid #aa8a4e;border-radius:8px;background:#fff">⛔ Kapalı yollar</button><button id="yolCalisma" type="button" style="padding:10px;border:1px solid #aa8a4e;border-radius:8px;background:#fff">🚧 Çalışmalar</button></div>
-<p id="yolKaynak" aria-live="polite">Kaynak: Karayolları Genel Müdürlüğü. İçerik kaynağın güncelleme sıklığına bağlıdır.</p>
-<iframe id="yolCer" title="Karayolları Genel Müdürlüğü yol bilgileri" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:480px;border:1px solid #d7c7a2;border-radius:10px;background:white" src="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"></iframe>
-<p><a id="yolAc" href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">↗ Resmî yol bilgilerini yeni sekmede aç</a> · <a href="https://yol.kgm.gov.tr/guzergahanalizi/" target="_blank" rel="noopener noreferrer">🗺️ Güzergâh analizi</a></p>
-<p style="font-size:.86em">Not: KGM sayfası başka sitelerde gösterilmeyi engelliyorsa yukarıdaki bağlantıdan açın. Bu panel tüm trafik kazalarını anlık olarak kapsadığını iddia etmez. Acil durumlarda 112'yi arayın.</p>
-</section>
-<script>
-(()=>{const urls={yolBulten:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx',yolKapali:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/TrafigeKapaliYollar.aspx',yolCalisma:'https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollar.aspx'};for(const [id,url] of Object.entries(urls))document.getElementById(id).addEventListener('click',()=>{document.getElementById('yolCer').src=url;document.getElementById('yolAc').href=url;document.getElementById('yolKaynak').textContent='KGM kaynağı açılıyor. Sayfa gömülmeye izin vermiyorsa yeni sekme bağlantısını kullanın.'})})();
-</script>
+      function routeLink() {
+        const place = function (prefix) {
+          const p = $(prefix + 'Province');
+          const opt = p.options[p.selectedIndex];
+          return clean($(prefix + 'District').value) + ', ' + clean(opt ? opt.textContent : '') + ', Türkiye';
+        };
+        $('routeMap').href = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(place('routeFrom')) + '&destination=' + encodeURIComponent(place('routeTo')) + '&travelmode=driving';
+      }
 
-<section id="vatandasUyariMerkezi" style="max-width:1180px;margin:24px auto;padding:24px;border:2px solid #bd9342;border-radius:20px;background:linear-gradient(135deg,#fff7e5,#fff);color:#322818;font-family:system-ui,sans-serif">
-<h2 style="color:#765512;margin:0 0 8px">🔔 VATANDAŞ CANLI UYARI MERKEZİ</h2>
-<p>Rota, hava koşulları, yol durumu ve yerel hizmetleri bir arada kontrol edin. <b>Resmî uyarı</b> ile <b>hava tahmininden türetilen bilgi</b> ayrı gösterilir.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin:15px 0"><label>Çıkış <input id="uyariBaslangic" value="Düziçi, Osmaniye" style="padding:10px;border:1px solid #aa8b51;border-radius:8px;max-width:100%"></label><label>Varış <input id="uyariVaris" value="Ankara" style="padding:10px;border:1px solid #aa8b51;border-radius:8px;max-width:100%"></label><button id="uyariKontrol" type="button" style="background:#906b27;color:#fff;padding:10px 16px;border:0;border-radius:8px">Rotayı kontrol et</button></div>
-<p id="uyariRotaDurum" aria-live="polite"></p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px">
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🗺️ Rota ve KGM</h3><p>Seçtiğiniz rota için harita ve KGM resmî kontrollerini açın.</p><div id="uyariRotaLinks"></div></article>
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🌦️ Yolculuk hava görünümü</h3><div id="uyariHava" aria-live="polite">Henüz sorgulanmadı.</div><p style="font-size:.82em">Tahmine dayalı göstergeler resmî MGM uyarısı değildir.</p><a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">MGM resmî uyarılar ↗</a></article>
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🚨 Acil durum ve afet</h3><p><a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD son depremler ↗</a></p><p><a href="https://www.mgm.gov.tr/uyarilar.aspx" target="_blank" rel="noopener noreferrer">Meteorolojik uyarılar ↗</a></p><p>Hayati acil durum: <a href="tel:112">112</a></p></article>
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>⚡ Yerel hizmetler</h3><p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Osmaniye elektrik kesintileri ↗</a></p><p><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener noreferrer">e-Devlet belediye hizmetleri ↗</a></p><p>Su kesintisi: ilgili belediye/su idaresi duyurularını kontrol edin.</p></article>
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>🚗 Trafik veri kaynakları</h3><p><b>KGM:</b> Resmî kapanma ve yol çalışması kayıtları.</p><p><b>Azure Maps:</b> Türkiye'de trafik akışı ve olay kapsamı; entegrasyon için kimlik doğrulama gerekir.</p><p><b>TomTom:</b> Trafik olayları ve akış API'leri; API anahtarı gerekir.</p><p><b>Bu sürüm:</b> İki ticari servisten canlı kaza verisi çekmiyor.</p></article>
-<article style="background:white;border:1px solid #e4d4aa;border-radius:12px;padding:15px"><h3>📍 Yerel hızlı erişim</h3><p><a href="https://www.toroslaredas.com.tr/" target="_blank" rel="noopener noreferrer">Elektrik arıza/kesinti ↗</a></p><p><a href="https://www.iskur.gov.tr/" target="_blank" rel="noopener noreferrer">İŞKUR ilanları ↗</a></p><p><a href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer">MHRS ↗</a></p><p><a href="https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx" target="_blank" rel="noopener noreferrer">KGM günlük bülten ↗</a></p></article>
-</div>
-<p style="font-size:.84em;margin-top:14px">⚠️ Yolun açık olduğunu yalnızca bu panelden varsaymayın. KGM bültenini ve navigasyon uygulamasını yolculuktan hemen önce kontrol edin. Bu sürümde KGM duyuruları rota geometrisine göre otomatik eşleştirilmemektedir.</p>
-</section>
-<script>
-(()=>{const $=id=>document.getElementById(id);function link(text,url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;a.style='display:block;margin:9px 0';$('uyariRotaLinks').append(a)}async function run(){const a=$('uyariBaslangic').value.trim(),b=$('uyariVaris').value.trim();if(!a||!b){$('uyariRotaDurum').textContent='Çıkış ve varış konumlarını girin.';return}$('uyariRotaLinks').replaceChildren();link('🚗 Google Haritalar rotası ↗','https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode=driving');link('🛣️ KGM güzergâh analizi ↗','https://yol.kgm.gov.tr/guzergahanalizi/');link('⛔ KGM kapalı yollar ↗','https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/TrafigeKapaliYollar.aspx');link('🚧 KGM yol çalışmaları ↗','https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollar.aspx');$('uyariRotaDurum').textContent=a+' → '+b+' | Kontrol bağlantıları hazır. KGM kayıtlarının bu rotayla otomatik eşleştiği doğrulanmadı.';$('uyariHava').textContent='Konumlar için tahmin sorgulanıyor…';try{const q=encodeURIComponent(b.split(',')[0].trim());const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+q+'&count=10&language=tr&format=json');if(!g.ok)throw Error('Konum');const x=(await g.json()).results||[];const city=x.find(y=>y.country_code==='TR');if(!city)throw Error('Konum');const u='https://api.open-meteo.com/v1/forecast?latitude='+city.latitude+'&longitude='+city.longitude+'&daily=precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=1&timezone=Europe%2FIstanbul';const r=await fetch(u);if(!r.ok)throw Error('Tahmin');const d=(await r.json()).daily;if(!d||!d.time||!d.time.length)throw Error('Tahmin');const rain=Number(d.precipitation_sum[0]),wind=Number(d.wind_speed_10m_max[0]),min=Number(d.temperature_2m_min[0]),max=Number(d.temperature_2m_max[0]);$('uyariHava').textContent=city.name+' · '+d.time[0]+' | '+min+'–'+max+' °C | Yağış: '+rain+' mm | En yüksek rüzgâr: '+wind+' km/sa. Bu bir hava tahminidir, yol kapanma veya resmî alarm değildir.'}catch(e){$('uyariHava').textContent='Hava tahmini alınamadı. MGM resmî uyarılar sayfasını kontrol edin.'}}$('uyariKontrol').addEventListener('click',run);run()})();
-</script>
+      async function getJSON(url) {
+        const c = new AbortController();
+        const t = setTimeout(function () { c.abort(); }, 12000);
+        try {
+          const r = await fetch(url, { signal: c.signal });
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          return await r.json();
+        } finally { clearTimeout(t); }
+      }
 
-<section id="entegrasyonPaneli" style="max-width:1180px;margin:20px auto;padding:22px;border:2px solid #a78238;border-radius:18px;background:#fff9eb;color:#302719;font-family:system-ui,sans-serif">
-<h2>🛰️ Entegrasyon ve Trafik Olayları</h2><p>Bu panel, yayımlanmış güvenli API sunucusundan trafik olaylarını sorgular. API yapılandırılmamışsa sonuç uydurulmaz.</p>
-<label>API sunucu adresi <input id="vpApi" placeholder="https://...workers.dev" style="width:min(100%,420px);padding:9px;border:1px solid #ad9359;border-radius:8px"></label><button id="vpSave" type="button" style="padding:10px;border:0;border-radius:8px;background:#92702b;color:white">Kaydet ve sorgula</button>
-<p id="vpStatus" aria-live="polite">API adresi ayarlanmadı.</p><div id="vpIncidents"></div>
-<p style="font-size:.85em">API anahtarını bu alana yazmayın. Anahtarlar yalnızca sunucu tarafında saklanmalıdır. Bildirimler sayfa açıkken yenilemeyle sorgulanır, arka planda push bildirim değildir.</p>
-</section><script>
-(()=>{const $=x=>document.getElementById(x),b=$('vpApi');b.value=localStorage.getItem('vp_api_url')||'';async function run(){const host=b.value.trim().replace(/\/$/,'');$('vpIncidents').replaceChildren();if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(host)){$('vpStatus').textContent='Geçerli HTTPS API adresi girin.';return}localStorage.setItem('vp_api_url',host);$('vpStatus').textContent='Trafik kaynakları sorgulanıyor…';try{const res=await fetch(host+'/api/traffic?lat=37.35&lon=36.46&radius=15');if(!res.ok)throw Error('API erişimi');const d=await res.json();$('vpStatus').textContent='Kaynak durumu: '+(d.status||'bilinmiyor')+' · '+(d.checkedAt||'');for(const item of (d.incidents||[]).slice(0,25)){const p=document.createElement('p');p.textContent=(item.source||'Kaynak')+' · '+(item.type||'Olay')+' · '+(item.description||'Açıklama yok');$('vpIncidents').append(p)}if(!(d.incidents||[]).length)$('vpIncidents').textContent='Doğrulanmış olay listelenmedi. Bu, yolun açık olduğunu garanti etmez.'}catch(e){$('vpStatus').textContent='API bağlantısı kurulamadı. Sunucu yayını ve CORS ayarlarını kontrol edin.'}}$('vpSave').addEventListener('click',run);if(b.value)run()})();
-</script>
+      async function loadPlaces() {
+        const status = $('routeStatus');
+        try {
+          const j = await getJSON('https://api.turkiyeapi.dev/v1/provinces');
+          if (!Array.isArray(j.data) || j.data.length < 80) throw Error('İl listesi eksik');
+          provinces.push.apply(provinces, j.data);
+          ['routeFrom', 'routeTo'].forEach(function (prefix) {
+            const el = $(prefix + 'Province');
+            el.replaceChildren();
+            provinces.forEach(function (p) { addOption(el, p.name, String(p.id)); });
+            el.addEventListener('change', function () { districts(prefix); });
+            $(prefix + 'District').addEventListener('change', routeLink);
+            const pref = provinces.find(function (p) { return p.name === (prefix === 'routeFrom' ? 'Osmaniye' : 'Ankara'); });
+            if (pref) el.value = String(pref.id);
+            districts(prefix);
+          });
+          status.textContent = '81 il ve ilçeleri yüklendi.';
+        } catch (e) {
+          status.textContent = 'İl/ilçe listesi alınamadı. İnternet bağlantısını kontrol edin.';
+        }
+      }
+
+      async function cityInfo() {
+        const city = clean($('sehirSec').value);
+        const box = $('sehirCanli');
+        const links = $('sehirBaglantilari');
+        if (city.length < 2) { box.textContent = 'En az 2 harfli il veya ilçe girin.'; return; }
+        box.textContent = 'Konum, hava durumu ve vakit bilgileri alınıyor...';
+        links.replaceChildren();
+        const link = function (title, url, desc) {
+          const a = document.createElement('a');
+          a.className = 'link-card'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          const b = document.createElement('strong'); b.textContent = title;
+          const t = document.createElement('span'); t.textContent = desc;
+          a.append(b, t); links.append(a);
+        };
+        link('Nöbetçi eczane ara', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(city + ' nöbetçi eczane'), 'Harita araması; nöbeti teyit edin.');
+        link('Resmî namaz vakitleri', 'https://namazvakitleri.diyanet.gov.tr', 'Diyanet üzerinden doğrulayın.');
+        link('Resmî meteoroloji', 'https://www.mgm.gov.tr', 'MGM hava tahminleri.');
+        try {
+          const geo = await getJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=10&language=tr&countryCode=TR');
+          const place = (geo.results || []).find(function (x) { return x.country_code === 'TR'; });
+          if (!place) throw Error('Türkiye içinde konum bulunamadı');
+          const [weather, prayer] = await Promise.allSettled([
+            getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + place.latitude + '&longitude=' + place.longitude + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Europe%2FIstanbul'),
+            getJSON('https://api.aladhan.com/v1/timings?latitude=' + place.latitude + '&longitude=' + place.longitude + '&method=13&school=1')
+          ]);
+          const lines = [place.name + ' / ' + (place.admin1 || 'Türkiye')];
+          if (weather.status === 'fulfilled' && weather.value.current) {
+            const w = weather.value.current;
+            lines.push('Hava: ' + w.temperature_2m + ' °C | Nem: %' + w.relative_humidity_2m + ' | Rüzgâr: ' + w.wind_speed_10m + ' km/sa');
+          }
+          if (prayer.status === 'fulfilled' && prayer.value.data && prayer.value.data.timings) {
+            const t = prayer.value.data.timings;
+            lines.push('Vakitler: İmsak ' + t.Fajr + ' | Güneş ' + t.Sunrise + ' | Öğle ' + t.Dhuhr + ' | İkindi ' + t.Asr + ' | Akşam ' + t.Maghrib + ' | Yatsı ' + t.Isha);
+          }
+          box.textContent = lines.join(' • ');
+        } catch (e) {
+          box.textContent = 'Canlı veri alınamadı: ' + e.message;
+        }
+      }
+
+      $('sehirYenile').addEventListener('click', cityInfo);
+      $('sehirSec').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cityInfo(); } });
+
+      const cache = new Map();
+      async function coordinate(loc) {
+        const key = loc.district + '|' + loc.province;
+        if (cache.has(key)) return cache.get(key);
+        const name = loc.district === loc.province ? loc.province : loc.district + ', ' + loc.province;
+        const data = await getJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) + '&count=10&language=tr&countryCode=TR');
+        const match = (data.results || [])[0];
+        if (!match) throw Error(loc.district + ' için koordinat bulunamadı');
+        const pt = [Number(match.longitude), Number(match.latitude)];
+        cache.set(key, pt);
+        return pt;
+      }
+
+      async function calculateRoute() {
+        const fP = $('routeFromProvince'), fD = $('routeFromDistrict'), tP = $('routeToProvince'), tD = $('routeToDistrict');
+        if (!fP.value || !tP.value) return;
+        const from = { district: fD.value, province: fP.options[fP.selectedIndex].textContent };
+        const to = { district: tD.value, province: tP.options[tP.selectedIndex].textContent };
+        const btn = $('routeCalculate'), res = $('routeResult');
+        btn.disabled = true; res.textContent = 'Güzergâh hesaplanıyor...';
+        try {
+          const a = await coordinate(from), b = await coordinate(to);
+          const data = await getJSON('https://router.project-osrm.org/route/v1/driving/' + a.join(',') + ';' + b.join(',') + '?overview=false');
+          if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw Error('Rota bulunamadı');
+          const km = data.routes[0].distance / 1000, hrs = data.routes[0].duration / 3600;
+          $('yMesafe').value = km.toFixed(1);
+          $('yMesafe').dispatchEvent(new Event('input', { bubbles: true }));
+          res.textContent = 'Tahmini karayolu mesafesi: ' + km.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' km | Süre: ' + Math.floor(hrs) + ' sa ' + Math.round((hrs % 1) * 60) + ' dk.';
+        } catch (e) {
+          res.textContent = 'Otomatik mesafe hesaplanamadı: ' + e.message;
+        } finally { btn.disabled = false; }
+      }
+      $('routeCalculate').addEventListener('click', calculateRoute);
+
+      // Günlük Bilgi Merkezi Hesaplayıcıları
+      const fmt = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      function num(id) {
+        const el = $(id), v = Number(el.value);
+        return el.value.trim() !== '' && Number.isFinite(v) && Math.abs(v) <= 1e12 ? v : null;
+      }
+      function calcDaily() {
+        const sal = num('newSalary'), raise = num('newRaise');
+        $('salaryResult').textContent = sal === null || sal < 0 || raise === null || raise < -100 ? 'Geçerli değerler girin.' : 'Yeni maaş: ' + fmt(sal * (1 + raise / 100)) + ' ₺ | Fark: ' + fmt(sal * raise / 100) + ' ₺';
+        const inc = num('budgetIncome'), fix = num('budgetFixed'), oth = num('budgetOther');
+        $('budgetResult').textContent = [inc, fix, oth].some(function (v) { return v === null || v < 0; }) ? 'Geçerli tutarlar girin.' : 'Kalan bütçe: ' + fmt(inc - fix - oth) + ' ₺ | Toplam gider: ' + fmt(fix + oth) + ' ₺';
+        const sqm = num('sqmInput');
+        $('sqmResult').textContent = sqm === null || sqm < 0 ? 'Geçerli alan girin.' : fmt(sqm / 1000) + ' dönüm | ' + fmt(sqm / 10000) + ' hektar';
+      }
+      ['newSalary', 'newRaise', 'budgetIncome', 'budgetFixed', 'budgetOther', 'sqmInput'].forEach(function (id) {
+        $(id).addEventListener('input', calcDaily);
+      });
+      calcDaily();
+      loadPlaces();
+    })();
+  </script>
+
+  <!-- Canlı Bilgi & Uyarı Merkezi (5 Sekme Scripti) -->
+  <script>
+    (function () {
+      const $ = function (id) { return document.getElementById(id); };
+      const fmt = function (n) { return Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 3 }); };
+      const dateTR = function (t) { return new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }); };
+
+      async function getJSON(url) {
+        const c = new AbortController();
+        const t = setTimeout(function () { c.abort(); }, 12000);
+        try {
+          const r = await fetch(url, { signal: c.signal, cache: 'no-store' });
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          return await r.json();
+        } finally { clearTimeout(t); }
+      }
+
+      // Sekme 1: Canlı Veri
+      async function refreshLive() {
+        const b = $('liveRefresh');
+        b.disabled = true; b.textContent = 'Yükleniyor…';
+        await Promise.allSettled([
+          (async function () {
+            try {
+              const q = $('liveCity').value.trim();
+              const g = await getJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q.split(',')[0].trim()) + '&count=10&language=tr&format=json');
+              const city = (g.results || []).find(function (x) { return x.country_code === 'TR'; });
+              if (!city) throw Error('Konum yok');
+              const w = await getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + city.latitude + '&longitude=' + city.longitude + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Europe%2FIstanbul');
+              const c = w.current;
+              $('liveWeather').innerHTML = '<p><strong>' + city.name + ' / ' + (city.admin1 || 'Türkiye') + '</strong></p><p>' + fmt(c.temperature_2m) + ' °C · Nem %' + fmt(c.relative_humidity_2m) + '</p><p>Rüzgâr: ' + fmt(c.wind_speed_10m) + ' km/sa</p>';
+            } catch (e) { $('liveWeather').textContent = 'Hava durumu alınamadı.'; }
+          })(),
+          (async function () {
+            try {
+              const d = await getJSON('https://api.frankfurter.app/latest?from=EUR&to=TRY,USD');
+              const eur = d.rates.TRY, usd = eur / d.rates.USD;
+              $('liveFx').innerHTML = '<p><strong>1 EUR</strong> = ' + fmt(eur) + ' TRY</p><p><strong>1 USD</strong> ≈ ' + fmt(usd) + ' TRY</p><p>Tarih: ' + d.date + '</p>';
+            } catch (e) { $('liveFx').textContent = 'Kur verisi alınamadı.'; }
+          })(),
+          (async function () {
+            try {
+              const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+              const d = await getJSON('https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=' + since + '&minlatitude=35&maxlatitude=43&minlongitude=25&maxlongitude=46&orderby=time&limit=6');
+              const arr = d.features || [];
+              if (!arr.length) { $('liveQuakes').textContent = 'Kayıt bulunamadı.'; return; }
+              $('liveQuakes').innerHTML = arr.map(function (f) {
+                return '<p style="border-bottom:1px solid var(--border); padding-bottom:5px;"><strong>M ' + fmt(f.properties.mag) + '</strong> · ' + (f.properties.place || 'Bilinmiyor') + '<br><small>' + dateTR(f.properties.time) + '</small></p>';
+              }).join('');
+            } catch (e) { $('liveQuakes').textContent = 'Deprem verisi alınamadı.'; }
+          })()
+        ]);
+        b.disabled = false; b.textContent = '🔄 Verileri Yenile';
+        $('liveUpdated').textContent = 'Son sorgulama: ' + dateTR(Date.now());
+      }
+      $('liveRefresh').addEventListener('click', refreshLive);
+      refreshLive();
+
+      // Sekme 2: Nöbetçi Eczaneler
+      async function searchPharmacy() {
+        const il = $('eczaneIl').value.trim(), ilce = $('eczaneIlce').value.trim(), box = $('eczaneListe');
+        box.replaceChildren();
+        if (!il || !ilce) { $('eczaneDurum').textContent = 'İl ve ilçe zorunludur.'; return; }
+        const btn = $('eczaneAra'); btn.disabled = true;
+        $('eczaneDurum').textContent = 'Güncel liste sorgulanıyor…';
+        try {
+          const j = await getJSON('https://nobetci-eczane-api.netlify.app/.netlify/functions/lookup?sehir=' + encodeURIComponent(il) + '&ilce=' + encodeURIComponent(ilce));
+          if (!j.success || !Array.isArray(j.pharmacies)) throw Error('Liste yok');
+          $('eczaneDurum').textContent = j.pharmacies.length + ' kayıt bulundu. Gitmeden önce telefonla doğrulayın.';
+          j.pharmacies.slice(0, 40).forEach(function (x) {
+            const card = document.createElement('article');
+            card.className = 'live-subcard';
+            card.innerHTML = '<h3>' + (x.name || 'Eczane') + '</h3><p>' + (x.address || 'Adres belirtilmemiş') + '</p>';
+            if (x.phone) {
+              const a = document.createElement('a');
+              a.href = 'tel:' + String(x.phone).replace(/[^0-9+]/g, '');
+              a.textContent = '📞 ' + x.phone;
+              card.append(a);
+            }
+            const map = document.createElement('a');
+            map.style.display = 'block'; map.style.marginTop = '8px';
+            map.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((x.name || 'Eczane') + ' ' + ilce + ' ' + il);
+            map.target = '_blank'; map.rel = 'noopener noreferrer';
+            map.textContent = '🗺️ Yol tarifi';
+            card.append(map);
+            box.append(card);
+          });
+        } catch (e) {
+          $('eczaneDurum').textContent = 'Canlı eczane servisine şu anda erişilemedi. TİTCK veya Eczacı Odası sayfasını kullanabilirsiniz.';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+      $('eczaneAra').addEventListener('click', searchPharmacy);
+      searchPharmacy();
+    })();
+  </script>
+
+  <!-- Üst Komut Docku, Son Dakika Bandı & Tek Yerden İş Hallet Modülleri -->
+  <script>
+    (function () {
+      // 1. Yukarı Doğru Akan Son Dakika & Duyurular Bandı (Sağ Panel + Üst Komut Docku)
+      const list = document.getElementById('newsTickerList');
+      const wrap = document.getElementById('newsTickerWrap');
+      const toggleBtn = document.getElementById('newsToggleBtn');
+      if (list && wrap) {
+        list.innerHTML += list.innerHTML; // Kesintisiz döngü
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            const paused = wrap.classList.toggle('paused');
+            toggleBtn.textContent = paused ? 'Başlat' : 'Durdur';
+          });
+        }
+      }
+
+      const dockList = document.getElementById('dockNewsList');
+      const dockWrap = document.getElementById('dockNewsWrap');
+      const dockToggleBtn = document.getElementById('dockNewsToggleBtn');
+      if (dockList && dockWrap) {
+        dockList.innerHTML += dockList.innerHTML;
+        if (dockToggleBtn) {
+          dockToggleBtn.addEventListener('click', function () {
+            const paused = dockWrap.classList.toggle('paused');
+            dockToggleBtn.textContent = paused ? 'Başlat' : 'Durdur';
+          });
+        }
+      }
+
+      // Hızlı Sipariş & Teklif Modalı
+      const qqModal = document.getElementById('quickQuoteModal');
+      const openQqBtn = document.getElementById('openQuickQuoteBtn');
+      const closeQqBtn = document.getElementById('closeQuickQuoteBtn');
+      const qqSendBtn = document.getElementById('qqSendWhatsapp');
+      const qqCopyBtn = document.getElementById('qqCopyText');
+      const qqFeedback = document.getElementById('qqFeedback');
+
+      function buildQuoteText() {
+        const name = (document.getElementById('qqName').value || '').trim() || 'Belirtilmedi';
+        const topic = document.getElementById('qqTopic').value;
+        const note = (document.getElementById('qqNote').value || '').trim() || 'Detay belirtilmedi';
+        return 'Merhaba Mustafa Bey,\nKonu: ' + topic + '\nAd Soyad: ' + name + '\nDetay: ' + note;
+      }
+
+      if (openQqBtn && qqModal) {
+        openQqBtn.addEventListener('click', function () {
+          qqModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (closeQqBtn && qqModal) {
+        closeQqBtn.addEventListener('click', function () {
+          qqModal.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      }
+      if (qqModal) {
+        qqModal.addEventListener('click', function (e) {
+          if (e.target === qqModal) {
+            qqModal.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+      if (qqSendBtn) {
+        qqSendBtn.addEventListener('click', function () {
+          const url = 'https://wa.me/905416429094?text=' + encodeURIComponent(buildQuoteText());
+          window.open(url, '_blank', 'noopener');
+        });
+      }
+      if (qqCopyBtn) {
+        qqCopyBtn.addEventListener('click', function () {
+          const ta = document.createElement('textarea');
+          ta.value = buildQuoteText();
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            if (qqFeedback) {
+              qqFeedback.textContent = '✓ Kopyalandı!';
+              setTimeout(function () { qqFeedback.textContent = ''; }, 2400);
+            }
+          } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      }
+
+      // 2. Evrak & Başvuru Kontrol Listesi (localStorage)
+      const checklistKey = 'mk_evrak_checklist_v1';
+      const checks = document.querySelectorAll('#mkChecklist input[type="checkbox"]');
+      function loadChecklist() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(checklistKey) || '{}');
+          checks.forEach(function (cb) { cb.checked = !!saved[cb.dataset.check]; });
+        } catch (e) {}
+      }
+      function saveChecklist() {
+        try {
+          const data = {};
+          checks.forEach(function (cb) { data[cb.dataset.check] = cb.checked; });
+          localStorage.setItem(checklistKey, JSON.stringify(data));
+        } catch (e) {}
+      }
+      checks.forEach(function (cb) { cb.addEventListener('change', saveChecklist); });
+      const resetBtn = document.getElementById('mkChecklistReset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checks.forEach(function (cb) { cb.checked = false; });
+          saveChecklist();
+        });
+      }
+      loadChecklist();
+
+      // 3. 2/3 Peşinatlı Taksit Simülatörü
+      const fmtTR = function (n) { return Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      function calcPesinat() {
+        const toplamEl = document.getElementById('pesToplam');
+        const oranEl = document.getElementById('pesOran');
+        const ayEl = document.getElementById('pesAy');
+        const sonucEl = document.getElementById('pesSonuc');
+        if (!toplamEl || !oranEl || !ayEl || !sonucEl) return;
+        const toplam = Math.max(0, parseFloat(toplamEl.value) || 0);
+        const oran = parseFloat(oranEl.value) || 0.6667;
+        const ay = Math.max(1, parseInt(ayEl.value, 10) || 1);
+        const pesinat = toplam * oran;
+        const kalan = toplam - pesinat;
+        const taksit = kalan / ay;
+        sonucEl.innerHTML =
+          '• Peşinat: <strong>' + fmtTR(pesinat) + ' ₺</strong><br>' +
+          '• Kalan Tutar: <strong>' + fmtTR(kalan) + ' ₺</strong><br>' +
+          '• Aylık Taksit (' + ay + ' ay): <strong>' + fmtTR(taksit) + ' ₺</strong>';
+      }
+      ['pesToplam', 'pesOran', 'pesAy'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener('input', calcPesinat); el.addEventListener('change', calcPesinat); }
+      });
+      calcPesinat();
+
+      // 4. Metraj Sepeti & WhatsApp Özet Kopyalama
+      const cartKey = 'mk_metraj_cart_v1';
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem(cartKey) || '[]'); } catch (e) { cart = []; }
+      const cartList = document.getElementById('cartList');
+      function renderCart() {
+        if (!cartList) return;
+        cartList.innerHTML = '';
+        if (!cart.length) {
+          cartList.innerHTML = '<li style="color:var(--muted);">Henüz kalem eklenmedi.</li>';
+          return;
+        }
+        cart.forEach(function (item, idx) {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.textContent = item.name + ' — ' + item.area;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'inline-btn';
+          del.textContent = 'Sil';
+          del.addEventListener('click', function () {
+            cart.splice(idx, 1);
+            try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch (e) {}
+            renderCart();
+          });
+          li.append(span, del);
+          cartList.append(li);
+        });
+      }
+      const addBtn = document.getElementById('cartAddBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', function () {
+          const nameEl = document.getElementById('cartItemName');
+          const areaEl = document.getElementById('cartItemArea');
+          const name = (nameEl.value || '').trim();
+          const area = (areaEl.value || '').trim();
+          if (!name || !area) return;
+          cart.push({ name: name, area: area });
+          try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch (e) {}
+          nameEl.value = ''; areaEl.value = '';
+          renderCart();
+        });
+      }
+      const copyBtn = document.getElementById('cartCopyBtn');
+      const feedback = document.getElementById('cartCopyFeedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const text = 'Metraj Özeti:\n' + (cart.length ? cart.map(function (c, i) { return (i + 1) + '. ' + c.name + ': ' + c.area; }).join('\n') : 'Kalem eklenmedi.');
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            if (feedback) { feedback.textContent = '✓ Kopyalandı!'; setTimeout(function () { feedback.textContent = ''; }, 2500); }
+          } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      }
+      renderCart();
+    })();
+  </script>
 </body>
 </html>
