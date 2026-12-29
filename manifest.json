@@ -1,0 +1,10 @@
+{
+  "name": "MUSTAFA KALAYCI VATANDAŞ ASİSTANI",
+  "short_name": "MK Asistan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#7C2D12",
+  "lang": "tr",
+  "description": "Kamu bağlantıları, afet hazırlık, 81 il rehberi, inşaat metraj ve ön muhasebe portalı."
+}
