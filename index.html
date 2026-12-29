@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://www.mustafakalayci.xyz/" />
   <meta name="theme-color" content="#7C2D12" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2030,7 +2031,7 @@
         .map(([r, c]) => `<span class="reg-dot"><span class="reg-swatch" style="background:${c}"></span>${r}</span>`).join('');
 
       try {
-        const response = await fetch('./assets/tr.svg?v=5');
+        const response = await fetch('./assets/tr.svg?v=6');
         if (!response.ok) throw new Error('SVG harita yuklenemedi');
         const source = await response.text();
         const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -2744,7 +2745,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=5', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=6', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>

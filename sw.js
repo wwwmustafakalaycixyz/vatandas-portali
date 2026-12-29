@@ -1,5 +1,5 @@
-const CACHE = 'mk-va-v5';
-const ASSETS = ['./', './index.html', './manifest.json', './assets/tr.svg?v=5'];
+const CACHE = 'mk-va-v6';
+const ASSETS = ['./', './index.html', './manifest.json', './manifest.webmanifest', './assets/tr.svg?v=6'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
