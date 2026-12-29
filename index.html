@@ -959,7 +959,7 @@
           <span id="mapSelectedBadge" style="font-size:0.82rem;color:var(--secondary);font-weight:700;">Bir ile tıklayın</span>
         </div>
         <div class="map-wrap">
-          <svg id="turkeyMap" class="tr-map-svg" viewBox="0 0 832 372" role="img" aria-label="81 il tıklanabilir Türkiye haritası"></svg>
+          <svg id="turkeyMap" class="tr-map-svg" viewBox="0 0 1000 422" role="img" aria-label="81 il tıklanabilir Türkiye fiziki haritası"></svg>
           <div class="region-legend" id="regionLegend"></div>
         </div>
         <div id="provinceDetail" style="margin-top:14px;"></div>
@@ -2030,60 +2030,40 @@
         .map(([r, c]) => `<span class="reg-dot"><span class="reg-swatch" style="background:${c}"></span>${r}</span>`).join('');
 
       try {
-        const response = await fetch('./assets/turkiye-iller.geojson?v=4');
-        if (!response.ok) throw new Error('Il sinirlari yuklenemedi');
-        const geo = await response.json();
-        const features = geo.features || [];
-        if (features.length !== 81) throw new Error('81 il siniri bulunamadi');
+        const response = await fetch('./assets/tr.svg?v=5');
+        if (!response.ok) throw new Error('SVG harita yuklenemedi');
+        const source = await response.text();
+        const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+        const features = parsed.getElementById('features');
+        if (!features) throw new Error('SVG il katmani bulunamadi');
 
-        const width = 832, height = 372, pad = 18;
-        let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
-        const eachCoordinate = fn => {
-          features.forEach(feature => {
-            const walk = coords => {
-              if (typeof coords[0] === 'number') return fn(coords);
-              coords.forEach(walk);
-            };
-            walk(feature.geometry.coordinates);
-          });
-        };
-        eachCoordinate(([lon, lat]) => {
-          minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon);
-          minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat);
-        });
-
-        const scale = Math.min((width - pad * 2) / (maxLon - minLon), (height - pad * 2) / (maxLat - minLat));
-        const offsetX = (width - (maxLon - minLon) * scale) / 2;
-        const offsetY = (height - (maxLat - minLat) * scale) / 2;
-        const project = ([lon, lat]) => [
-          offsetX + (lon - minLon) * scale,
-          offsetY + (maxLat - lat) * scale
-        ];
-
-        const ringPath = ring => ring.map((point, i) => {
-          const [x, y] = project(point);
-          return `${i === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
-        }).join('') + 'Z';
-
-        let html = '';
-        features.forEach(feature => {
-          const plate = String(feature.properties.il_kodu).padStart(2, '0');
+        svg.setAttribute('viewBox', '0 0 1000 422');
+        svg.innerHTML = '';
+        features.querySelectorAll('path[id^="TR"]').forEach(sourcePath => {
+          const plate = sourcePath.id.replace('TR', '').padStart(2, '0');
           const province = PROVINCES.find(p => p.p === plate);
           if (!province) return;
-          const fill = REGION_COLORS[province.r] || '#E5E7EB';
-          const cls = 'province-path' + (plate === selectedPlate ? ' active' : '') + (plate === '80' ? ' home-osmaniye' : '');
-          let path = '';
-          if (feature.geometry.type === 'Polygon') {
-            path = feature.geometry.coordinates.map(ringPath).join('');
-          } else if (feature.geometry.type === 'MultiPolygon') {
-            path = feature.geometry.coordinates.map(polygon => polygon.map(ringPath).join('')).join('');
-          }
-          html += `<path class="${cls}" data-plate="${plate}" d="${path}" fill="${fill}" onclick="selectProvince('${plate}')"
-            tabindex="0" role="button" aria-label="${plate} ${esc(province.n)}">
-            <title>${plate} ${esc(province.n)} (Alan: ${province.a})</title>
-          </path>`;
+          const path = document.importNode(sourcePath, true);
+          path.classList.add('province-path');
+          if (plate === selectedPlate) path.classList.add('active');
+          if (plate === '80') path.classList.add('home-osmaniye');
+          path.dataset.plate = plate;
+          path.setAttribute('fill', REGION_COLORS[province.r] || '#E5E7EB');
+          path.setAttribute('tabindex', '0');
+          path.setAttribute('role', 'button');
+          path.setAttribute('aria-label', `${plate} ${province.n}`);
+          path.addEventListener('click', () => selectProvince(plate));
+          path.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectProvince(plate);
+            }
+          });
+          const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          title.textContent = `${plate} ${province.n} (Alan: ${province.a})`;
+          path.appendChild(title);
+          svg.appendChild(path);
         });
-        svg.innerHTML = html;
       } catch (error) {
         console.error('Turkiye harita sinirlari yuklenemedi:', error);
         svg.innerHTML = `<text x="416" y="186" text-anchor="middle" fill="#7C2D12" font-size="16" font-weight="800">Turkiye haritasi yuklenemedi</text>`;
@@ -2764,7 +2744,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=4', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=5', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
