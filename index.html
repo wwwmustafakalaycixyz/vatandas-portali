@@ -617,13 +617,12 @@
       padding: 12px;
       overflow-x: auto;
     }
-    .tr-map-svg { width: 100%; min-width: 580px; height: auto; display: block; }
-    .prov-tile { cursor: pointer; transition: opacity 0.14s, transform 0.14s; }
-    .prov-tile rect { stroke: #FFFFFF; stroke-width: 1.8; rx: 6; ry: 6; }
-    .prov-tile:hover rect { stroke: var(--primary); stroke-width: 2.5; filter: brightness(0.95); }
-    .prov-tile.active rect { stroke: var(--primary); stroke-width: 3; fill: #7C2D12 !important; }
-    .prov-tile.active text { fill: #FFFFFF !important; }
-    .prov-tile.home-osmaniye rect { stroke: #B45309; stroke-width: 2.8; }
+    .tr-map-svg { width: 100%; min-width: 580px; height: auto; display: block; shape-rendering: geometricPrecision; }
+    .province-path { cursor: pointer; stroke: #FFFFFF; stroke-width: 1.25; stroke-linejoin: round; transition: opacity 0.14s, filter 0.14s; }
+    .province-path:hover { stroke: var(--primary); stroke-width: 2.2; filter: brightness(0.96); }
+    .province-path.active { stroke: var(--primary); stroke-width: 3; fill: #7C2D12 !important; }
+    .province-path.home-osmaniye { stroke: #B45309; stroke-width: 2.2; }
+    .province-label { pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,0.9); stroke-width: 2.8px; stroke-linejoin: round; }
     .region-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 0.75rem; }
     .reg-dot { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--border); }
     .reg-swatch { width: 11px; height: 11px; border-radius: 3px; }
@@ -953,7 +952,7 @@
         <div id="distCompare" class="grid-2"></div>
       </div>
 
-      <!-- Clickable 81-Province SVG Tile Map -->
+      <!-- Clickable 81-Province Geographic SVG Map -->
       <div class="card">
         <div class="card-title">
           <span>🗺️ Tıklanabilir 81 İl Türkiye Haritası</span>
@@ -2025,32 +2024,75 @@
 
     /* ---------- 81 Provinces Map, Table & Distance ---------- */
     let selectedPlate = '80';
-    function renderMap() {
+    async function renderMap() {
       const svg = document.getElementById('turkeyMap');
-      const tw = 46, th = 44, gap = 5, pad = 8;
-      let html = '';
-      PROVINCES.forEach(p => {
-        const x = pad + p.c * (tw + gap);
-        const y = pad + p.row * (th + gap);
-        const fill = REGION_COLORS[p.r] || '#E5E7EB';
-        const shortName = p.n.length > 7 ? p.n.slice(0, 6) + '.' : p.n;
-        const cls = 'prov-tile' + (p.p === selectedPlate ? ' active' : '') + (p.p === '80' ? ' home-osmaniye' : '');
-        html += `<g class="${cls}" data-plate="${p.p}" onclick="selectProvince('${p.p}')" tabindex="0" role="button" aria-label="${p.p} ${esc(p.n)}">
-          <rect x="${x}" y="${y}" width="${tw}" height="${th}" fill="${fill}"></rect>
-          <text x="${x + tw/2}" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1F2421">${p.p}</text>
-          <text x="${x + tw/2}" y="${y + 33}" text-anchor="middle" font-size="7.6" font-weight="700" fill="#44403C">${esc(shortName)}</text>
-          <title>${p.p} ${esc(p.n)} (Alan: ${p.a})</title>
-        </g>`;
-      });
-      svg.innerHTML = html;
-
       document.getElementById('regionLegend').innerHTML = Object.entries(REGION_COLORS)
         .map(([r, c]) => `<span class="reg-dot"><span class="reg-swatch" style="background:${c}"></span>${r}</span>`).join('');
+
+      try {
+        const response = await fetch('./assets/turkiye-iller.geojson?v=4');
+        if (!response.ok) throw new Error('Il sinirlari yuklenemedi');
+        const geo = await response.json();
+        const features = geo.features || [];
+        if (features.length !== 81) throw new Error('81 il siniri bulunamadi');
+
+        const width = 832, height = 372, pad = 18;
+        let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        const eachCoordinate = fn => {
+          features.forEach(feature => {
+            const walk = coords => {
+              if (typeof coords[0] === 'number') return fn(coords);
+              coords.forEach(walk);
+            };
+            walk(feature.geometry.coordinates);
+          });
+        };
+        eachCoordinate(([lon, lat]) => {
+          minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon);
+          minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat);
+        });
+
+        const scale = Math.min((width - pad * 2) / (maxLon - minLon), (height - pad * 2) / (maxLat - minLat));
+        const offsetX = (width - (maxLon - minLon) * scale) / 2;
+        const offsetY = (height - (maxLat - minLat) * scale) / 2;
+        const project = ([lon, lat]) => [
+          offsetX + (lon - minLon) * scale,
+          offsetY + (maxLat - lat) * scale
+        ];
+
+        const ringPath = ring => ring.map((point, i) => {
+          const [x, y] = project(point);
+          return `${i === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join('') + 'Z';
+
+        let html = '';
+        features.forEach(feature => {
+          const plate = String(feature.properties.il_kodu).padStart(2, '0');
+          const province = PROVINCES.find(p => p.p === plate);
+          if (!province) return;
+          const fill = REGION_COLORS[province.r] || '#E5E7EB';
+          const cls = 'province-path' + (plate === selectedPlate ? ' active' : '') + (plate === '80' ? ' home-osmaniye' : '');
+          let path = '';
+          if (feature.geometry.type === 'Polygon') {
+            path = feature.geometry.coordinates.map(ringPath).join('');
+          } else if (feature.geometry.type === 'MultiPolygon') {
+            path = feature.geometry.coordinates.map(polygon => polygon.map(ringPath).join('')).join('');
+          }
+          html += `<path class="${cls}" data-plate="${plate}" d="${path}" fill="${fill}" onclick="selectProvince('${plate}')"
+            tabindex="0" role="button" aria-label="${plate} ${esc(province.n)}">
+            <title>${plate} ${esc(province.n)} (Alan: ${province.a})</title>
+          </path>`;
+        });
+        svg.innerHTML = html;
+      } catch (error) {
+        console.error('Turkiye harita sinirlari yuklenemedi:', error);
+        svg.innerHTML = `<text x="416" y="186" text-anchor="middle" fill="#7C2D12" font-size="16" font-weight="800">Turkiye haritasi yuklenemedi</text>`;
+      }
     }
 
     window.selectProvince = function(plate) {
       selectedPlate = plate;
-      document.querySelectorAll('.prov-tile').forEach(g => g.classList.toggle('active', g.dataset.plate === plate));
+      document.querySelectorAll('.prov-tile, .province-path').forEach(g => g.classList.toggle('active', g.dataset.plate === plate));
       const p = PROVINCES.find(x => x.p === plate);
       if (!p) return;
       document.getElementById('mapSelectedBadge').textContent = `${p.p} - ${p.n}`;
@@ -2722,7 +2764,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=4', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>

@@ -1,12 +1,11 @@
-const CACHE_NAME = "vatandas-portali-shell-v7";
+const CACHE_NAME = "vatandas-portali-shell-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./privacy.html",
   "./manifest.webmanifest",
+  "./assets/turkiye-iller.geojson",
   "./icon.svg",
-  "./assets/visitor-counter.css",
-  "./assets/visitor-counter.js",
   "./assets/promo/01-portal.svg",
   "./assets/promo/02-resmi-kurumlar.svg",
   "./assets/promo/03-hesaplayicilar.svg",
