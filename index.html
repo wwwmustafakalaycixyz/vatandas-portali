@@ -99,6 +99,28 @@
       gap: 14px;
       flex-wrap: wrap;
     }
+    .header-contact {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(44, 29, 21, 0.28);
+    }
+    .header-contact-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .header-contact a {
+      color: #FDE68A;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-contact a:hover { text-decoration: underline; }
     .brand {
       display: flex;
       align-items: center;
@@ -676,6 +698,7 @@
       .grid-2 { grid-template-columns: 1fr; }
       main { padding: 12px; }
       .card { padding: 13px; }
+      .header-contact-inner { justify-content: flex-start; gap: 5px 10px; }
     }
 
     /* Print */
@@ -707,6 +730,15 @@
         <input id="globalSearch" class="search-input" type="text" placeholder="Kurum, 81 il, araç veya kalem ara..." aria-label="Portal içinde ara" autocomplete="off" />
         <span class="search-kbd">Ctrl+K</span>
         <div id="searchResults" class="search-results" role="listbox" aria-label="Arama sonuçları"></div>
+      </div>
+    </div>
+
+    <div class="header-contact" aria-label="Hızlı iletişim">
+      <div class="header-contact-inner">
+        <a href="tel:+905416429094">☎ +90 541 642 90 94</a>
+        <a href="mailto:mkalayci328@gmail.com">✉ mkalayci328@gmail.com</a>
+        <a href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">📷 @mkalayci80</a>
+        <a href="https://www.mustafakalayci.xyz">🌐 www.mustafakalayci.xyz</a>
       </div>
     </div>
 
