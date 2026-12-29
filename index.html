@@ -1328,12 +1328,357 @@
       </div>
     </section>
   </main>
+<section id="iletisim" class="mk-contact-grid" aria-label="İletişim">
+  <!-- Sol Kart: Doğrudan İletişim Kanalları -->
+  <article class="mk-contact-card">
+    <div class="mk-contact-head">
+      <h2>İletişim</h2>
+      <small>Düziçi / Osmaniye</small>
+    </div>
+    <p class="mk-contact-intro">
+      Portal hakkındaki görüş, öneri, hatalı bağlantı bildirimleri veya
+      doğal ürün siparişleriniz için aşağıdaki kanallardan ulaşabilirsiniz.
+    </p>
 
+    <ul class="mk-contact-list">
+      <li>
+        <span class="mk-contact-label">WhatsApp / Telefon</span>
+        <div class="mk-contact-value">
+          <a href="tel:+905416429094">0 541 642 90 94</a>
+          <a class="mk-mini-btn mk-mini-wa"
+             href="https://wa.me/905416429094"
+             target="_blank"
+             rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </li>
+      <li>
+        <span class="mk-contact-label">E-posta</span>
+        <div class="mk-contact-value">
+          <a href="mailto:mkalayci328@gmail.com">mkalayci328@gmail.com</a>
+          <button type="button" class="mk-mini-btn" id="mk-copy-email">Kopyala</button>
+        </div>
+      </li>
+      <li>
+        <span class="mk-contact-label">Instagram</span>
+        <div class="mk-contact-value">
+          <a href="https://www.instagram.com/mkalayci80/"
+             target="_blank"
+             rel="noopener noreferrer">@mkalayci80</a>
+        </div>
+      </li>
+      <li>
+        <span class="mk-contact-label">Web Sitesi</span>
+        <div class="mk-contact-value">
+          <a href="https://www.mustafakalayci.xyz">www.mustafakalayci.xyz</a>
+        </div>
+      </li>
+    </ul>
+  </article>
+
+  <!-- Sağ Kart: Hızlı Mesaj & Geri Bildirim Formu -->
+  <article class="mk-contact-card">
+    <div class="mk-contact-head">
+      <h2>Hızlı Mesaj Gönder</h2>
+      <small>Üyelik gerektirmez</small>
+    </div>
+
+    <form id="mk-contact-form" class="mk-form">
+      <div class="mk-field">
+        <label for="mk-sender-name">Ad Soyad</label>
+        <input id="mk-sender-name" type="text" placeholder="Adınız ve soyadınız" required maxlength="80">
+      </div>
+
+      <div class="mk-field">
+        <label for="mk-topic">Konu</label>
+        <select id="mk-topic">
+          <option value="Görüş / Öneri">Görüş / Öneri</option>
+          <option value="Hatalı Bağlantı / Düzeltme">Hatalı Bağlantı / Düzeltme</option>
+          <option value="Yeni Araç / İçerik Talebi">Yeni Araç / İçerik Talebi</option>
+          <option value="Doğal Ürün Sipariş (Pekmez / Tahin)">Doğal Ürün Sipariş (Pekmez / Tahin)</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+      </div>
+
+      <div class="mk-field">
+        <label for="mk-message">Mesajınız</label>
+        <textarea id="mk-message" rows="4" placeholder="Kısaca yazabilirsiniz..." required maxlength="1000"></textarea>
+      </div>
+
+      <div class="mk-btn-group">
+        <button type="submit" class="mk-btn mk-btn-wa">WhatsApp ile Gönder</button>
+        <button type="button" id="mk-send-mail" class="mk-btn mk-btn-mail">E-posta ile Gönder</button>
+      </div>
+
+      <p class="mk-form-note">
+        Gönderdiğiniz mesaj bu sitede saklanmaz; doğrudan kendi WhatsApp veya
+        e-posta uygulamanız üzerinden hazır metin olarak açılır.
+      </p>
+      <p id="mk-form-feedback" class="mk-form-feedback" aria-live="polite"></p>
+    </form>
+  </article>
+</section>
+
+<style>
+  .mk-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .mk-contact-card {
+    background: #faf8f5;
+    border: 1px solid #e7e0d6;
+    border-radius: 12px;
+    padding: 18px;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+  .mk-contact-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-bottom: 2px solid #b45309;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .mk-contact-head h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    color: #1e293b;
+  }
+  .mk-contact-head small {
+    color: #64748b;
+    font-size: 0.78rem;
+  }
+  .mk-contact-intro {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+  .mk-contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mk-contact-list li {
+    border-bottom: 1px dashed #e2d9cc;
+    padding-bottom: 10px;
+  }
+  .mk-contact-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .mk-contact-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #b45309;
+    margin-bottom: 4px;
+  }
+  .mk-contact-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mk-contact-value a {
+    color: #1e293b;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    word-break: break-word;
+  }
+  .mk-contact-value a:hover {
+    color: #b45309;
+    text-decoration: underline;
+  }
+  .mk-mini-btn {
+    background: #fff;
+    border: 1px solid #d6cbbd;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-decoration: none !important;
+  }
+  .mk-mini-btn:hover {
+    background: #f1ebe2;
+    color: #1e293b;
+  }
+  .mk-mini-wa {
+    background: #15803d;
+    border-color: #15803d;
+    color: #fff !important;
+  }
+  .mk-mini-wa:hover {
+    background: #166534;
+    color: #fff !important;
+  }
+  .mk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mk-field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .mk-field input,
+  .mk-field select,
+  .mk-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d6cbbd;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  .mk-field input:focus,
+  .mk-field select:focus,
+  .mk-field textarea:focus {
+    outline: 2px solid #b45309;
+    outline-offset: 1px;
+    border-color: #b45309;
+  }
+  .mk-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .mk-btn {
+    flex: 1 1 160px;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .mk-btn-wa {
+    background: #15803d;
+    color: #fff;
+  }
+  .mk-btn-wa:hover {
+    background: #166534;
+  }
+  .mk-btn-mail {
+    background: #b45309;
+    color: #fff;
+  }
+  .mk-btn-mail:hover {
+    background: #92400e;
+  }
+  .mk-form-note {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+  .mk-form-feedback {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #15803d;
+    min-height: 1.2em;
+  }
+</style>
+
+<script>
+  (function () {
+    const WHATSAPP_NO = "905416429094";
+    const EMAIL_ADDR = "mkalayci328@gmail.com";
+
+    const form = document.getElementById("mk-contact-form");
+    const nameEl = document.getElementById("mk-sender-name");
+    const topicEl = document.getElementById("mk-topic");
+    const msgEl = document.getElementById("mk-message");
+    const mailBtn = document.getElementById("mk-send-mail");
+    const copyBtn = document.getElementById("mk-copy-email");
+    const feedback = document.getElementById("mk-form-feedback");
+
+    function buildPayload() {
+      const name = nameEl.value.trim();
+      const topic = topicEl.value;
+      const msg = msgEl.value.trim();
+      if (!name || !msg) {
+        feedback.style.color = "#b91c1c";
+        feedback.textContent = "Lütfen ad soyad ve mesaj alanlarını doldurun.";
+        return null;
+      }
+      return { name, topic, msg };
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = buildPayload();
+      if (!data) return;
+
+      const text =
+        `Merhaba Mustafa Bey,\n` +
+        `Konu: ${data.topic}\n` +
+        `Gönderen: ${data.name}\n\n` +
+        `${data.msg}\n\n` +
+        `(www.mustafakalayci.xyz iletişim formu)`;
+
+      const url = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      feedback.style.color = "#15803d";
+      feedback.textContent = "WhatsApp hazır mesaj ekranı açılıyor.";
+    });
+
+    mailBtn.addEventListener("click", function () {
+      const data = buildPayload();
+      if (!data) return;
+
+      const subject = `[Vatandaş Asistanı] ${data.topic} - ${data.name}`;
+      const body =
+        `Gönderen: ${data.name}\n` +
+        `Konu: ${data.topic}\n\n` +
+        `${data.msg}\n\n` +
+        `--\nwww.mustafakalayci.xyz`;
+
+      window.location.href =
+        `mailto:${EMAIL_ADDR}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      feedback.style.color = "#15803d";
+      feedback.textContent = "E-posta uygulamanız açılıyor.";
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_ADDR).then(function () {
+          copyBtn.textContent = "Kopyalandı";
+          setTimeout(() => { copyBtn.textContent = "Kopyala"; }, 2000);
+        });
+      } else {
+        feedback.style.color = "#475569";
+        feedback.textContent = EMAIL_ADDR;
+      }
+    });
+  })();
+</script>
   <footer class="site-footer" role="contentinfo">
     <p class="footer-copy">© Copyright 2027 MUSTAFA KALAYCI VATANDAŞ ASİSTANI TÜM HAKKI SAKLIDIR</p>
     <p class="footer-meta">
     • +905416429094 • www.mustafakalayci.xyz • <a href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">@mkalayci80</a> •
-      Üyelik gerektirmeyen bağımsız yönlendirme ve hesaplama portalıdır; resmi devlet kurumu sitesi değildir.
+    • +905416429094 • Üyelik gerektirmeyen bağımsız yönlendirme ve hesaplama portalıdır; resmi devlet kurumu sitesi değildir.
     </p>
   </footer>
 
