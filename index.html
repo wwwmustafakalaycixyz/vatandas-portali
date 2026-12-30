@@ -14,10 +14,10 @@
   <meta property="og:image" content="https://www.mustafakalayci.xyz/assets/mk-logo-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://www.mustafakalayci.xyz/assets/mk-logo-512.png" />
-  <meta name="theme-color" content="#7C2D12" />
+  <meta name="theme-color" content="#17172A" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="./assets/mk-logo-64.png" type="image/png" sizes="64x64" />
-  <link rel="apple-touch-icon" href="./assets/mk-logo-512.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2883,7 +2883,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=9', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=10', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
