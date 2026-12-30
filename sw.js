@@ -1,5 +1,5 @@
-const CACHE = 'mk-va-v11';
-const ASSETS = ['./', './index.html', './manifest.json?v=11', './manifest.webmanifest?v=11', './assets/tr.svg?v=6', './assets/favicon-16.png?v=11', './assets/favicon-32.png?v=11', './assets/mk-logo-512.png?v=11', './assets/mk-logo-512-maskable.png?v=11', './assets/mk-logo-192.png?v=11', './assets/mk-logo-64.png?v=11', './assets/apple-touch-icon.png?v=11'];
+const CACHE = 'mk-va-v12';
+const ASSETS = ['./', './index.html', './manifest.json?v=12', './manifest.webmanifest?v=12', './assets/tr.svg?v=6', './assets/favicon-16.png?v=12', './assets/favicon-32.png?v=12', './assets/mk-logo-512.png?v=12', './assets/mk-logo-512-maskable.png?v=12', './assets/mk-logo-192.png?v=12', './assets/mk-logo-64.png?v=12', './assets/apple-touch-icon.png?v=12'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
