@@ -688,23 +688,46 @@
       margin: 0;
     }
     .footer-meta a { color: #FCD34D; font-weight: 700; }
-    .visitor-counter {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      margin: 8px 0 0;
+    .visitor-marquee {
+      overflow: hidden;
+      margin: 8px auto 0;
+      max-width: 860px;
       color: #E5D5C3;
       font-size: 0.8rem;
       font-weight: 700;
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
     }
-    .visitor-counter img {
+    .visitor-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: visitor-marquee-scroll 28s linear infinite;
+    }
+    .visitor-marquee:hover .visitor-marquee-track,
+    .visitor-marquee:focus-within .visitor-marquee-track {
+      animation-play-state: paused;
+    }
+    .visitor-marquee-set {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+      padding-right: 18px;
+      white-space: nowrap;
+    }
+    .visitor-marquee img {
       height: 20px;
       vertical-align: middle;
       border-radius: 4px;
     }
-    .visitor-counter strong { color: #FDE68A; }
+    .visitor-marquee strong { color: #FDE68A; }
+    @keyframes visitor-marquee-scroll {
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .visitor-marquee-track { animation: none; }
+      .visitor-marquee { mask-image: none; -webkit-mask-image: none; }
+    }
 
     /* Responsive */
     @media (max-width: 900px) {
@@ -1726,18 +1749,36 @@
 </script>
   <footer class="site-footer" role="contentinfo">
     <p class="footer-copy">© Copyright 2027 MUSTAFA KALAYCI VATANDAŞ ASİSTANI TÜM HAKKI SAKLIDIR</p>
-    <p class="visitor-counter" aria-label="Ziyaretçi istatistikleri">
-      <span>
-        Toplam:
-        <img
-          src="https://visitor-badge.laobi.icu/badge?page_id=www.mustafakalayci.xyz&left_text=Ziyaret&left_color=%237C2D12&right_color=%23B45309"
-          alt="Toplam ziyaret sayısı"
-          referrerpolicy="no-referrer"
-        />
-      </span>
-      <span>Bu cihaz: <strong id="local-visitor-count">1</strong></span>
-      <span>Bu oturum: <strong id="session-visitor-count">1</strong></span>
-    </p>
+    <div class="visitor-marquee" aria-label="Ziyaretçi istatistikleri">
+      <div class="visitor-marquee-track">
+        <div class="visitor-marquee-set">
+          <span>Aktif: <strong id="active-visitor-count">1</strong></span>
+          <span>
+            Toplam:
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=www.mustafakalayci.xyz&left_text=Ziyaret&left_color=%237C2D12&right_color=%23B45309"
+              alt="Toplam ziyaret sayısı"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span>Bu cihaz: <strong id="local-visitor-count">1</strong></span>
+          <span>Bu oturum: <strong id="session-visitor-count">1</strong></span>
+        </div>
+        <div class="visitor-marquee-set" aria-hidden="true">
+          <span>Aktif: <strong class="active-visitor-copy">1</strong></span>
+          <span>
+            Toplam:
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=www.mustafakalayci.xyz&left_text=Ziyaret&left_color=%237C2D12&right_color=%23B45309"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span>Bu cihaz: <strong id="local-visitor-copy">1</strong></span>
+          <span>Bu oturum: <strong id="session-visitor-copy">1</strong></span>
+        </div>
+      </div>
+    </div>
     <p class="footer-meta">
     • +905416429094 • www.mustafakalayci.xyz • <a href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">@mkalayci80</a> •
     • Üyelik gerektirmeyen bağımsız yönlendirme ve hesaplama portalıdır; resmi devlet kurumu sitesi değildir.
@@ -2758,9 +2799,57 @@
 
       document.getElementById('local-visitor-count').textContent = localCount.toLocaleString('tr-TR');
       document.getElementById('session-visitor-count').textContent = sessionCount.toLocaleString('tr-TR');
+      document.getElementById('local-visitor-copy').textContent = localCount.toLocaleString('tr-TR');
+      document.getElementById('session-visitor-copy').textContent = sessionCount.toLocaleString('tr-TR');
     } catch (error) {
       // Gizlilik modu veya depolama engeli sayacı salt okunur varsayılan değerinde bırakır.
     }
+
+    (function initActiveVisitors() {
+      const activeKey = 'mkva-active-visitors';
+      const tabId = (crypto.randomUUID && crypto.randomUUID()) ||
+        (Date.now().toString(36) + Math.random().toString(36).slice(2));
+      const activeEl = document.getElementById('active-visitor-count');
+      const activeCopy = document.querySelector('.active-visitor-copy');
+      const expiresAfter = 20000;
+
+      function readActiveVisitors() {
+        try {
+          const data = JSON.parse(localStorage.getItem(activeKey) || '{}');
+          const now = Date.now();
+          const active = Object.entries(data).filter(([, seen]) => now - seen < expiresAfter);
+          localStorage.setItem(activeKey, JSON.stringify(Object.fromEntries(active)));
+          return active.length;
+        } catch (error) {
+          return 1;
+        }
+      }
+
+      function updateActiveVisitor() {
+        try {
+          const data = JSON.parse(localStorage.getItem(activeKey) || '{}');
+          data[tabId] = Date.now();
+          localStorage.setItem(activeKey, JSON.stringify(data));
+          const count = readActiveVisitors();
+          activeEl.textContent = count.toLocaleString('tr-TR');
+          activeCopy.textContent = count.toLocaleString('tr-TR');
+        } catch (error) {
+          activeEl.textContent = '1';
+          activeCopy.textContent = '1';
+        }
+      }
+
+      updateActiveVisitor();
+      window.addEventListener('storage', updateActiveVisitor);
+      window.addEventListener('pagehide', () => {
+        try {
+          const data = JSON.parse(localStorage.getItem(activeKey) || '{}');
+          delete data[tabId];
+          localStorage.setItem(activeKey, JSON.stringify(data));
+        } catch (error) {}
+      });
+      setInterval(updateActiveVisitor, 5000);
+    })();
 
     document.getElementById('invDate').value = todayStr();
     initInstCats();
@@ -2789,7 +2878,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=7', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=8', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
