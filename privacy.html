@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17172A">
   <meta name="description" content="Vatandaş Portalı'nın gizlilik, veri kullanımı ve kullanım koşulları hakkında bilgilendirme.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/mk-logo-64.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=11">
+  <link rel="icon" href="./assets/favicon-16.png?v=11" type="image/png" sizes="16x16">
+  <link rel="icon" href="./assets/favicon-32.png?v=11" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/mk-logo-64.png?v=11" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=11" sizes="180x180">
   <title>Gizlilik ve Kullanım Bilgilendirmesi | Vatandaş Portalı</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
@@ -111,7 +113,7 @@
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
-      navigator.serviceWorker.register("./sw.js?v=6")
+      navigator.serviceWorker.register("./sw.js?v=11")
         .catch((error) => console.error("Service Worker kaydedilemedi:", error));
     }
   </script>
