@@ -11,9 +11,13 @@
   <meta property="og:description" content="Üyelik gerektirmeyen bağımsız yönlendirme, afet hazırlık, 81 il rehberi, inşaat metraj ve ön muhasebe portalı." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.mustafakalayci.xyz/" />
+  <meta property="og:image" content="https://www.mustafakalayci.xyz/assets/mk-logo-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.mustafakalayci.xyz/assets/mk-logo-512.png" />
   <meta name="theme-color" content="#7C2D12" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/mk-logo-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="./assets/mk-logo-512.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -133,12 +137,13 @@
     .brand-mark {
       width: 44px; height: 44px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #D97706, #9A3412);
+      background: #17172A;
       border: 2px solid rgba(255,255,255,0.45);
-      display: grid; place-items: center;
-      font-weight: 900; font-size: 1.05rem; letter-spacing: 0.5px;
+      display: block;
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      object-fit: cover;
+      overflow: hidden;
     }
     .brand-text strong {
       display: block;
@@ -759,7 +764,7 @@
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a class="brand" href="#ana-panel" onclick="switchTab('ana-panel'); return false;">
-        <div class="brand-mark" aria-hidden="true">MK</div>
+        <img class="brand-mark" src="./assets/mk-logo-512.png" alt="Mustafa Kalaycı logosu" width="44" height="44" />
         <div class="brand-text">
           <strong>MUSTAFA KALAYCI</strong>
           <span>VATANDAŞ ASİSTANI</span>
@@ -2878,7 +2883,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=8', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=9', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
