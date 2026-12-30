@@ -688,6 +688,23 @@
       margin: 0;
     }
     .footer-meta a { color: #FCD34D; font-weight: 700; }
+    .visitor-counter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 8px 0 0;
+      color: #E5D5C3;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .visitor-counter img {
+      height: 20px;
+      vertical-align: middle;
+      border-radius: 4px;
+    }
+    .visitor-counter strong { color: #FDE68A; }
 
     /* Responsive */
     @media (max-width: 900px) {
@@ -1709,6 +1726,18 @@
 </script>
   <footer class="site-footer" role="contentinfo">
     <p class="footer-copy">© Copyright 2027 MUSTAFA KALAYCI VATANDAŞ ASİSTANI TÜM HAKKI SAKLIDIR</p>
+    <p class="visitor-counter" aria-label="Ziyaretçi istatistikleri">
+      <span>
+        Toplam:
+        <img
+          src="https://visitor-badge.laobi.icu/badge?page_id=www.mustafakalayci.xyz&left_text=Ziyaret&left_color=%237C2D12&right_color=%23B45309"
+          alt="Toplam ziyaret sayısı"
+          referrerpolicy="no-referrer"
+        />
+      </span>
+      <span>Bu cihaz: <strong id="local-visitor-count">1</strong></span>
+      <span>Bu oturum: <strong id="session-visitor-count">1</strong></span>
+    </p>
     <p class="footer-meta">
     • +905416429094 • www.mustafakalayci.xyz • <a href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">@mkalayci80</a> •
     • Üyelik gerektirmeyen bağımsız yönlendirme ve hesaplama portalıdır; resmi devlet kurumu sitesi değildir.
@@ -2718,6 +2747,21 @@
     });
 
     /* ---------- Init ---------- */
+    try {
+      const localKey = 'mkva-local-visitor-count';
+      const sessionKey = 'mkva-session-visitor-count';
+      const localCount = Number(localStorage.getItem(localKey) || 0) + 1;
+      const sessionCount = Number(sessionStorage.getItem(sessionKey) || 0) + 1;
+
+      localStorage.setItem(localKey, String(localCount));
+      sessionStorage.setItem(sessionKey, String(sessionCount));
+
+      document.getElementById('local-visitor-count').textContent = localCount.toLocaleString('tr-TR');
+      document.getElementById('session-visitor-count').textContent = sessionCount.toLocaleString('tr-TR');
+    } catch (error) {
+      // Gizlilik modu veya depolama engeli sayacı salt okunur varsayılan değerinde bırakır.
+    }
+
     document.getElementById('invDate').value = todayStr();
     initInstCats();
     renderFavorites();
@@ -2745,7 +2789,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=6', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=7', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>

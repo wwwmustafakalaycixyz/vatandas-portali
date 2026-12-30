@@ -1,4 +1,4 @@
-const CACHE = 'mk-va-v6';
+const CACHE = 'mk-va-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './manifest.webmanifest', './assets/tr.svg?v=6'];
 
 self.addEventListener('install', e => {
