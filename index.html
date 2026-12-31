@@ -2889,7 +2889,7 @@
     }
   })();
   </script>
-  <!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - ZENGİNLEŞTİRİLMİŞ SOHBET MODÜLÜ BAŞLANGIÇ -->
+<!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - HIZLI BUTONLU SOHBET MODÜLÜ BAŞLANGIÇ -->
 <style>
   #mk-ai-btn {
     position: fixed;
@@ -2918,7 +2918,7 @@
     right: 20px;
     width: 340px;
     max-width: calc(100vw - 40px);
-    height: 450px;
+    height: 480px;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
@@ -2977,6 +2977,36 @@
     border-bottom-right-radius: 2px;
   }
 
+  /* Hızlı Soru Butonları (Chips) Stili */
+  #mk-ai-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #fafaf9;
+    border-top: 1px solid #f3f4f6;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox için kaydırma çubuğunu gizle */
+  }
+  #mk-ai-chips::-webkit-scrollbar {
+    display: none; /* Chrome/Safari için kaydırma çubuğunu gizle */
+  }
+  .mk-chip {
+    background: #fffbeb;
+    color: #7C2D12;
+    border: 1px solid #fcd34d;
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mk-chip:hover {
+    background: #fef3c7;
+    border-color: #B45309;
+  }
+
   #mk-ai-input-area {
     display: flex;
     border-top: 1px solid #e5e7eb;
@@ -3012,9 +3042,20 @@
   </div>
   <div id="mk-ai-messages">
     <div class="mk-msg mk-bot">
-      Merhaba! Ben Mustafa Kalaycı Vatandaş Asistanı. Afet rehberi, 81 il mesafe, hesaplayıcılar, inşaat metrajı, muhasebe veya doğal ürün siparişleri hakkında soru sorabilirsiniz.
+      Merhaba! Ben Mustafa Kalaycı Vatandaş Asistanı. Aşağıdaki hızlı seçeneklere tıklayabilir veya sorunuzu yazabilirsiniz.
     </div>
   </div>
+  
+  <!-- Tıklanabilir Hızlı Soru Butonları -->
+  <div id="mk-ai-chips">
+    <button class="mk-chip" onclick="mkQuickAsk('Pekmez ve tahin siparişi vermek istiyorum')">🍯 Doğal Ürünler</button>
+    <button class="mk-chip" onclick="mkQuickAsk('Acil durum çantasında neler olmalı?')">🚨 Acil Çanta</button>
+    <button class="mk-chip" onclick="mkQuickAsk('İki il arası mesafe ve yakıt hesaplama')">🗺 İl & Mesafe</button>
+    <button class="mk-chip" onclick="mkQuickAsk('İnşaat beton ve demir metrajı hesapla')">🏗 İnşaat Metraj</button>
+    <button class="mk-chip" onclick="mkQuickAsk('KDV ve kredi hesaplayıcılar nerede?')">🧮 Hesaplayıcılar</button>
+    <button class="mk-chip" onclick="mkQuickAsk('İletişim ve WhatsApp numarası nedir?')">✉ İletişim</button>
+  </div>
+
   <div id="mk-ai-input-area">
     <input type="text" id="mk-ai-input" placeholder="Sorunuzu yazın..." onkeypress="if(event.key==='Enter') mkSendMessage()">
     <button id="mk-ai-send" onclick="mkSendMessage()">Gönder</button>
@@ -3054,6 +3095,13 @@
     container.scrollTop = container.scrollHeight;
   }
 
+  // Hızlı soru butonuna tıklandığında çalışan fonksiyon
+  function mkQuickAsk(questionText) {
+    const input = document.getElementById("mk-ai-input");
+    input.value = questionText;
+    mkSendMessage();
+  }
+
   async function mkSendMessage() {
     const input = document.getElementById("mk-ai-input");
     const text = input.value.trim();
@@ -3081,8 +3129,7 @@
     setTimeout(() => mkAddMessage(reply, "bot"), 300);
   }
 </script>
-<!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - ZENGİNLEŞTİRİLMİŞ SOHBET MODÜLÜ BİTİŞ -->
-
+<!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - HIZLI BUTONLU SOHBET MODÜLÜ BİTİŞ -->
 
 </body>
 </html>
