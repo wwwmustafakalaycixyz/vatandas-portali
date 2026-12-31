@@ -2889,5 +2889,200 @@
     }
   })();
   </script>
+  <!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - SOHBET MODÜLÜ BAŞLANGIÇ -->
+<style>
+  #mk-ai-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #7C2D12;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #mk-ai-btn:hover { background: #B45309; }
+
+  #mk-ai-box {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    height: 440px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 9999;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  #mk-ai-header {
+    background: linear-gradient(135deg, #7C2D12, #B45309);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 15px;
+  }
+  #mk-ai-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  #mk-ai-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #fafaf9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .mk-msg {
+    padding: 10px 12px;
+    border-radius: 12px;
+    max-width: 82%;
+    line-height: 1.4;
+  }
+  .mk-bot {
+    background: #fef3c7;
+    color: #451a03;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+  }
+  .mk-user {
+    background: #7C2D12;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+  }
+
+  #mk-ai-input-area {
+    display: flex;
+    border-top: 1px solid #e5e7eb;
+    padding: 8px;
+    background: #fff;
+  }
+  #mk-ai-input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    outline: none;
+  }
+  #mk-ai-send {
+    background: #7C2D12;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    margin-left: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+
+<button id="mk-ai-btn" onclick="mkToggleChat()">🤖 Vatandaş Asistanı</button>
+
+<div id="mk-ai-box">
+  <div id="mk-ai-header">
+    <span>🤖 Vatandaş Asistanı</span>
+    <button id="mk-ai-close" onclick="mkToggleChat()">×</button>
+  </div>
+  <div id="mk-ai-messages">
+    <div class="mk-msg mk-bot">
+      Merhaba! Ben Mustafa Kalaycı Vatandaş Asistanı. Afet rehberi, hesaplayıcılar, inşaat metrajı veya doğal ürün siparişleri hakkında soru sorabilirsiniz.
+    </div>
+  </div>
+  <div id="mk-ai-input-area">
+    <input type="text" id="mk-ai-input" placeholder="Sorunuzu yazın..." onkeypress="if(event.key==='Enter') mkSendMessage()">
+    <button id="mk-ai-send" onclick="mkSendMessage()">Gönder</button>
+  </div>
+</div>
+
+<script>
+  // İleride Cloudflare Workers / API adresin hazır olunca buraya yazacaksın:
+  const API_URL = ""; 
+
+  function mkToggleChat() {
+    const box = document.getElementById("mk-ai-box");
+    box.style.display = (box.style.display === "flex") ? "none" : "flex";
+  }
+
+  function mkAddMessage(text, sender) {
+    const container = document.getElementById("mk-ai-messages");
+    const div = document.createElement("div");
+    div.className = "mk-msg " + (sender === "user" ? "mk-user" : "mk-bot");
+    div.textContent = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function mkSendMessage() {
+    const input = document.getElementById("mk-ai-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    mkAddMessage(text, "user");
+    input.value = "";
+
+    // 1. Eğer API_URL tanımlıysa gerçek yapay zekaya sorar:
+    if (API_URL) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        mkAddMessage(data.reply || "Yanıt alınamadı.", "bot");
+      } catch (e) {
+        mkAddMessage("Bağlantı hatası oluştu. Lütfen tekrar deneyin.", "bot");
+      }
+      return;
+    }
+
+    // 2. API henüz bağlı değilken sitene özel akıllı ön yanıtlar:
+    const q = text.toLowerCase();
+    let reply = "Bu konuda sayfadaki ilgili menüleri kullanabilir veya İletişim bölümünden WhatsApp ile doğrudan ulaşabilirsiniz.";
+
+    if (q.includes("pekmez") || q.includes("tahin") || q.includes("bal") || q.includes("sipariş")) {
+      reply = "Doğal üzüm pekmezi, tahin ve bal için sayfadaki 'Doğal Ürünler Hızlı Sipariş' bölümünden miktar seçip tek tıkla WhatsApp mesajı oluşturabilirsiniz.";
+    } else if (q.includes("deprem") || q.includes("afet") || q.includes("çanta") || q.includes("acil")) {
+      reply = "Afet hazırlık rehberi ve acil durum çantası kontrol listesi sayfanın en üstündeki 'Ana Panel & Acil' sekmesinde yer almaktadır.";
+    } else if (q.includes("inşaat") || q.includes("beton") || q.includes("demir") || q.includes("metraj")) {
+      reply = "'İnşaat & Metraj' sekmesinden m² ve kat sayısını girerek yaklaşık beton/demir hesabı ve teklif özeti çıkarabilirsiniz.";
+    } else if (q.includes("kdv") || q.includes("kredi") || q.includes("iban") || q.includes("hesap")) {
+      reply = "'Hesaplayıcılar' sekmesinde KDV, kredi taksit, IBAN doğrulama ve ölçü dönüştürücü araçlarını bulabilirsiniz.";
+    } else if (q.includes("iletişim") || q.includes("telefon") || q.includes("whatsapp")) {
+      reply = "Bize 0 541 642 90 94 numaralı WhatsApp hattından veya sayfanın altındaki 'Hızlı Mesaj Gönder' formundan ulaşabilirsiniz.";
+    }
+
+    setTimeout(() => mkAddMessage(reply, "bot"), 300);
+  }
+</script>
+<!-- MUSTAFA KALAYCI VATANDAŞ ASİSTANI - SOHBET MODÜLÜ BİTİŞ -->
+
 </body>
 </html>
