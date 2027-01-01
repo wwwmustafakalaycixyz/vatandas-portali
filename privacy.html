@@ -70,8 +70,8 @@
 
       <h2>Bu sitede hangi bilgiler işlenir?</h2>
       <ul>
-        <li>Portal, sayfa açılışlarını gösteren bir üçüncü taraf ziyaretçi sayaç hizmeti kullanabilir. Bu hizmet teknik bağlantı bilgilerini hizmet sağlayıcısının koşullarına göre işleyebilir. Ayrıca tarayıcınızda yalnızca bu cihazdaki, bu oturumdaki ve açık sekmelerdeki aktif görüntülenme sayısını tutmak için yerel depolama kullanılabilir.</li>
-        <li>Metraj ve hesaplama araçlarına girdiğiniz değerler tarayıcınızda hesaplanır; portal sunucusuna gönderilmez.</li>
+        <li>Portal, sayfa açılışlarını gösteren bir üçüncü taraf ziyaretçi sayaç hizmeti kullanabilir. Bu hizmet teknik bağlantı bilgilerini hizmet sağlayıcısının koşullarına göre işleyebilir. Aktif görüntülenme sayısına ek olarak notlar, favoriler, acil çanta işaretleri, sipariş tercihleri, hesaplama ayarları ve muhasebe/inşaat kayıtları bu cihazın tarayıcısındaki yerel depolamada tutulur; portal sunucusuna gönderilmez. Tarayıcı verilerini temizlemek bu kayıtları silebilir.</li>
+        <li>Metraj ve hesaplama araçlarına girdiğiniz değerler tarayıcınızda hesaplanır; portal sunucusuna gönderilmez. Muhasebe arşivindeki “Tüm Verileri JSON Yedekle” seçeneği yerel kayıtları indirir; “Yedekten Geri Yükle” var olan kayıtlarla birleştirir ve aynı anahtardaki kayıtları değiştirmeden önce onay ister. Yedek dosyası kişisel bilgiler içerebilir; güvenli saklayın ve paylaşmayın.</li>
         <li>Geri bildirim düğmesi, ad, isteğe bağlı iletişim bilgisi, bildirim türü ve mesajı içeren bir WhatsApp bağlantısı açar. Bağlantı açıldığında bu metin WhatsApp hizmetine gider; sohbet mesajının gönderilmesi için WhatsApp içinde ayrıca sizin işlem yapmanız gerekir. Portal form içeriğini almaz veya kaydetmez.</li>
         <li>Site, GitHub Pages üzerinde barındırılır. Barındırma sağlayıcısı, hizmeti sunmak ve güvenliğini sağlamak için bağlantı günlükleri gibi teknik verileri kendi koşullarına göre işleyebilir.</li>
       </ul>
@@ -91,7 +91,7 @@
       <p>Site reklam veya analiz çerezi oluşturmaz. Uygulamayı yükleme ve çevrimdışı temel sayfa erişimi için tarayıcının Service Worker/Cache API özelliği kullanılır; ana sayfa, bilgilendirme sayfası, simge ve tanıtım görselleri cihazınızda önbelleğe alınabilir. Canlı döviz, hava durumu, deprem verileri ve kurum siteleri çevrimiçi bağlantı gerektirir.</p>
 
       <h2>Güvenlik ve hassas bilgiler</h2>
-      <p>Bu portal resmi işlem yapmaz ve profesyonel, hukuki, tıbbi veya finansal danışmanlık sunmaz. Parola, T.C. kimlik numarası, sağlık/hukuk bilgisi, ödeme bilgisi gibi hassas verileri bu siteye veya WhatsApp geri bildirimine yazmayın. Hesaplama sonuçları yaklaşık bilgilendirme amaçlıdır; resmi/uzman doğrulaması yerine geçmez.</p>
+      <p>Bu portal resmi işlem yapmaz ve profesyonel, hukuki, tıbbi veya finansal danışmanlık sunmaz. Parola, sağlık/hukuk bilgisi veya ödeme bilgisi gibi hassas verileri siteye ya da WhatsApp geri bildirimine yazmayın. Muhasebe araçlarına girdiğiniz VKN/TCKN ve işletme kayıtları yalnızca bu tarayıcıdaki yerel depolamada tutulur; paylaşılan ya da ortak kullanılan cihazlarda bu araçları kullanırken dikkatli olun. Hesaplama sonuçları yaklaşık bilgilendirme amaçlıdır; resmi/uzman doğrulaması yerine geçmez.</p>
 
       <h2>Geri bildirim ve iletişim</h2>
       <p>Geri bildirimler WhatsApp uygulaması veya web sayfası üzerinden sizin tarafınızdan gönderilir; gönderme işlemini tamamlamak sizin kontrolünüzdedir. Portalda merkezi geri bildirim veritabanı bulunmamaktadır. İletişim: <a href="https://wa.me/905416429094">+90 541 642 90 94</a>.</p>
@@ -113,7 +113,7 @@
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
-      navigator.serviceWorker.register("./sw.js?v=13")
+      navigator.serviceWorker.register("./sw.js?v=14")
         .catch((error) => console.error("Service Worker kaydedilemedi:", error));
     }
   </script>

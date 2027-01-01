@@ -63,6 +63,7 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    html[data-text-size="large"] { font-size: 18px; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -77,6 +78,24 @@
 
     a { color: var(--secondary); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    body.high-contrast {
+      --bg: #fff;
+      --bg-soft: #f1f1f1;
+      --surface: #fff;
+      --surface-warm: #fff;
+      --primary: #681e00;
+      --primary-hover: #4d1600;
+      --primary-soft: #f5e8e2;
+      --secondary: #002b45;
+      --secondary-soft: #e4eef4;
+      --accent: #754000;
+      --accent-soft: #fff0cc;
+      --text: #111;
+      --muted: #333;
+      --border: #666;
+      --border-strong: #333;
+    }
+    body.high-contrast a { text-decoration: underline; }
 
     .skip-link {
       position: absolute; left: -9999px; top: 8px;
@@ -655,6 +674,70 @@
     tr.selected-row { background: var(--primary-soft) !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     td input.tbl-inp { padding: 4px 6px; font-size: 0.82rem; min-width: 72px; }
+    @media (max-width: 680px) {
+      .table-wrap.mobile-card-wrap { overflow-x: visible; overflow-y: auto; }
+      table.mobile-card-view { display: block; width: 100%; border-collapse: separate; border-spacing: 0; }
+      .mobile-card-view thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .mobile-card-view tbody,
+      .mobile-card-view tfoot { display: block; width: 100%; }
+      .mobile-card-view tbody tr {
+        display: block;
+        margin: 0 0 10px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .mobile-card-view tbody td {
+        display: grid;
+        grid-template-columns: minmax(78px, 32%) minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        padding: 8px;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .mobile-card-view tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .mobile-card-view tbody td[colspan] { display: block; }
+      .mobile-card-view tbody td[colspan]::before { content: none; }
+      .mobile-card-view tbody td input.tbl-inp { min-width: 0; width: 100%; }
+      .mobile-card-view tfoot tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 2px;
+        border-top: 2px solid var(--border-strong);
+      }
+      .mobile-card-view tfoot th,
+      .mobile-card-view tfoot td {
+        position: static;
+        display: block;
+        flex: 0 1 auto;
+        padding: 4px;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        white-space: normal;
+      }
+      .mobile-card-view tfoot .num { text-align: right; }
+    }
 
     /* Turkey SVG Map */
     .map-wrap {
@@ -792,6 +875,51 @@
       cursor: pointer;
     }
     .quick-help-option:hover { background: var(--secondary-soft); border-color: var(--secondary); }
+    .quick-help-question { display: grid; gap: 5px; }
+    .quick-help-question label,
+    .quick-help-settings label { color: var(--text); font-size: 0.78rem; font-weight: 800; }
+    .quick-help-question-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .quick-help-question input { min-width: 0; }
+    .quick-help-answer {
+      margin: 0;
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: var(--secondary-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+    .quick-help-faq,
+    .quick-help-settings {
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .quick-help-faq summary,
+    .quick-help-settings summary { color: var(--secondary); font-weight: 800; cursor: pointer; }
+    .quick-help-settings-content { display: grid; gap: 8px; padding-top: 8px; }
+    .quick-help-settings label { display: flex; align-items: center; gap: 8px; }
+    .quick-help-settings input { width: 18px; height: 18px; }
+    .back-to-top {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 997;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--secondary);
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #fff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+    .back-to-top[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
 
     /* Footer */
     footer.site-footer {
@@ -895,6 +1023,7 @@
       .toast { left: 10px; right: 10px; text-align: center; }
       .quick-help { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
       .quick-help-panel { width: min(320px, calc(100vw - 20px)); max-height: 58vh; }
+      .back-to-top { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); }
     }
 
     /* Print */
@@ -1516,6 +1645,12 @@
             </div>
           </div>
           <p class="card-sub">Sütun başlıklarına tıklayarak sıralayabilirsiniz. Hücrelere doğrudan yazarak düzenleme yapın; değişiklikler otomatik kaydedilir.</p>
+          <div class="alert-box alert-warn">Yedek dosyası bu tarayıcıdaki kayıtlarınızı ve kişisel bilgilerinizi içerebilir. Dosyayı güvenli bir yerde saklayın; portal sunucusuna yüklenmez.</div>
+          <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
+            <button class="btn btn-sm btn-secondary" type="button" onclick="exportLocalBackup()">Tüm Verileri JSON Yedekle</button>
+            <button class="btn btn-sm" type="button" onclick="document.getElementById('localBackupFile').click()">Yedekten Geri Yükle</button>
+            <input id="localBackupFile" type="file" accept="application/json,.json" hidden onchange="importLocalBackup(this.files[0]); this.value='';" />
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1982,6 +2117,14 @@
         <button id="quickHelpClose" class="quick-help-close" type="button" aria-label="Yardım menüsünü kapat">×</button>
       </div>
       <p class="quick-help-description">Bir konu seçin, ilgili sayfa bölümüne gidelim.</p>
+      <form id="quickHelpQuestionForm" class="quick-help-question">
+        <label for="quickHelpQuestion">Sayfa hakkında soru sorun</label>
+        <div class="quick-help-question-row">
+          <input id="quickHelpQuestion" type="text" placeholder="Örn. Verilerim nerede saklanıyor?" autocomplete="off" />
+          <button class="btn btn-sm btn-secondary" type="submit">Yanıtla</button>
+        </div>
+        <p id="quickHelpAnswer" class="quick-help-answer" role="status" aria-live="polite" hidden></p>
+      </form>
       <div class="quick-help-options">
         <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="afet-bolumu">🚨 Afet hazırlık rehberi</button>
         <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="afet-bolumu" data-help-disclosure="acil-canta-details">🎒 Acil durum çantası</button>
@@ -1993,9 +2136,17 @@
         <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="dogal-siparis" data-help-disclosure="dogalSiparisDetails">🍯 Doğal ürün siparişi</button>
         <button class="quick-help-option" type="button" data-help-target="iletisim">✉️ İletişim</button>
       </div>
+      <details class="quick-help-settings">
+        <summary>Görünüm ve erişilebilirlik</summary>
+        <div class="quick-help-settings-content">
+          <label><input id="highContrastToggle" type="checkbox" /> Yüksek kontrast</label>
+          <label><input id="largeTextToggle" type="checkbox" /> Büyük yazı</label>
+        </div>
+      </details>
     </div>
     <button id="quickHelpToggle" class="quick-help-toggle" type="button" aria-expanded="false" aria-controls="quickHelpPanel">🧭 Sayfa Yardımı</button>
   </aside>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Sayfanın başına dön" hidden>↑ Başa dön</button>
 
   <script>
   (function() {
@@ -2937,6 +3088,52 @@
     window.exportArchiveCSV = function() {
       downloadCSV('tablo-arsivi.csv', ['Tarih','Kategori','Açıklama','Tutar'], archiveRows.map(x => [x.date, x.cat, x.desc, x.amount]));
     };
+    window.exportLocalBackup = function() {
+      const data = {};
+      Object.keys(localStorage).filter(key => key.startsWith('mk_va_')).sort().forEach(key => {
+        data[key] = localStorage.getItem(key);
+      });
+      const backup = {
+        format: 'mk-va-local-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `vatandas-portali-yedek-${todayStr()}.json`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Tarayıcı kayıtları JSON dosyası olarak indirildi.');
+    };
+    window.importLocalBackup = async function(file) {
+      if (!file) return;
+      try {
+        const backup = JSON.parse(await file.text());
+        if (!backup || backup.format !== 'mk-va-local-backup' || backup.version !== 1 ||
+            !backup.data || typeof backup.data !== 'object' || Array.isArray(backup.data)) {
+          throw new Error('Yedek dosyasının biçimi veya sürümü desteklenmiyor.');
+        }
+        const entries = Object.entries(backup.data);
+        if (entries.some(([key, value]) => {
+          if (!key.startsWith('mk_va_') || typeof value !== 'string') return true;
+          try { JSON.parse(value); return false; }
+          catch { return true; }
+        })) {
+          throw new Error('Yedekte geçersiz kayıt bulundu; hiçbir veri geri yüklenmedi.');
+        }
+        const overwritten = entries.filter(([key]) => localStorage.getItem(key) !== null).length;
+        if (overwritten && !window.confirm(`${overwritten} mevcut kayıt yedektekilerle değiştirilecek; yedekte bulunmayan kayıtlar korunacak. Devam edilsin mi?`)) return;
+        entries.forEach(([key, value]) => localStorage.setItem(key, value));
+        toast(`${entries.length} kayıt geri yüklendi. Sayfa yenileniyor.`);
+        window.setTimeout(() => window.location.reload(), 250);
+      } catch (error) {
+        console.error('Yerel yedek geri yüklenemedi:', error);
+        toast(`Yedek geri yüklenemedi: ${error.message || 'Dosyayı kontrol edip tekrar deneyin.'}`);
+      }
+    };
 
     // Depreciation, Personnel & Year-end
     window.calcDep = function() {
@@ -2971,32 +3168,106 @@
     }
     window.toggleYR = function(i) { yrState[i] = !yrState[i]; LS.set('yearend', yrState); renderYearend(); };
 
+    function initResponsiveTables() {
+      document.querySelectorAll('.table-wrap table').forEach(table => {
+        table.classList.add('mobile-card-view');
+        table.parentElement.classList.add('mobile-card-wrap');
+        table.setAttribute('role', 'table');
+        if (table.tHead) {
+          table.tHead.setAttribute('role', 'rowgroup');
+          Array.from(table.tHead.rows).forEach(row => {
+            row.setAttribute('role', 'row');
+            Array.from(row.cells).forEach(cell => {
+              cell.setAttribute('role', 'columnheader');
+              cell.setAttribute('scope', 'col');
+            });
+          });
+        }
+        Array.from(table.tBodies).forEach(body => body.setAttribute('role', 'rowgroup'));
+        if (table.tFoot) table.tFoot.setAttribute('role', 'rowgroup');
+
+        const headerRows = table.tHead ? Array.from(table.tHead.rows) : [];
+        const headerRow = headerRows[headerRows.length - 1];
+        const labels = headerRow
+          ? Array.from(headerRow.cells).flatMap(cell =>
+              Array(cell.colSpan || 1).fill(cell.textContent.replace(/[⇅]/g, '').trim()))
+          : [];
+        const labelCells = () => {
+          Array.from(table.tBodies).forEach(body => {
+            Array.from(body.rows).forEach(row => {
+              row.setAttribute('role', 'row');
+              let column = 0;
+              Array.from(row.cells).forEach(cell => {
+                if (cell.tagName === 'TD') {
+                  cell.setAttribute('role', 'cell');
+                  if (cell.colSpan === 1) cell.dataset.label = labels[column] || (labels.length ? '' : `Sütun ${column + 1}`);
+                  else cell.dataset.label = '';
+                } else if (cell.tagName === 'TH') {
+                  cell.setAttribute('role', 'rowheader');
+                }
+                column += cell.colSpan || 1;
+              });
+            });
+          });
+        };
+        labelCells();
+        new MutationObserver(labelCells).observe(table, { childList: true, subtree: true });
+      });
+    }
+
     /* ---------- Global Search (Ctrl+K / /) ---------- */
     const sInp = document.getElementById('globalSearch');
     const sRes = document.getElementById('searchResults');
     function runSearch() {
-      const q = sInp.value.toLowerCase().trim();
+      const normalizeSearch = value => value.toLocaleLowerCase('tr-TR')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim();
+      const q = normalizeSearch(sInp.value);
       if (q.length < 2) { sRes.classList.remove('open'); return; }
       const hits = [];
+      const topicHits = [];
       INSTITUTIONS.forEach(x => {
-        if ((x.name + ' ' + x.cat + ' ' + x.desc).toLowerCase().includes(q))
+        if (normalizeSearch(x.name + ' ' + x.cat + ' ' + x.desc).includes(q))
           hits.push({ title: x.name, tag: 'Kurum', run: () => window.open(x.url, '_blank', 'noopener,noreferrer') });
       });
       PROVINCES.forEach(p => {
-        if ((p.p + ' ' + p.n + ' ' + p.a + ' ' + p.f).toLowerCase().includes(q))
+        if (normalizeSearch(p.p + ' ' + p.n + ' ' + p.a + ' ' + p.f).includes(q))
           hits.push({ title: `${p.p} — ${p.n} (Alan: 0${p.a})`, tag: 'İl', run: () => { switchTab('iller'); selectProvince(p.p); } });
       });
-      [
-        ['Deprem / Sel / Tsunami & Acil Çanta', 'Afet', () => jumpToSection('ana-panel','afet-bolumu')],
-        ['Doğal Pekmez & Tahin Sipariş', 'Sipariş', () => jumpToSection('ana-panel','dogal-siparis')],
-        ['Yaş & Boy-Kilo (VKİ) Hesaplayıcı', 'Araç', () => switchTab('hesaplayicilar')],
-        ['İnşaat Metraj & Teklif', 'İnşaat', () => switchTab('insaat')],
-        ['Faturalı Malzeme & Fiş Kuyruğu', 'Muhasebe', () => switchTab('muhasebe')]
-      ].forEach(([t, tg, fn]) => {
-        if (t.toLowerCase().includes(q)) hits.push({ title: t, tag: tg, run: fn });
+      const openSubtab = (tabId, subtabId) => {
+        switchTab(tabId);
+        const button = document.querySelector(`.subtab-btn[data-sub="${subtabId}"]`);
+        if (button) button.click();
+      };
+      const pages = [
+        { title: 'Acil Durum Çantası', tag: 'Afet', terms: 'deprem sel tsunami hazırlık ihtiyaç listesi', run: () => {
+          jumpToSection('ana-panel', 'afet-bolumu');
+          const kit = document.getElementById('acil-canta-details');
+          if (kit) kit.open = true;
+        } },
+        { title: 'Afet Hazırlık Rehberi', tag: 'Afet', terms: 'deprem sel tsunami acil durum', run: () => jumpToSection('ana-panel', 'afet-bolumu') },
+        { title: 'Resmi Kurum Bağlantıları', tag: 'Kurum', terms: 'e-devlet kamu belediye başvuru', run: () => jumpToSection('ana-panel', 'kurum-baglantilari') },
+        { title: '81 İl ve Mesafe Rehberi', tag: 'İl', terms: 'şehir harita yol km osmaniye', run: () => switchTab('iller') },
+        { title: 'VKİ Hesaplayıcı', tag: 'Araç', terms: 'yaş boy kilo beden kitle endeksi', run: () => openSubtab('hesaplayicilar', 'calc-vki') },
+        { title: 'Kredi / Taksit Hesaplayıcı', tag: 'Araç', terms: 'faiz taksit ödeme kredi', run: () => openSubtab('hesaplayicilar', 'calc-kredi') },
+        { title: 'KDV Hesaplayıcı', tag: 'Araç', terms: 'vergi matrah dahil hariç', run: () => openSubtab('hesaplayicilar', 'calc-kdv') },
+        { title: 'Ölçü Dönüştürücü', tag: 'Araç', terms: 'birim metrekare metre litre dönüşüm', run: () => openSubtab('hesaplayicilar', 'calc-birim') },
+        { title: 'IBAN Kontrol', tag: 'Araç', terms: 'banka hesap doğrulama', run: () => openSubtab('hesaplayicilar', 'calc-iban') },
+        { title: 'Asgari İhtiyaç ve Okul Hesabı', tag: 'Araç', terms: 'gıda okul market bütçe', run: () => openSubtab('hesaplayicilar', 'calc-ihtiyac') },
+        { title: 'İnşaat Metraj ve Teklif', tag: 'İnşaat', terms: 'malzeme maliyet hakediş beton demir', run: () => switchTab('insaat') },
+        { title: 'Faturalı Malzeme ve Gider', tag: 'Muhasebe', terms: 'fatura gider işletme belge', run: () => openSubtab('muhasebe', 'acc-faturalar') },
+        { title: 'Fiş Kuyruğu', tag: 'Muhasebe', terms: 'fiş kdv kuyruk bekleyen kayıt', run: () => openSubtab('muhasebe', 'acc-kuyruk') },
+        { title: 'Çevrimdışı Tablo Arşivi', tag: 'Muhasebe', terms: 'arşiv yedek geri yükle json csv', run: () => openSubtab('muhasebe', 'acc-arsiv') },
+        { title: 'Amortisman ve Yıl Sonu', tag: 'Muhasebe', terms: 'personel tahakkuk kapanış', run: () => openSubtab('muhasebe', 'acc-yil') },
+        { title: 'Doğal Ürün Siparişi', tag: 'Sipariş', terms: 'pekmez tahin whatsapp ürün', run: () => jumpToSection('ana-panel', 'dogal-siparis') },
+        { title: 'İletişim', tag: 'Sayfa', terms: 'destek mesaj e-posta telefon', run: () => document.getElementById('iletisim')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) },
+        { title: 'Sayfa Yardımı', tag: 'Yardım', terms: 'nasıl kullanılır yardım asistan', run: () => document.getElementById('quickHelpToggle')?.click() }
+      ];
+      pages.forEach(page => {
+        if (normalizeSearch(page.title + ' ' + page.terms).includes(q))
+          topicHits.push({ title: page.title, tag: page.tag, run: page.run });
       });
 
-      const top = hits.slice(0, 12);
+      const top = [...topicHits, ...hits].slice(0, 12);
       if (!top.length) {
         sRes.innerHTML = '<div class="search-item" style="color:var(--muted);">Sonuç bulunamadı.</div>';
       } else {
@@ -3017,6 +3288,36 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sInp.focus(); }
       else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); sInp.focus(); }
       else if (e.key === 'Escape') sRes.classList.remove('open');
+    });
+
+    function initAccessibilityPreferences() {
+      const contrastToggle = document.getElementById('highContrastToggle');
+      const largeTextToggle = document.getElementById('largeTextToggle');
+      const saved = LS.get('accessibility', {});
+      const preferences = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+      if (!contrastToggle || !largeTextToggle) return;
+
+      contrastToggle.checked = preferences.highContrast === true;
+      largeTextToggle.checked = preferences.largeText === true;
+      const apply = () => {
+        document.body.classList.toggle('high-contrast', contrastToggle.checked);
+        document.documentElement.dataset.textSize = largeTextToggle.checked ? 'large' : 'normal';
+        LS.set('accessibility', {
+          highContrast: contrastToggle.checked,
+          largeText: largeTextToggle.checked
+        });
+      };
+      contrastToggle.addEventListener('change', apply);
+      largeTextToggle.addEventListener('change', apply);
+      apply();
+    }
+
+    const backToTop = document.getElementById('backToTop');
+    const updateBackToTop = () => { backToTop.hidden = window.scrollY < 360; };
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    backToTop.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
     /* ---------- Init ---------- */
@@ -3107,10 +3408,13 @@
     calcDep();
     calcPer();
     renderYearend();
+    initResponsiveTables();
+    initAccessibilityPreferences();
+    updateBackToTop();
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=13', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=14', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
@@ -3151,6 +3455,40 @@
         } else if (option.dataset.helpTab) {
           window.switchTab(option.dataset.helpTab);
         }
+      });
+      const questionForm = document.getElementById('quickHelpQuestionForm');
+      const questionInput = document.getElementById('quickHelpQuestion');
+      const answer = document.getElementById('quickHelpAnswer');
+      const normalize = value => value.toLocaleLowerCase('tr-TR')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/ı/g, 'i').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const faq = [
+        { keys: ['veri', 'sakla', 'gizlilik', 'yedek', 'tarayıcı', 'notlar', 'favori', 'vkn', 'işletme', 'muhasebe', 'fatura', 'arşiv'], answer: 'Notlarınız, favorileriniz, acil çanta işaretleriniz ve iş kayıtlarınız bu tarayıcıda saklanır. Muhasebe arşivinden JSON yedeği indirebilir veya yedeği geri yükleyebilirsiniz. Yedek dosyası kişisel bilgiler içerebilir; güvenli saklayın.' },
+        { keys: ['resmi kurum', 'e devlet', 'belediye'], answer: 'Portal bağımsız bir bilgilendirme ve yönlendirme sayfasıdır; resmi devlet kurumu değildir. Resmi başvuru ve işlemlerinizi bağlantıların açtığı kurum sitelerinde tamamlayın.' },
+        { keys: ['afet', 'deprem', 'sel', 'tsunami', 'acil çanta'], answer: 'Afet hazırlık rehberi ve acil durum çantası listesi ana sayfadaki Afet Hazırlık bölümünde. Hızlı erişim için bu paneldeki “Acil durum çantası” seçeneğini kullanabilirsiniz.' },
+        { keys: ['il', 'şehir', 'mesafe', 'kilometre', 'yol'], answer: 'İl rehberinden şehir seçerek kuş uçuşu ve yaklaşık kara yolu mesafelerini görüntüleyebilirsiniz. Mesafeler tahminidir; yol ve trafik koşulları değişebilir.' },
+        { keys: ['hesaplayıcı', 'hesap', 'kdv', 'kredi', 'iban', 'vki'], answer: 'Hesaplayıcı sonuçları girilen bilgilere dayalı yaklaşık sonuçlardır; resmi, hukuki veya mali danışmanlık yerine geçmez. Güncel oran ve koşulları ilgili kurumdan doğrulayın.' },
+        { keys: ['inşaat', 'metraj', 'teklif', 'malzeme'], answer: 'İnşaat ve metraj bölümünde miktar ve maliyetleri düzenleyip teklif özeti hazırlayabilirsiniz. Fiyatlar kullanıcı tarafından girilir ve tahmin niteliğindedir.' },
+        { keys: ['sipariş', 'pekmez', 'tahin', 'whatsapp'], answer: 'Doğal ürün siparişinde WhatsApp mesaj taslağı hazırlanır. Mesaj, siz WhatsApp uygulamasında gönder tuşuna basmadıkça gönderilmez.' },
+        { keys: ['iletişim', 'mesaj', 'destek'], answer: 'İletişim bölümündeki seçenekler ilgili mesaj veya e-posta uygulamasını açar. İçeriği inceleyip göndermeden önce düzenleyebilirsiniz.' }
+      ];
+      questionForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const question = normalize(questionInput.value);
+        if (question.length < 2) {
+          answer.textContent = 'Lütfen sorunuzu biraz daha ayrıntılı yazın.';
+        } else {
+          const match = faq.find(item => item.keys.some(key => {
+            const normalizedKey = normalize(key);
+            return normalizedKey.length <= 2
+              ? question.split(' ').includes(normalizedKey)
+              : question.includes(normalizedKey);
+          }));
+          answer.textContent = match
+            ? match.answer
+            : 'Bu ifadeyle eşleşen bir yanıt bulamadım. Bölüm seçeneklerini kullanabilir veya arama kutusunda konu başlığını arayabilirsiniz.';
+        }
+        answer.hidden = false;
       });
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !panel.hidden) setPanelOpen(false);
