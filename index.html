@@ -557,6 +557,7 @@
     .star-btn.starred { color: #D97706; border-color: #F59E0B; background: #FFFBEB; }
 
     .inst-categories { display: grid; gap: 10px; }
+    details:not([open]) > :not(summary) { display: none; }
     .inst-category {
       min-width: 0;
       border: 1px solid var(--border);
@@ -574,11 +575,17 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .inst-category summary span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .order-card { align-self: start; overflow: hidden; }
+    .card.order-card { padding: 0; }
+    .order-card > details > summary { border-bottom: 1px solid var(--border); }
+    .inst-category summary span:first-child { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
     .inst-category summary span:last-child {
-      flex-shrink: 0;
+      flex: 0 1 auto;
+      max-width: 45%;
       color: var(--muted);
       font-size: 0.78rem;
+      text-align: right;
+      white-space: normal;
     }
     .inst-category-grid {
       display: grid;
@@ -1005,40 +1012,47 @@
 
       <!-- Natural Order & Quick Notes side by side -->
       <div class="grid-2">
-        <div class="card card-warm" id="dogal-siparis">
-          <div class="card-title">
-            <span>🍯 Doğal Ürünler Hızlı Sipariş</span>
-            <a class="btn btn-sm" href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">@mkalayci80 ↗</a>
-          </div>
-          <p class="card-sub">Ev yapımı doğal üzüm pekmezi, tahin ve bal için sipariş özetini oluşturup WhatsApp ile paylaşabilirsiniz.</p>
+        <div class="card card-warm inst-category order-card" id="dogal-siparis">
+          <details open>
+            <summary>
+              <span>🍯 Doğal Ürünler Hızlı Sipariş</span>
+              <span>Aç / Kapat</span>
+            </summary>
+            <div class="emergency-category-content">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                <a class="btn btn-sm" href="https://www.instagram.com/mkalayci80/" target="_blank" rel="noopener noreferrer">@mkalayci80 ↗</a>
+              </div>
+              <p class="card-sub">Ev yapımı doğal üzüm pekmezi, tahin ve bal için sipariş özetini oluşturup WhatsApp ile paylaşabilirsiniz.</p>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Ürün</th><th class="num">Birim Fiyat (TL)</th><th class="num">Adet / Kg</th><th class="num">Tutar</th></tr>
-              </thead>
-              <tbody id="orderRows"></tbody>
-              <tfoot>
-                <tr>
-                  <th colspan="3">Tahmini Toplam</th>
-                  <th class="num" id="orderTotal">0,00 TL</th>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Ürün</th><th class="num">Birim Fiyat (TL)</th><th class="num">Adet / Kg</th><th class="num">Tutar</th></tr>
+                  </thead>
+                  <tbody id="orderRows"></tbody>
+                  <tfoot>
+                    <tr>
+                      <th colspan="3">Tahmini Toplam</th>
+                      <th class="num" id="orderTotal">0,00 TL</th>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
 
-          <div class="form-row" style="margin-top:10px;">
-            <label class="fld">Ad / Not / Teslimat İlçesi
-              <input type="text" id="orderNote" placeholder="Örn: Düziçi elden teslim / kargo" />
-            </label>
-            <label class="fld">İsteğe Bağlı WhatsApp No (905...)
-              <input type="tel" id="waPhone" placeholder="Boş bırakılırsa kişi seçtirir" />
-            </label>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            <button class="btn btn-ok" onclick="sendOrderWA()">📲 WhatsApp Sipariş Mesajı</button>
-            <button class="btn" onclick="copyOrderText()">📋 Mesajı Kopyala</button>
-          </div>
+              <div class="form-row" style="margin-top:10px;">
+                <label class="fld">Ad / Not / Teslimat İlçesi
+                  <input type="text" id="orderNote" placeholder="Örn: Düziçi elden teslim / kargo" />
+                </label>
+                <label class="fld">İsteğe Bağlı WhatsApp No (905...)
+                  <input type="tel" id="waPhone" placeholder="Boş bırakılırsa kişi seçtirir" />
+                </label>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn btn-ok" onclick="sendOrderWA()">📲 WhatsApp Sipariş Mesajı</button>
+                <button class="btn" onclick="copyOrderText()">📋 Mesajı Kopyala</button>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div class="card">
