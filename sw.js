@@ -1,4 +1,4 @@
-const CACHE = 'mk-va-v14';
+const CACHE = 'mk-va-v15';
 const ASSETS = ['./', './index.html', './manifest.json?v=12', './manifest.webmanifest?v=12', './assets/tr.svg?v=6', './assets/favicon-16.png?v=12', './assets/favicon-32.png?v=12', './assets/mk-logo-512.png?v=12', './assets/mk-logo-512-maskable.png?v=12', './assets/mk-logo-192.png?v=12', './assets/mk-logo-64.png?v=12', './assets/apple-touch-icon.png?v=12'];
 
 self.addEventListener('install', e => {

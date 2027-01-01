@@ -875,6 +875,35 @@
       cursor: pointer;
     }
     .quick-help-option:hover { background: var(--secondary-soft); border-color: var(--secondary); }
+    details.note-disclosure {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    details.note-disclosure > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 11px 12px;
+      color: var(--primary);
+      font-weight: 900;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.note-disclosure > summary::-webkit-details-marker { display: none; }
+    details.note-disclosure > summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    details.note-disclosure[open] > summary::after { content: "−"; }
+    details.note-disclosure:not([open]) > :not(summary) { display: none; }
+    .note-disclosure-body { padding: 12px; border-top: 1px solid var(--border); }
+    .note-disclosure-body .card-sub { margin-top: 0; }
     .quick-help-question { display: grid; gap: 5px; }
     .quick-help-question label,
     .quick-help-settings label { color: var(--text); font-size: 0.78rem; font-weight: 800; }
@@ -1074,7 +1103,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="hesaplayicilar">🧮 Hesaplayıcılar</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="insaat">🏗️ İnşaat &amp; Metraj</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="muhasebe">📒 Faturalı &amp; Muhasebe</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="teknik">⚙️ API &amp; Yayın</button>
+        <a class="tab-btn" href="https://www.erenkalayci.com/" target="_blank" rel="noopener noreferrer" role="tab" aria-selected="false">🌐 Dost Site</a>
         <a class="tab-btn" href="#iletisim" role="tab" aria-selected="false">✉️ İletişim</a>
       </div>
     </nav>
@@ -1267,17 +1296,19 @@
           </details>
         </div>
 
-        <div class="card">
-          <div class="card-title">
+        <details class="note-disclosure" id="vatandas-notlari">
+          <summary>
             <span>📝 Hızlı Vatandaş Notları</span>
-            <small style="font-size:0.75rem;color:var(--muted);">Tarayıcıda çevrimdışı saklanır</small>
+          </summary>
+          <div class="note-disclosure-body">
+            <p class="card-sub">Tarayıcıda çevrimdışı saklanır.</p>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="noteInput" placeholder="Hatırlatma, takip no, yapılacak iş yazın..." />
+              <button class="btn btn-primary" onclick="addNote()">Ekle</button>
+            </div>
+            <div id="noteList" class="note-list"></div>
           </div>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="noteInput" placeholder="Hatırlatma, takip no, yapılacak iş yazın..." />
-            <button class="btn btn-primary" onclick="addNote()">Ekle</button>
-          </div>
-          <div id="noteList" class="note-list"></div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1702,27 +1733,6 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: API & YAYIN ==================== -->
-    <section id="tab-teknik" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <h2 class="card-title">⚙️ Ücretsiz API Alternatifleri &amp; GitHub Pages Yayın Özeti</h2>
-        <p class="card-sub">Borsa/döviz/altın bandı ve bozuk QR kod modülü isteğiniz üzerine kaldırılmıştır. İleride canlı veri eklemek isterseniz anahtarsız / tarayıcı uyumlu alternatifler:</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>İhtiyaç</th><th>Ücretsiz Servis</th><th>Not</th></tr></thead>
-            <tbody>
-              <tr><td>Hava Durumu</td><td>Open-Meteo API</td><td>API anahtarı gerekmez, doğrudan JSON/CORS destekli.</td></tr>
-              <tr><td>Döviz (İleride İstenirse)</td><td>Frankfurter API (ECB)</td><td>Ücretsiz ve sade JSON çıktı; altın için uygun değildir.</td></tr>
-              <tr><td>Harita / Adres Arama</td><td>OpenStreetMap / Nominatim</td><td>Kullanım limiti dahilinde ücretsiz; kaynak gösterimi gerekir.</td></tr>
-              <tr><td>Son Depremler</td><td>AFAD / Kandilli resmi sayfaları</td><td>CORS engeli olmaması için doğrudan resmi bağlantıyla açılır.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="alert-box alert-ok" style="margin-top:14px;">
-          <strong>GitHub Pages Yayın Notu:</strong> Bu ZIP içindeki <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>.nojekyll</code> ve <code>CNAME</code> dosyalarını doğrudan GitHub deponuzun ana klasörüne (<code>main</code> dalına) yükleyin. <code>.nojekyll</code> dosyası Jekyll derleme hatalarını engeller.
-        </div>
-      </div>
-    </section>
 <section id="iletisim" class="mk-contact-grid" aria-label="İletişim">
   <!-- Sol Kart: Doğrudan İletişim Kanalları -->
   <article class="mk-contact-card">
@@ -3414,7 +3424,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=14', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=15', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
