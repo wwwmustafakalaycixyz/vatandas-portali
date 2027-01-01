@@ -3476,7 +3476,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=18', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=19', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
@@ -3487,8 +3487,10 @@
       const closeButton = document.getElementById('quickHelpClose');
       const musicToggle = document.getElementById('musicToggle');
       const musicStatus = document.getElementById('musicStatus');
-      let audioContext = null;
-      let musicTimer = null;
+      const ambientTrack = new Audio('./assets/calm-ambient.mp3?v=19');
+      ambientTrack.loop = true;
+      ambientTrack.preload = 'auto';
+      ambientTrack.volume = 0.28;
       let musicPlaying = false;
 
       function setPanelOpen(isOpen) {
@@ -3500,133 +3502,26 @@
 
       toggle.addEventListener('click', () => setPanelOpen(panel.hidden));
       closeButton.addEventListener('click', () => setPanelOpen(false));
-      async function stopMusic() {
-        if (!audioContext) return;
-        window.clearInterval(musicTimer);
-        musicTimer = null;
-        const context = audioContext;
-        audioContext = null;
+      function stopMusic() {
+        ambientTrack.pause();
+        ambientTrack.currentTime = 0;
         musicPlaying = false;
         musicToggle.setAttribute('aria-pressed', 'false');
         musicToggle.textContent = '♫ Müzik';
         musicToggle.setAttribute('aria-label', 'Fon müziğini başlat');
         musicToggle.title = 'Fon müziğini başlat';
         musicStatus.textContent = 'Fon müziği durduruldu.';
-        await context.close();
+        try { localStorage.setItem('mk_va_ambientMusic', 'false'); } catch {}
       }
       async function startMusic() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) throw new Error('Bu tarayıcı fon müziği çalmayı desteklemiyor.');
-
-        const context = new AudioContextClass();
-        audioContext = context;
-        const master = context.createGain();
-        master.gain.value = 0.13;
-        const compressor = context.createDynamicsCompressor();
-        compressor.threshold.value = -28;
-        compressor.knee.value = 20;
-        compressor.ratio.value = 5;
-        master.connect(compressor);
-        compressor.connect(context.destination);
-
-        const delay = context.createDelay(1);
-        delay.delayTime.value = 0.36;
-        const feedback = context.createGain();
-        feedback.gain.value = 0.16;
-        const delayFilter = context.createBiquadFilter();
-        delayFilter.type = 'lowpass';
-        delayFilter.frequency.value = 1800;
-        delay.connect(feedback);
-        feedback.connect(delayFilter);
-        delayFilter.connect(delay);
-        delay.connect(compressor);
-
-        const padBus = context.createGain();
-        padBus.gain.value = 0.22;
-        padBus.connect(master);
-        padBus.connect(delay);
-
-        const chordProgression = [
-          [45, 52, 57, 60],
-          [50, 57, 60, 64],
-          [43, 50, 55, 59],
-          [48, 55, 60, 62]
-        ];
-        const padOscillators = [];
-        chordProgression[0].forEach((midi, voiceIndex) => {
-          [-5, 5].forEach(detune => {
-            const oscillator = context.createOscillator();
-            const gain = context.createGain();
-            oscillator.type = voiceIndex % 2 ? 'triangle' : 'sine';
-            oscillator.detune.value = detune;
-            oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
-            gain.gain.value = 0.055;
-            oscillator.connect(gain);
-            gain.connect(padBus);
-            oscillator.start();
-            padOscillators.push({ oscillator, gain, detune });
-          });
-        });
-
-        const melody = [69, 64, 67, 71, 69, 64, 62, 67, 69, 72, 67, 64, 62, 64, 67, 60];
-        const bass = [45, 38, 43, 36];
-        let beat = 0;
-        const midiToFrequency = midi => 440 * Math.pow(2, (midi - 69) / 12);
-        const playTone = (midi, volume, duration, type, destination) => {
-          const now = context.currentTime;
-          const oscillator = context.createOscillator();
-          const gain = context.createGain();
-          oscillator.type = type;
-          oscillator.frequency.setValueAtTime(midiToFrequency(midi), now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-          oscillator.connect(gain);
-          gain.connect(destination);
-          oscillator.start(now);
-          oscillator.stop(now + duration + 0.05);
-        };
-        const playBeat = () => {
-          const now = context.currentTime;
-          const bar = Math.floor(beat / 8) % chordProgression.length;
-          const inBar = beat % 8;
-          if (inBar === 0) {
-            const chord = chordProgression[bar];
-            let voice = 0;
-            padOscillators.forEach(({ oscillator, gain }) => {
-              const midi = chord[voice % chord.length];
-              voice += 1;
-              oscillator.frequency.setTargetAtTime(midiToFrequency(midi), now, 1.1);
-              gain.gain.setTargetAtTime(0.045, now, 0.25);
-            });
-          }
-          if (inBar === 0 || inBar === 4) {
-            playTone(bass[(beat / 8) % bass.length], 0.07, 1.15, 'triangle', master);
-          }
-          if (inBar !== 2 && inBar !== 6) {
-            playTone(melody[(beat * 3 + bar) % melody.length], 0.055, 1.05, 'sine', delay);
-          }
-          if (inBar === 6) {
-            playTone(melody[(beat + 5) % melody.length] + 12, 0.025, 0.72, 'triangle', master);
-          }
-          beat += 1;
-        };
-
-        try {
-          await context.resume();
-          playBeat();
-          musicTimer = window.setInterval(playBeat, 820);
-          musicPlaying = true;
-          musicToggle.setAttribute('aria-pressed', 'true');
-          musicToggle.textContent = '♫ Dur';
-          musicToggle.setAttribute('aria-label', 'Fon müziğini durdur');
-          musicToggle.title = 'Fon müziğini durdur';
-          musicStatus.textContent = 'Hafif fon müziği çalıyor. İstediğinizde durdurabilirsiniz.';
-        } catch (error) {
-          await context.close();
-          audioContext = null;
-          throw error;
-        }
+        await ambientTrack.play();
+        musicPlaying = true;
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicToggle.textContent = '♫ Dur';
+        musicToggle.setAttribute('aria-label', 'Fon müziğini durdur');
+        musicToggle.title = 'Fon müziğini durdur';
+        musicStatus.textContent = 'Dinlendirici fon müziği çalıyor.';
+        try { localStorage.setItem('mk_va_ambientMusic', 'true'); } catch {}
       }
       musicToggle.addEventListener('click', async () => {
         musicToggle.disabled = true;
@@ -3640,6 +3535,23 @@
           musicToggle.disabled = false;
         }
       });
+      ambientTrack.addEventListener('error', () => {
+        musicPlaying = false;
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicToggle.textContent = '♫ Müzik';
+        musicStatus.textContent = 'Müzik dosyası yüklenemedi.';
+      });
+      let resumeOnFirstGesture = false;
+      try { resumeOnFirstGesture = localStorage.getItem('mk_va_ambientMusic') === 'true'; } catch {}
+      if (resumeOnFirstGesture) {
+        const resumePreferredMusic = event => {
+          if (event.target && event.target.closest('#musicToggle')) return;
+          if (musicPlaying) return;
+          startMusic().catch(() => {});
+        };
+        document.addEventListener('pointerdown', resumePreferredMusic, { once: true });
+        document.addEventListener('keydown', resumePreferredMusic, { once: true });
+      }
       panel.addEventListener('click', event => {
         const option = event.target.closest('.quick-help-option');
         if (!option) return;
