@@ -928,6 +928,8 @@
     .quick-help-settings-content { display: grid; gap: 8px; padding-top: 8px; }
     .quick-help-settings label { display: flex; align-items: center; gap: 8px; }
     .quick-help-settings input { width: 18px; height: 18px; }
+    .quick-help-music-button { width: 100%; min-height: 40px; text-align: left; }
+    .quick-help-music-status { margin: 0; color: var(--muted); font-size: 0.76rem; }
     .back-to-top {
       position: fixed;
       right: max(12px, env(safe-area-inset-right));
@@ -2151,6 +2153,13 @@
         <div class="quick-help-settings-content">
           <label><input id="highContrastToggle" type="checkbox" /> Yüksek kontrast</label>
           <label><input id="largeTextToggle" type="checkbox" /> Büyük yazı</label>
+        </div>
+      </details>
+      <details class="quick-help-settings">
+        <summary>Hafif fon müziği</summary>
+        <div class="quick-help-settings-content">
+          <button id="musicToggle" class="btn quick-help-music-button" type="button" aria-pressed="false">▶ Fon müziğini başlat</button>
+          <p id="musicStatus" class="quick-help-music-status" role="status" aria-live="polite">Müzik otomatik başlamaz; istediğinizde buradan açabilirsiniz.</p>
         </div>
       </details>
     </div>
@@ -3424,7 +3433,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=15', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=16', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
@@ -3433,6 +3442,11 @@
       const toggle = document.getElementById('quickHelpToggle');
       const panel = document.getElementById('quickHelpPanel');
       const closeButton = document.getElementById('quickHelpClose');
+      const musicToggle = document.getElementById('musicToggle');
+      const musicStatus = document.getElementById('musicStatus');
+      let audioContext = null;
+      let musicTimer = null;
+      let musicPlaying = false;
 
       function setPanelOpen(isOpen) {
         panel.hidden = !isOpen;
@@ -3443,6 +3457,96 @@
 
       toggle.addEventListener('click', () => setPanelOpen(panel.hidden));
       closeButton.addEventListener('click', () => setPanelOpen(false));
+      async function stopMusic() {
+        if (!audioContext) return;
+        window.clearInterval(musicTimer);
+        musicTimer = null;
+        const context = audioContext;
+        audioContext = null;
+        musicPlaying = false;
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicToggle.textContent = '▶ Fon müziğini başlat';
+        musicStatus.textContent = 'Fon müziği durduruldu.';
+        await context.close();
+      }
+      async function startMusic() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error('Bu tarayıcı fon müziği çalmayı desteklemiyor.');
+
+        const context = new AudioContextClass();
+        audioContext = context;
+        const master = context.createGain();
+        master.gain.value = 0.2;
+        master.connect(context.destination);
+
+        const chordProgression = [
+          [48, 52, 55],
+          [45, 48, 52],
+          [41, 45, 48],
+          [43, 47, 50]
+        ];
+        const padOscillators = chordProgression[0].map(midi => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+          gain.gain.value = 0.12;
+          oscillator.connect(gain);
+          gain.connect(master);
+          oscillator.start();
+          return oscillator;
+        });
+        const melody = [60, 64, 67, 72, 67, 64, 62, 67, 60, 64, 69, 72, 69, 64, 62, 64];
+        let beat = 0;
+        const playBeat = () => {
+          const now = context.currentTime;
+          if (beat % 4 === 0) {
+            const chord = chordProgression[(beat / 4) % chordProgression.length];
+            padOscillators.forEach((oscillator, index) => {
+              oscillator.frequency.setTargetAtTime(440 * Math.pow(2, (chord[index] - 69) / 12), now, 0.7);
+            });
+          }
+
+          const note = context.createOscillator();
+          const envelope = context.createGain();
+          note.type = 'sine';
+          note.frequency.value = 440 * Math.pow(2, (melody[beat % melody.length] - 69) / 12);
+          envelope.gain.setValueAtTime(0.0001, now);
+          envelope.gain.exponentialRampToValueAtTime(0.09, now + 0.08);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+          note.connect(envelope);
+          envelope.connect(master);
+          note.start(now);
+          note.stop(now + 0.74);
+          beat += 1;
+        };
+
+        try {
+          await context.resume();
+          playBeat();
+          musicTimer = window.setInterval(playBeat, 820);
+          musicPlaying = true;
+          musicToggle.setAttribute('aria-pressed', 'true');
+          musicToggle.textContent = '⏹ Fon müziğini durdur';
+          musicStatus.textContent = 'Hafif fon müziği çalıyor. İstediğinizde durdurabilirsiniz.';
+        } catch (error) {
+          await context.close();
+          audioContext = null;
+          throw error;
+        }
+      }
+      musicToggle.addEventListener('click', async () => {
+        musicToggle.disabled = true;
+        try {
+          if (musicPlaying) await stopMusic();
+          else await startMusic();
+        } catch (error) {
+          console.error('Fon müziği başlatılamadı:', error);
+          musicStatus.textContent = error.message || 'Fon müziği başlatılamadı.';
+        } finally {
+          musicToggle.disabled = false;
+        }
+      });
       panel.addEventListener('click', event => {
         const option = event.target.closest('.quick-help-option');
         if (!option) return;
