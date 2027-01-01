@@ -820,6 +820,28 @@
       cursor: pointer;
     }
     .quick-help-toggle:hover { background: #162B47; }
+    .quick-help-toggle-row { display: flex; align-items: center; gap: 7px; }
+    .quick-help-music-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--secondary);
+      box-shadow: var(--shadow-md);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .quick-help-music-toggle[aria-pressed="true"] {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
     .quick-help-panel {
       position: absolute;
       left: 0;
@@ -2155,15 +2177,12 @@
           <label><input id="largeTextToggle" type="checkbox" /> Büyük yazı</label>
         </div>
       </details>
-      <details class="quick-help-settings">
-        <summary>Hafif fon müziği</summary>
-        <div class="quick-help-settings-content">
-          <button id="musicToggle" class="btn quick-help-music-button" type="button" aria-pressed="false">▶ Fon müziğini başlat</button>
-          <p id="musicStatus" class="quick-help-music-status" role="status" aria-live="polite">Müzik otomatik başlamaz; istediğinizde buradan açabilirsiniz.</p>
-        </div>
-      </details>
     </div>
-    <button id="quickHelpToggle" class="quick-help-toggle" type="button" aria-expanded="false" aria-controls="quickHelpPanel">🧭 Sayfa Yardımı</button>
+    <div class="quick-help-toggle-row">
+      <button id="quickHelpToggle" class="quick-help-toggle" type="button" aria-expanded="false" aria-controls="quickHelpPanel">🧭 Sayfa Yardımı</button>
+      <button id="musicToggle" class="quick-help-music-toggle" type="button" aria-pressed="false" aria-label="Fon müziğini başlat" title="Fon müziğini başlat">♫ Müzik</button>
+    </div>
+    <p id="musicStatus" class="quick-help-music-status" role="status" aria-live="polite" hidden></p>
   </aside>
   <button id="backToTop" class="back-to-top" type="button" aria-label="Sayfanın başına dön" hidden>↑ Başa dön</button>
 
@@ -3433,7 +3452,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=16', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=17', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
@@ -3465,7 +3484,9 @@
         audioContext = null;
         musicPlaying = false;
         musicToggle.setAttribute('aria-pressed', 'false');
-        musicToggle.textContent = '▶ Fon müziğini başlat';
+        musicToggle.textContent = '♫ Müzik';
+        musicToggle.setAttribute('aria-label', 'Fon müziğini başlat');
+        musicToggle.title = 'Fon müziğini başlat';
         musicStatus.textContent = 'Fon müziği durduruldu.';
         await context.close();
       }
@@ -3527,7 +3548,9 @@
           musicTimer = window.setInterval(playBeat, 820);
           musicPlaying = true;
           musicToggle.setAttribute('aria-pressed', 'true');
-          musicToggle.textContent = '⏹ Fon müziğini durdur';
+          musicToggle.textContent = '♫ Dur';
+          musicToggle.setAttribute('aria-label', 'Fon müziğini durdur');
+          musicToggle.title = 'Fon müziğini durdur';
           musicStatus.textContent = 'Hafif fon müziği çalıyor. İstediğinizde durdurabilirsiniz.';
         } catch (error) {
           await context.close();
