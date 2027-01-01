@@ -712,6 +712,87 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Page help menu alongside the external assistant */
+    .quick-help {
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 998;
+      font-size: 0.88rem;
+    }
+    .quick-help-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--secondary);
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .quick-help-toggle:hover { background: #162B47; }
+    .quick-help-panel {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      display: grid;
+      gap: 9px;
+      width: min(340px, calc(100vw - 24px));
+      max-height: min(62vh, 480px);
+      overflow-y: auto;
+      padding: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+    .quick-help-panel[hidden] { display: none; }
+    .quick-help-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--primary);
+    }
+    .quick-help-close {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .quick-help-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .quick-help-options { display: grid; gap: 6px; }
+    .quick-help-option {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-warm);
+      color: var(--secondary);
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+    .quick-help-option:hover { background: var(--secondary-soft); border-color: var(--secondary); }
+
     /* Footer */
     footer.site-footer {
       background: #2C1D15;
@@ -812,6 +893,8 @@
       .ticker-head { align-items: flex-start; gap: 8px; }
       .ticker-head small { text-align: right; }
       .toast { left: 10px; right: 10px; text-align: center; }
+      .quick-help { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+      .quick-help-panel { width: min(320px, calc(100vw - 20px)); max-height: 58vh; }
     }
 
     /* Print */
@@ -969,7 +1052,7 @@
             </details>
           </section>
           <section class="inst-category">
-            <details>
+            <details id="acil-canta-details">
               <summary>
                 <span>🎒 Acil Durum Çantası Kontrol Listesi</span>
                 <span><span id="kitCount">0/0</span> hazır</span>
@@ -999,7 +1082,7 @@
       </div>
 
       <!-- Resmi Kurumlar -->
-      <div class="card">
+      <div class="card" id="kurum-baglantilari">
         <div class="card-title">
           <span>🏛️ Resmi Kurum &amp; Kamu Hizmeti Bağlantıları</span>
           <select id="instCatFilter" aria-label="Kurum kategorisi filtrele" style="max-width:210px;">
@@ -1013,7 +1096,7 @@
       <!-- Natural Order & Quick Notes side by side -->
       <div class="grid-2">
         <div class="card card-warm inst-category order-card" id="dogal-siparis">
-          <details open>
+          <details id="dogalSiparisDetails" open>
             <summary>
               <span>🍯 Doğal Ürünler Hızlı Sipariş</span>
               <span>Aç / Kapat</span>
@@ -1891,6 +1974,28 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <aside class="quick-help" aria-label="Sayfa hakkında hızlı yardım">
+    <div id="quickHelpPanel" class="quick-help-panel" hidden>
+      <div class="quick-help-head">
+        <strong>Hangi konuda yardımcı olalım?</strong>
+        <button id="quickHelpClose" class="quick-help-close" type="button" aria-label="Yardım menüsünü kapat">×</button>
+      </div>
+      <p class="quick-help-description">Bir konu seçin, ilgili sayfa bölümüne gidelim.</p>
+      <div class="quick-help-options">
+        <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="afet-bolumu">🚨 Afet hazırlık rehberi</button>
+        <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="afet-bolumu" data-help-disclosure="acil-canta-details">🎒 Acil durum çantası</button>
+        <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="kurum-baglantilari">🏛️ Resmi kurum bağlantıları</button>
+        <button class="quick-help-option" type="button" data-help-tab="iller">🗺️ 81 il ve mesafe</button>
+        <button class="quick-help-option" type="button" data-help-tab="hesaplayicilar">🧮 Hesaplayıcılar</button>
+        <button class="quick-help-option" type="button" data-help-tab="insaat">🏗️ İnşaat ve metraj</button>
+        <button class="quick-help-option" type="button" data-help-tab="muhasebe">📒 Muhasebe ve fiş kuyruğu</button>
+        <button class="quick-help-option" type="button" data-help-tab="ana-panel" data-help-section="dogal-siparis" data-help-disclosure="dogalSiparisDetails">🍯 Doğal ürün siparişi</button>
+        <button class="quick-help-option" type="button" data-help-target="iletisim">✉️ İletişim</button>
+      </div>
+    </div>
+    <button id="quickHelpToggle" class="quick-help-toggle" type="button" aria-expanded="false" aria-controls="quickHelpPanel">🧭 Sayfa Yardımı</button>
+  </aside>
 
   <script>
   (function() {
@@ -3005,9 +3110,52 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=12', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=13', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
+  </script>
+  <script>
+    (function () {
+      const toggle = document.getElementById('quickHelpToggle');
+      const panel = document.getElementById('quickHelpPanel');
+      const closeButton = document.getElementById('quickHelpClose');
+
+      function setPanelOpen(isOpen) {
+        panel.hidden = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) closeButton.focus();
+        else toggle.focus();
+      }
+
+      toggle.addEventListener('click', () => setPanelOpen(panel.hidden));
+      closeButton.addEventListener('click', () => setPanelOpen(false));
+      panel.addEventListener('click', event => {
+        const option = event.target.closest('.quick-help-option');
+        if (!option) return;
+
+        const targetId = option.dataset.helpTarget;
+        const target = targetId ? document.getElementById(targetId) : null;
+        const disclosure = option.dataset.helpDisclosure
+          ? document.getElementById(option.dataset.helpDisclosure)
+          : null;
+        if (disclosure instanceof HTMLDetailsElement) disclosure.open = true;
+        setPanelOpen(false);
+
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        if (option.dataset.helpSection) {
+          window.jumpToSection(option.dataset.helpTab, option.dataset.helpSection);
+        } else if (option.dataset.helpTab) {
+          window.switchTab(option.dataset.helpTab);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) setPanelOpen(false);
+      });
+    })();
   </script>
 <script src='https://cdn.jotfor.ms/agent/embedjs/01a2ce99e97870008f9b4884588bd4a208b4/embed.js'>
 </script>
