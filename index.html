@@ -276,6 +276,20 @@
       flex-shrink: 0;
     }
     .tab-btn:hover { background: var(--bg-soft); color: var(--primary); }
+    .tab-btn.music-nav-toggle {
+      border: 1px solid var(--secondary);
+      border-radius: 999px;
+      color: var(--secondary);
+      background: var(--surface);
+      min-height: 36px;
+      padding: 7px 12px;
+      font-weight: 900;
+    }
+    .tab-btn.music-nav-toggle[aria-pressed="true"] {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
@@ -1057,6 +1071,14 @@
       .grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
+      .nav-inner { padding-right: 8px; }
+      .tab-btn.music-nav-toggle {
+        position: sticky;
+        right: 8px;
+        z-index: 3;
+        margin-left: auto;
+        box-shadow: 0 2px 10px rgba(60,34,14,0.12);
+      }
       .grid-2 { grid-template-columns: 1fr; }
       .header-inner {
         flex-direction: column;
@@ -1129,6 +1151,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="muhasebe">📒 Faturalı &amp; Muhasebe</button>
         <a class="tab-btn" href="https://www.erenkalayci.com/" target="_blank" rel="noopener noreferrer" role="tab" aria-selected="false">🌐 Dost Site</a>
         <a class="tab-btn" href="#iletisim" role="tab" aria-selected="false">✉️ İletişim</a>
+        <button id="musicToggle" class="tab-btn music-nav-toggle" type="button" aria-pressed="false" aria-label="Fon müziğini başlat" title="Fon müziğini başlat">♫ Müzik</button>
       </div>
     </nav>
   </header>
@@ -2180,7 +2203,6 @@
     </div>
     <div class="quick-help-toggle-row">
       <button id="quickHelpToggle" class="quick-help-toggle" type="button" aria-expanded="false" aria-controls="quickHelpPanel">🧭 Sayfa Yardımı</button>
-      <button id="musicToggle" class="quick-help-music-toggle" type="button" aria-pressed="false" aria-label="Fon müziğini başlat" title="Fon müziğini başlat">♫ Müzik</button>
     </div>
     <p id="musicStatus" class="quick-help-music-status" role="status" aria-live="polite" hidden></p>
   </aside>
@@ -2315,7 +2337,9 @@
       }, 80);
     };
 
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      if (b.dataset.tab) b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
 
     // Sub-tabs
     document.querySelectorAll('.subtab-btn').forEach(btn => {
@@ -3452,7 +3476,7 @@
 
     // Register Service Worker safely only on HTTPS or localhost
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=17', { updateViaCache: 'none' }).catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=18', { updateViaCache: 'none' }).catch(() => {}));
     }
   })();
   </script>
@@ -3497,48 +3521,94 @@
         const context = new AudioContextClass();
         audioContext = context;
         const master = context.createGain();
-        master.gain.value = 0.2;
-        master.connect(context.destination);
+        master.gain.value = 0.13;
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.value = -28;
+        compressor.knee.value = 20;
+        compressor.ratio.value = 5;
+        master.connect(compressor);
+        compressor.connect(context.destination);
+
+        const delay = context.createDelay(1);
+        delay.delayTime.value = 0.36;
+        const feedback = context.createGain();
+        feedback.gain.value = 0.16;
+        const delayFilter = context.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 1800;
+        delay.connect(feedback);
+        feedback.connect(delayFilter);
+        delayFilter.connect(delay);
+        delay.connect(compressor);
+
+        const padBus = context.createGain();
+        padBus.gain.value = 0.22;
+        padBus.connect(master);
+        padBus.connect(delay);
 
         const chordProgression = [
-          [48, 52, 55],
-          [45, 48, 52],
-          [41, 45, 48],
-          [43, 47, 50]
+          [45, 52, 57, 60],
+          [50, 57, 60, 64],
+          [43, 50, 55, 59],
+          [48, 55, 60, 62]
         ];
-        const padOscillators = chordProgression[0].map(midi => {
+        const padOscillators = [];
+        chordProgression[0].forEach((midi, voiceIndex) => {
+          [-5, 5].forEach(detune => {
+            const oscillator = context.createOscillator();
+            const gain = context.createGain();
+            oscillator.type = voiceIndex % 2 ? 'triangle' : 'sine';
+            oscillator.detune.value = detune;
+            oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+            gain.gain.value = 0.055;
+            oscillator.connect(gain);
+            gain.connect(padBus);
+            oscillator.start();
+            padOscillators.push({ oscillator, gain, detune });
+          });
+        });
+
+        const melody = [69, 64, 67, 71, 69, 64, 62, 67, 69, 72, 67, 64, 62, 64, 67, 60];
+        const bass = [45, 38, 43, 36];
+        let beat = 0;
+        const midiToFrequency = midi => 440 * Math.pow(2, (midi - 69) / 12);
+        const playTone = (midi, volume, duration, type, destination) => {
+          const now = context.currentTime;
           const oscillator = context.createOscillator();
           const gain = context.createGain();
-          oscillator.type = 'sine';
-          oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
-          gain.gain.value = 0.12;
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(midiToFrequency(midi), now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
           oscillator.connect(gain);
-          gain.connect(master);
-          oscillator.start();
-          return oscillator;
-        });
-        const melody = [60, 64, 67, 72, 67, 64, 62, 67, 60, 64, 69, 72, 69, 64, 62, 64];
-        let beat = 0;
+          gain.connect(destination);
+          oscillator.start(now);
+          oscillator.stop(now + duration + 0.05);
+        };
         const playBeat = () => {
           const now = context.currentTime;
-          if (beat % 4 === 0) {
-            const chord = chordProgression[(beat / 4) % chordProgression.length];
-            padOscillators.forEach((oscillator, index) => {
-              oscillator.frequency.setTargetAtTime(440 * Math.pow(2, (chord[index] - 69) / 12), now, 0.7);
+          const bar = Math.floor(beat / 8) % chordProgression.length;
+          const inBar = beat % 8;
+          if (inBar === 0) {
+            const chord = chordProgression[bar];
+            let voice = 0;
+            padOscillators.forEach(({ oscillator, gain }) => {
+              const midi = chord[voice % chord.length];
+              voice += 1;
+              oscillator.frequency.setTargetAtTime(midiToFrequency(midi), now, 1.1);
+              gain.gain.setTargetAtTime(0.045, now, 0.25);
             });
           }
-
-          const note = context.createOscillator();
-          const envelope = context.createGain();
-          note.type = 'sine';
-          note.frequency.value = 440 * Math.pow(2, (melody[beat % melody.length] - 69) / 12);
-          envelope.gain.setValueAtTime(0.0001, now);
-          envelope.gain.exponentialRampToValueAtTime(0.09, now + 0.08);
-          envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
-          note.connect(envelope);
-          envelope.connect(master);
-          note.start(now);
-          note.stop(now + 0.74);
+          if (inBar === 0 || inBar === 4) {
+            playTone(bass[(beat / 8) % bass.length], 0.07, 1.15, 'triangle', master);
+          }
+          if (inBar !== 2 && inBar !== 6) {
+            playTone(melody[(beat * 3 + bar) % melody.length], 0.055, 1.05, 'sine', delay);
+          }
+          if (inBar === 6) {
+            playTone(melody[(beat + 5) % melody.length] + 12, 0.025, 0.72, 'triangle', master);
+          }
           beat += 1;
         };
 
