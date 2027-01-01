@@ -586,6 +586,7 @@
       gap: 11px;
       padding: 0 10px 10px;
     }
+    .emergency-category-content { padding: 0 10px 10px; }
 
     /* Forms */
     label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
@@ -917,40 +918,65 @@
           <a class="btn btn-danger btn-sm" href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener noreferrer">AFAD Son Depremler ↗</a>
         </div>
 
-        <div class="grid-3">
-          <div class="disaster-box deprem">
-            <h3>🌍 Deprem</h3>
-            <ul>
-              <li><strong>Öncesi:</strong> Ağır eşyaları duvara sabitleyin, toplanma alanınızı e-Devlet/AFAD üzerinden öğrenin.</li>
-              <li><strong>Anında:</strong> Panik yapmadan <em>Çök – Kapan – Tutun</em> hareketini uygulayın; asansör ve balkondan uzak durun.</li>
-              <li><strong>Sonrası:</strong> Gaz/elektrik vanalarını kapatın, haberleşme için SMS/uygulama tercih edin, hasarlı binaya girmeyin.</li>
-            </ul>
-          </div>
-          <div class="disaster-box sel">
-            <h3>🌊 Sel &amp; Su Baskını</h3>
-            <ul>
-              <li><strong>Öncesi:</strong> Dere yatakları ve alt geçitlerden uzak durun, MGM uyarılarını takip edin.</li>
-              <li><strong>Anında:</strong> Yüksek katlara/bölgelere çıkın, akan suyun içine yürüyerek veya araçla asla girmeyin.</li>
-              <li><strong>Sonrası:</strong> Elektrik tesisatını kontrol ettirmeden açmayın, çamurlu/kirli suya temas etmeyin.</li>
-            </ul>
-          </div>
-          <div class="disaster-box tsunami">
-            <h3>🌊 Tsunami Uyarısı</h3>
-            <ul>
-              <li><strong>Belirti:</strong> Kıyıda kuvvetli sarsıntı veya deniz suyunun ani çekilmesi tsunami habercisidir.</li>
-              <li><strong>Anında:</strong> Beklemeden kıyı şeridinden uzaklaşarak yüksek arazilere veya sağlam üst katlara çıkın.</li>
-              <li><strong>Sonrası:</strong> Resmi makamların <em>“tehlike geçti”</em> açıklaması gelmeden sahile inmeyin; dalgalar art arda gelebilir.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div style="margin-top:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="color:var(--primary);font-size:0.95rem;">🎒 Acil Durum Çantası Kontrol Listesi (<span id="kitCount">0/0</span> hazır)</strong>
-            <button class="btn btn-sm" onclick="resetKit()">İşaretleri Sıfırla</button>
-          </div>
-          <div class="progress-track"><div id="kitBar" class="progress-fill" style="width:0%"></div></div>
-          <div id="kitGrid" class="kit-grid"></div>
+        <div class="inst-categories emergency-categories" aria-label="Afet hazırlık konuları">
+          <section class="inst-category">
+            <details open>
+              <summary><span>🌍 Deprem</span><span>Öncesi · Anında · Sonrası</span></summary>
+              <div class="emergency-category-content">
+                <div class="disaster-box deprem">
+                  <ul>
+                    <li><strong>Öncesi:</strong> Ağır eşyaları duvara sabitleyin, toplanma alanınızı e-Devlet/AFAD üzerinden öğrenin.</li>
+                    <li><strong>Anında:</strong> Panik yapmadan <em>Çök – Kapan – Tutun</em> hareketini uygulayın; asansör ve balkondan uzak durun.</li>
+                    <li><strong>Sonrası:</strong> Gaz/elektrik vanalarını kapatın, haberleşme için SMS/uygulama tercih edin, hasarlı binaya girmeyin.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </section>
+          <section class="inst-category">
+            <details>
+              <summary><span>🌊 Sel &amp; Su Baskını</span><span>Öncesi · Anında · Sonrası</span></summary>
+              <div class="emergency-category-content">
+                <div class="disaster-box sel">
+                  <ul>
+                    <li><strong>Öncesi:</strong> Dere yatakları ve alt geçitlerden uzak durun, MGM uyarılarını takip edin.</li>
+                    <li><strong>Anında:</strong> Yüksek katlara/bölgelere çıkın, akan suyun içine yürüyerek veya araçla asla girmeyin.</li>
+                    <li><strong>Sonrası:</strong> Elektrik tesisatını kontrol ettirmeden açmayın, çamurlu/kirli suya temas etmeyin.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </section>
+          <section class="inst-category">
+            <details>
+              <summary><span>🌊 Tsunami Uyarısı</span><span>Belirti · Anında · Sonrası</span></summary>
+              <div class="emergency-category-content">
+                <div class="disaster-box tsunami">
+                  <ul>
+                    <li><strong>Belirti:</strong> Kıyıda kuvvetli sarsıntı veya deniz suyunun ani çekilmesi tsunami habercisidir.</li>
+                    <li><strong>Anında:</strong> Beklemeden kıyı şeridinden uzaklaşarak yüksek arazilere veya sağlam üst katlara çıkın.</li>
+                    <li><strong>Sonrası:</strong> Resmi makamların <em>“tehlike geçti”</em> açıklaması gelmeden sahile inmeyin; dalgalar art arda gelebilir.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </section>
+          <section class="inst-category">
+            <details>
+              <summary>
+                <span>🎒 Acil Durum Çantası Kontrol Listesi</span>
+                <span><span id="kitCount">0/0</span> hazır</span>
+              </summary>
+              <div class="emergency-category-content">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="color:var(--primary);font-size:0.95rem;">Hazırlık ilerlemesi</strong>
+                  <button class="btn btn-sm" onclick="resetKit()">İşaretleri Sıfırla</button>
+                </div>
+                <div class="progress-track"><div id="kitBar" class="progress-fill" style="width:0%"></div></div>
+                <div id="kitGrid" class="kit-grid"></div>
+              </div>
+            </details>
+          </section>
         </div>
 
         <div class="sos-strip" aria-label="Acil telefon numaraları">
