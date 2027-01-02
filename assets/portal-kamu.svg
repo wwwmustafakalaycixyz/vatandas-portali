@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Kamu hizmetleri portalı</title>
+  <desc id="desc">Resmi hizmetleri tek noktada buluşturan özgün dijital şehir illüstrasyonu.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172033"/><stop offset="1" stop-color="#315d85"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ca72"/><stop offset="1" stop-color="#ef9452"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#09111f" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#bg)"/>
+  <circle cx="770" cy="85" r="145" fill="#fff" opacity=".045"/>
+  <circle cx="770" cy="85" r="94" fill="url(#sun)" opacity=".95"/>
+  <path d="M0 390 175 290l134 70 146-150 156 131 139-84 210 123v160H0Z" fill="#fff" opacity=".08"/>
+  <path d="m0 435 190-112 118 62 145-148 174 154 124-85 209 108v126H0Z" fill="#0f1a2a" opacity=".62"/>
+  <g fill="#e8edf5">
+    <path d="M83 347h92v119H83z" opacity=".78"/><path d="M190 311h122v155H190z" opacity=".94"/>
+    <path d="M332 361h74v105h-74z" opacity=".65"/><path d="M535 326h113v140H535z" opacity=".88"/>
+    <path d="M669 361h72v105h-72z" opacity=".68"/><path d="M758 303h119v163H758z" opacity=".91"/>
+  </g>
+  <g fill="#315d85" opacity=".72">
+    <path d="M105 372h14v20h-14zm31 0h14v20h-14zm-31 36h14v20h-14zm31 0h14v20h-14z"/>
+    <path d="M218 337h18v24h-18zm38 0h18v24h-18zm-38 42h18v24h-18zm38 0h18v24h-18zm-38 42h18v24h-18zm38 0h18v24h-18z"/>
+    <path d="M558 354h17v23h-17zm37 0h17v23h-17zm-37 41h17v23h-17zm37 0h17v23h-17z"/>
+    <path d="M786 327h18v24h-18zm39 0h18v24h-18zm-39 44h18v24h-18zm39 0h18v24h-18zm-39 44h18v24h-18zm39 0h18v24h-18z"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="270" y="70" width="270" height="114" rx="20" fill="#fff"/>
+    <circle cx="321" cy="127" r="29" fill="#fef3c7"/>
+    <path d="M321 106 341 114v17c0 13-9 23-20 28-11-5-20-15-20-28v-17z" fill="#b45309"/>
+    <path d="m312 129 7 7 13-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="366" y="103" width="140" height="13" rx="6.5" fill="#172033"/>
+    <rect x="366" y="129" width="105" height="10" rx="5" fill="#cbd5e1"/>
+    <rect x="366" y="150" width="78" height="8" rx="4" fill="#e2e8f0"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="583" y="202" width="220" height="92" rx="17" fill="#fff"/>
+    <circle cx="623" cy="248" r="22" fill="#dcfce7"/>
+    <path d="M614 248h18m-9-9v18" stroke="#166534" stroke-width="4" stroke-linecap="round"/>
+    <rect x="661" y="231" width="112" height="11" rx="5.5" fill="#172033"/>
+    <rect x="661" y="253" width="83" height="8" rx="4" fill="#cbd5e1"/>
+  </g>
+  <text x="58" y="82" fill="#f5c76a" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="3">TEK NOKTADAN KAMU HİZMETİ</text>
+</svg>

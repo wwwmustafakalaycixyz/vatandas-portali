@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Türkiye şehirleri ve yol rehberi</title>
+  <desc id="desc">İl rehberi, yolculuk ve mesafe hesaplamasını simgeleyen özgün harita illüstrasyonu.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcecf5"/><stop offset="1" stop-color="#f5f2ea"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#596579"/><stop offset="1" stop-color="#354156"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#20324a" flood-opacity=".17"/></filter>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#bg)"/>
+  <circle cx="837" cy="89" r="120" fill="#fff" opacity=".48"/>
+  <path d="M0 426c125-52 225-58 334-31s181 56 305 24 203-78 321-30v151H0Z" fill="#b6d1bf" opacity=".7"/>
+  <path d="M0 476c160-44 245-4 368-20s232-76 342-54 172 50 250 24v114H0Z" fill="#8bb69c" opacity=".42"/>
+  <g opacity=".45" fill="#fff" stroke="#8eb0c0" stroke-width="3">
+    <path d="m140 177 74-51 90 21 25 50-35 43-81 11-55-27z"/>
+    <path d="m251 245 47-18 44 24-11 51-51 15-37-30z"/>
+    <path d="m338 167 59-33 74 28 17 49-50 36-76-12-31-32z"/>
+    <path d="m488 194 86-45 78 31 4 65-59 28-94-23z"/>
+    <path d="m593 280 76-29 73 43-11 56-87 18-59-37z"/>
+    <path d="m375 307 62-25 67 31-12 65-86 20-48-38z"/>
+  </g>
+  <path d="M176 331c83-62 115-42 188-100s109 13 167 5 76-101 160-66 76 111 132 137" fill="none" stroke="#fff" stroke-width="33" stroke-linecap="round"/>
+  <path d="M176 331c83-62 115-42 188-100s109 13 167 5 76-101 160-66 76 111 132 137" fill="none" stroke="url(#road)" stroke-width="23" stroke-linecap="round"/>
+  <path d="M176 331c83-62 115-42 188-100s109 13 167 5 76-101 160-66 76 111 132 137" fill="none" stroke="#f5c76a" stroke-width="3" stroke-dasharray="12 13" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <path d="M211 269c-25 0-44 19-44 43 0 34 44 76 44 76s44-42 44-76c0-24-19-43-44-43Z" fill="#b45309"/>
+    <circle cx="211" cy="312" r="14" fill="#fff"/><text x="211" y="318" fill="#172033" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="17">80</text>
+    <path d="M819 256c-25 0-44 19-44 43 0 34 44 76 44 76s44-42 44-76c0-24-19-43-44-43Z" fill="#315d85"/>
+    <circle cx="819" cy="299" r="14" fill="#fff"/><text x="819" y="305" fill="#172033" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="17">06</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="348" y="60" width="264" height="90" rx="18" fill="#fff"/>
+    <text x="374" y="94" fill="#697184" font-family="system-ui,sans-serif" font-size="13" font-weight="800">OSMANİYE → ANKARA</text>
+    <text x="374" y="128" fill="#172033" font-family="system-ui,sans-serif" font-size="25" font-weight="900">~ 520 km</text>
+    <circle cx="569" cy="105" r="23" fill="#fef3c7"/>
+    <path d="M560 105h18m-9-9v18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="58" y="77" fill="#315d85" font-family="system-ui,sans-serif" font-size="16" font-weight="800" letter-spacing="3">81 İLİ KEŞFET, YOLUNU PLANLA</text>
+</svg>
