@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>81 İl Mesafe ve Yakıt Hesaplama | Plaka ve Alan Kodları</title>
+  <meta name="description" content="Türkiye'nin 81 ili arasındaki tahmini mesafe, süre ve yakıt maliyetini hesaplayın.">
+  <link rel="canonical" href="https://www.mustafakalayci.xyz/81-il-mesafe.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Ana menü">
+      <a class="brand" href="./"><span class="brand-badge">MK</span><span>MUSTAFA KALAYCI</span></a>
+      <div class="nav-links"><a href="./">Ana Sayfa</a><a href="./insaat-metraj.html">İnşaat Metraj</a><a href="./#iletisim">İletişim</a></div>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="card hero-main">
+        <span class="eyebrow">81 İl Rehberi</span>
+        <h1>İl Mesafe, Yakıt ve Plaka Bilgileri</h1>
+        <p class="lead">Başlangıç ve varış illerini seçerek tahmini karayolu mesafesi, süre ve yakıt maliyetini hesaplayın.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>Mesafe ve Yakıt Hesaplayıcı</h2>
+        <div class="form-grid">
+          <label>Başlangıç İli<select id="fromCity"></select></label>
+          <label>Varış İli<select id="toCity"></select></label>
+          <label>Tüketim (Lt/100 km)<input id="cons" type="number" value="8" min="1" step=".5"></label>
+          <label>Yakıt Fiyatı (TL/Lt)<input id="price" type="number" value="45" min="1" step=".5"></label>
+          <button class="btn" id="swap" type="button">⇄ İlleri Değiştir</button>
+        </div>
+        <div id="distKpis" class="kpis"></div>
+        <p><small>* Karayolu mesafesi Haversine mesafesine 1,28 katsayısı uygulanarak tahmin edilir.</small></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>81 İl Tablosu</h2>
+        <div class="filters">
+          <label>İl, plaka veya alan kodu ara<input id="q" type="search" placeholder="Örn: Osmaniye, 80, 0328"></label>
+          <label>Bölge<select id="region"><option value="">Tüm Bölgeler</option><option>Akdeniz</option><option>Doğu Anadolu</option><option>Ege</option><option>Güneydoğu Anadolu</option><option>İç Anadolu</option><option>Karadeniz</option><option>Marmara</option></select></label>
+        </div>
+        <div class="table-wrap" style="max-height:520px">
+          <table><thead><tr><th>Plaka</th><th>İl</th><th>Alan Kodu</th><th>Bölge</th><th>Meşhur Yerler</th><th>Yöresel</th></tr></thead><tbody id="provinceRows"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><strong>© 2027 Mustafa Kalaycı Vatandaş Asistanı</strong></footer>
+  <script src="./81-il-mesafe.js"></script>
+</body>
+</html>

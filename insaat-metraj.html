@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Beton ve Demir Metraj Hesaplama | İnşaat Maliyet Aracı</title>
+  <meta name="description" content="Beton, demir, kaba yapı bütçe ve taksit planı ön hesabı.">
+  <link rel="canonical" href="https://www.mustafakalayci.xyz/insaat-metraj.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Ana menü">
+      <a class="brand" href="./"><span class="brand-badge">MK</span><span>MUSTAFA KALAYCI</span></a>
+      <div class="nav-links"><a href="./">Ana Sayfa</a><a href="./81-il-mesafe.html">81 İl &amp; Mesafe</a><a href="./#iletisim">İletişim</a></div>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="card hero-main">
+        <span class="eyebrow">Ücretsiz Ön Hesap</span>
+        <h1>Beton ve Demir Metraj Hesaplama</h1>
+        <p class="lead">Taban alanı, kat sayısı ve birim fiyatlarla kaba yapı bütçenizi ve hakediş taksitlerini tahmin edin.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>Kaba Yapı Metrajı</h2>
+        <div class="form-grid">
+          <label>Taban Alanı (m²)<input id="area" type="number" value="120" min="1"></label>
+          <label>Kat Sayısı<input id="floors" type="number" value="1" min="1"></label>
+          <label>Beton Katsayısı (m³/m²)<input id="cCoef" type="number" value=".38" min=".1" step=".01"></label>
+          <label>Beton Fiyatı (TL/m³)<input id="cPrice" type="number" value="2400" min="0" step="50"></label>
+          <label>Demir Katsayısı (kg/m²)<input id="sCoef" type="number" value="35" min="5" step="1"></label>
+          <label>Demir Fiyatı (TL/kg)<input id="sPrice" type="number" value="30" min="0" step=".5"></label>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="calcBtn" type="button">Hesapla</button><button class="btn btn-secondary" id="share" type="button">WhatsApp ile Paylaş</button></div>
+        <div id="kpis" class="kpis"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>Hakediş / Taksit Planı</h2>
+        <div class="form-grid">
+          <label>Peşinat (%)<input id="downPct" type="number" value="30" min="0" max="100"></label>
+          <label>Taksit Sayısı<input id="count" type="number" value="6" min="1" max="60"></label>
+        </div>
+        <div id="installments" class="kpis"></div>
+        <p><small>* Sonuçlar ön bütçe amaçlıdır. Kesin metraj için statik proje ve uygulama projeleri esas alınmalıdır.</small></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><strong>© 2027 Mustafa Kalaycı Vatandaş Asistanı</strong></footer>
+  <script src="./insaat-metraj.js"></script>
+</body>
+</html>
