@@ -2399,7 +2399,10 @@
 
       container.innerHTML = categories.map((category, index) => {
         const list = INSTITUTIONS.filter(x => x.cat === category);
-        const isOpen = cat !== 'Tümü' || openCategories.has(category) || (!openCategories.size && index === 0);
+        const isOpen = cat !== 'Tümü'
+          || openCategories.has(category)
+          || category === 'Teknoloji & Savunma'
+          || (!openCategories.size && index === 0);
         const cards = list.map(x => {
           const st = favorites.includes(x.id);
           return `
